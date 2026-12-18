@@ -425,6 +425,15 @@ body.pvon{overflow:hidden}
 .pvrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:15px}
 .pvrow input{-webkit-appearance:checkbox;appearance:auto;width:20px;height:20px;min-height:0;padding:0;margin:0;border-radius:4px;box-shadow:none;flex:none;accent-color:#f97316}
 .pvrow i{flex:none;width:14px;height:14px;border-radius:4px}.pvrow span{min-width:0;overflow:hidden;text-overflow:ellipsis}.pvrow small{display:block;color:#aeb4bd;font-size:12px}
+.pvn{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 66px);width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer}.pvn svg{width:56px;height:56px;display:block;transition:transform .08s linear}
+.pvn::after{content:'Север вверх';position:absolute;left:62px;top:18px;white-space:nowrap;font:600 12px var(--f);color:#ff9f0a;display:none}.pvn.rot::after{display:block}
+.cm{overflow:auto;touch-action:auto}.cmb{max-width:420px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 70px) 20px 40px;text-align:center}
+.cmw{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:0 auto}.cmd{width:100%;height:100%;display:block}#cm_rose{transform-origin:150px 150px;transition:transform .1s linear}
+.cmmark{position:absolute;left:50%;top:-14px;margin-left:-9px;border:9px solid transparent;border-top:14px solid #ff9f0a;z-index:1}
+.cmdeg{margin-top:18px;font:700 54px/1 var(--f);font-variant-numeric:tabular-nums}.cmdir{margin-top:6px;font:650 24px var(--f)}.cmkz{color:#ff9f0a;font:600 18px var(--f);margin-top:2px;min-height:22px}
+.cmhelp{margin-top:20px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);color:#d1d1d6;font-size:14.5px;line-height:1.45;text-align:left}
+.cmcor{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px;color:#e5e5ea;text-align:left}.cmcor input{width:90px;text-align:center;background:rgba(255,255,255,.1)!important;color:#fff!important;border:0}
+.cmnote{margin:8px 0 0;color:#8e8e93;font-size:13px;text-align:left}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -590,6 +599,7 @@ body.pvon{overflow:hidden}
   <label class="btn red" for="pl_file" style="width:100%">Открыть DXF или CSV</label><input type="file" id="pl_file" multiple hidden>
   <p class="hint" id="pl_hint">Откройте недельный план (НСП), съёмку карьера в DXF или точки с ровера в CSV. Файлы хранятся в телефоне и открываются без интернета. Включённые файлы показываются на плане вместе — например, НСП и свежая съёмка.</p>
   <button class="btn" id="pl_show" style="width:100%;margin-top:12px" hidden>Показать план</button>
+  <button class="btn line" data-cmp style="width:100%;margin-top:10px"><svg style="width:22px;height:22px;margin-right:6px;vertical-align:-5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Компас — где север</button>
   <div class="ocards" id="pl_cards"></div>
  </section>
  <section data-tab="scan" hidden>
@@ -660,7 +670,7 @@ body.pvon{overflow:hidden}
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 19</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 20</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -676,11 +686,23 @@ body.pvon{overflow:hidden}
   <span class="pvt" id="pv_t">План</span>
   <button class="pvb" id="pv_lay" aria-label="Слои"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
   <button class="pvb" id="pv_ms" aria-label="Измерить" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
+  <button class="pvb" id="pv_cm" aria-label="План по компасу" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
   <button class="pvb" id="pv_fit" aria-label="Весь план"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
  </div>
+<button class="pvn" id="pv_n" aria-label="Север вверх"><svg id="pv_rose" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="rgba(36,40,48,.92)" stroke="rgba(255,255,255,.25)"/><path d="M30 7l6 21h-12z" fill="#ff453a"/><path d="M30 53l6-21h-12z" fill="#8e8e93"/><text x="30" y="22" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">С</text><text x="30" y="47" font-size="8" font-weight="700" fill="#e5e5ea" text-anchor="middle">Ю</text><text x="49" y="33" font-size="8" font-weight="700" fill="#e5e5ea" text-anchor="middle">В</text><text x="11" y="33" font-size="8" font-weight="700" fill="#e5e5ea" text-anchor="middle">З</text></svg></button>
  <div class="pvsc" id="pv_sc"><i></i><span></span></div>
  <div class="pvinfo" id="pv_info" hidden></div>
  <div class="pvlay" id="pv_layers" hidden><div class="pvlh"><b>Слои</b><button class="lnk" id="pv_lall">Все</button><button class="lnk" id="pv_lnone">Скрыть все</button><button class="pvb sm" id="pv_lx" aria-label="Закрыть">✕</button></div><div id="pv_ll"></div></div>
+</div>
+<div class="pv cm" id="cm" hidden role="dialog" aria-modal="true" aria-label="Компас">
+ <div class="pvtop"><button class="pvb" id="cm_x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="pvt">Компас</span></div>
+ <div class="cmb">
+  <div class="cmw"><div class="cmmark"></div><svg viewBox="0 0 300 300" class="cmd"><g id="cm_rose"></g></svg></div>
+  <div class="cmdeg" id="cm_deg">—</div><div class="cmdir" id="cm_dir"></div><div class="cmkz" id="cm_kz"></div>
+  <div class="cmhelp"><b>С</b> — север (солтүстік), <b>Ю</b> — юг (оңтүстік), <b>В</b> — восток (шығыс), <b>З</b> — запад (батыс).<br>Держите телефон горизонтально, экраном вверх. Оранжевая метка сверху — куда вы смотрите. Рядом с экскаватором, самосвалом и металлом компас ошибается.</div>
+  <label class="cmcor">Поправка компаса, °<input id="cm_cor" inputmode="decimal" placeholder="0"></label>
+  <p class="cmnote">Магнитное склонение и сближение меридианов для вашего карьера — у главного маркшейдера. Если не знаете, оставьте 0.</p>
+ </div>
 </div>
 <nav class="tabs"><div class="in">
  <a href="#day" data-t="day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>День</a>
@@ -1935,6 +1957,30 @@ $('pl_cards').addEventListener('click',async e=>{const t=e.target.closest('[data
 $('pl_cards').addEventListener('change',e=>{const t=e.target.closest('[data-pon]');if(!t)return;const p=plans.find(x=>x.id===t.dataset.pon);if(p){p.on=t.checked;savePlans();renderPlan()}});
 $('pl_show').addEventListener('click',()=>pvOpen());
 
+/* ---- compass (shared) ---- */
+const CDIR=[['С','Север','Солтүстік'],['СВ','Северо-восток','Солтүстік-шығыс'],['В','Восток','Шығыс'],['ЮВ','Юго-восток','Оңтүстік-шығыс'],['Ю','Юг','Оңтүстік'],['ЮЗ','Юго-запад','Оңтүстік-батыс'],['З','Запад','Батыс'],['СЗ','Северо-запад','Солтүстік-батыс']];
+const cdir=h=>CDIR[Math.round((((h%360)+360)%360)/45)%8];
+const CMP={h:null,raw:null,on:0,subs:new Set(),corr:num(localStorage.getItem('mk.ccor'))||0,last:0};
+function cmpEv(e){let h=null;if(e.webkitCompassHeading!=null&&e.webkitCompassHeading>=0)h=e.webkitCompassHeading;else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
+ const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;h=((h+so+CMP.corr)%360+360)%360;CMP.last=Date.now();
+ if(CMP.h==null)CMP.h=h;else{const d=((h-CMP.h+540)%360)-180;CMP.h=((CMP.h+d*.3)%360+360)%360}for(const f of CMP.subs)f(CMP.h)}
+async function cmpStart(cb){if(typeof DeviceOrientationEvent==='undefined'){msg('На этом устройстве нет компаса');return false}
+ if(typeof DeviceOrientationEvent.requestPermission==='function'){try{if(await DeviceOrientationEvent.requestPermission()!=='granted'){msg('Разрешите доступ к «Движению и ориентации»');return false}}catch(e){msg('Компас недоступен: откройте журнал через Safari');return false}}
+ CMP.subs.add(cb);if(!CMP.on){addEventListener('deviceorientationabsolute',cmpEv,true);addEventListener('deviceorientation',cmpEv,true);CMP.on=1;CMP.h=null}
+ const t0=Date.now();setTimeout(()=>{if(CMP.subs.has(cb)&&CMP.last<t0)msg('Компас не отвечает. На компьютере его нет — нужен телефон.')},2500);return true}
+function cmpStop(cb){CMP.subs.delete(cb);if(!CMP.subs.size&&CMP.on){removeEventListener('deviceorientationabsolute',cmpEv,true);removeEventListener('deviceorientation',cmpEv,true);CMP.on=0;CMP.h=null}}
+/* full-screen compass */
+{const g=$('cm_rose');let ticks='';for(let a=0;a<360;a+=5){const big=a%30===0,r1=big?118:a%10===0?124:128;const t=a*Math.PI/180;ticks+=`<line x1="${(150+r1*Math.sin(t)).toFixed(1)}" y1="${(150-r1*Math.cos(t)).toFixed(1)}" x2="${(150+134*Math.sin(t)).toFixed(1)}" y2="${(150-134*Math.cos(t)).toFixed(1)}" stroke="${big?'#fff':'#8e8e93'}" stroke-width="${big?2.2:1.2}"/>`;
+  if(big&&a%90)ticks+=`<text x="${(150+104*Math.sin(t)).toFixed(1)}" y="${(150-104*Math.cos(t)+4).toFixed(1)}" fill="#aeb4bd" font-size="11" text-anchor="middle" transform="rotate(${a} ${(150+104*Math.sin(t)).toFixed(1)} ${(150-104*Math.cos(t)).toFixed(1)})">${a}</text>`}
+ const L=[['С',0,'#ff453a'],['В',90,'#fff'],['Ю',180,'#fff'],['З',270,'#fff'],['СВ',45,'#aeb4bd'],['ЮВ',135,'#aeb4bd'],['ЮЗ',225,'#aeb4bd'],['СЗ',315,'#aeb4bd']];
+ for(const[t,a,c]of L){const r=a%90?86:92,big=!(a%90),x=150+r*Math.sin(a*Math.PI/180),y=150-r*Math.cos(a*Math.PI/180);ticks+=`<text x="${x.toFixed(1)}" y="${(y+(big?9:5)).toFixed(1)}" fill="${c}" font-size="${big?26:14}" font-weight="700" text-anchor="middle" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})">${t}</text>`}
+ g.innerHTML=ticks+'<path d="M150 62 L160 150 L150 142 L140 150Z" fill="#ff453a"/><path d="M150 238 L160 150 L150 158 L140 150Z" fill="#636366"/><circle cx="150" cy="150" r="6" fill="#fff"/>'}
+const cmF=h=>{$('cm_rose').style.transform=`rotate(${-h}deg)`;const d=cdir(h);$('cm_deg').textContent=Math.round(h)%360+'°';$('cm_dir').textContent=d[1];$('cm_kz').textContent=d[2]};
+async function cmOpen(){$('cm').hidden=false;document.body.classList.add('pvon');$('cm_cor').value=CMP.corr?String(CMP.corr).replace('.',','):'';$('cm_deg').textContent='—';$('cm_dir').textContent='Поверните телефон';$('cm_kz').textContent='';if(!await cmpStart(cmF)){$('cm_dir').textContent='Компас недоступен'}}
+$('cm_x').addEventListener('click',()=>{cmpStop(cmF);$('cm').hidden=true;if($('pv').hidden)document.body.classList.remove('pvon')});
+$('cm_cor').addEventListener('change',()=>{const v=num($('cm_cor').value);CMP.corr=Number.isFinite(v)?Math.max(-30,Math.min(30,v)):0;localStorage.setItem('mk.ccor',CMP.corr);CMP.h=null;msg(CMP.corr?`Поправка ${CMP.corr}° сохранена`:'Поправка убрана')});
+document.addEventListener('click',e=>{if(e.target.closest('[data-cmp]'))cmOpen()});
+
 /* ---- viewer ---- */
 const pvCache=new Map();let PV=null;
 async function pvLoad(p){if(pvCache.has(p.id))return pvCache.get(p.id);const o=await mget('plan|'+p.id).catch(()=>null);if(!o)return null;pvCache.set(p.id,o.g);return o.g}
@@ -1946,47 +1992,55 @@ async function pvOpen(only){const on=plans.filter(p=>p.on);const items=[];for(co
  const ox=bb[0],oy=bb[3];const L=[];
  for(const{p,g}of items)for(const[nm,o]of Object.entries(g.L)){const paths=[];for(const[c,arr]of Object.entries(o.ln)){const P2=new Path2D();for(const a of arr){P2.moveTo(a[0]-ox,oy-a[1]);for(let i=2;i<a.length;i+=2)P2.lineTo(a[i]-ox,oy-a[i+1])}paths.push([+c?aci(+c):aci(o.c),P2])}
   L.push({key:p.id+'|'+nm,p,nm,col:aci(o.c),paths,pt:o.pt,tx:o.tx,cnt:o.pt.length+o.tx.length+Object.values(o.ln).reduce((s,a)=>s+a.length,0)})}
- PV={ox,oy,L,hb,k:1,tx:0,ty:0,ms:false,M:[],sel:null,focus:only?items.find(i=>i.p.id===only)?.g.bb:null};
+ if(PV&&PV.cm)cmpStop(pvCm);
+ PV={ox,oy,L,hb,k:1,tx:0,ty:0,rot:0,cm:false,ms:false,M:[],sel:null,focus:only?items.find(i=>i.p.id===only)?.g.bb:null};
  $('pv_t').textContent=only?(plans.find(p=>p.id===only)||{}).name||'План':items.length===1?items[0].p.name:items.length?`План · файлов ${items.length}`:'Блоки';
- $('pv').hidden=false;document.body.classList.add('pvon');$('pv_info').hidden=true;$('pv_layers').hidden=true;$('pv_ms').setAttribute('aria-pressed','false');
+ $('pv').hidden=false;document.body.classList.add('pvon');$('pv_info').hidden=true;$('pv_layers').hidden=true;$('pv_ms').setAttribute('aria-pressed','false');$('pv_cm').setAttribute('aria-pressed','false');
  requestAnimationFrame(()=>{pvFit(PV.focus);})}
 function pvHid(l){return l.p.hid&&l.p.hid.includes(l.nm)}
+/* world <-> screen with rotation */
+function toS(x,y){const{k,tx,ty,ox,oy,rot}=PV,c=Math.cos(rot),s=Math.sin(rot),lx=(x-ox)*k,ly=(oy-y)*k;return[tx+lx*c-ly*s,ty+lx*s+ly*c]}
+function toW(X,Y){const{k,tx,ty,ox,oy,rot}=PV,c=Math.cos(rot),s=Math.sin(rot),dx=(X-tx)/k,dy=(Y-ty)/k;return[dx*c+dy*s+ox,oy-(-dx*s+dy*c)]}
+function setAt(w,X,Y){const{k,ox,oy,rot}=PV,c=Math.cos(rot),s=Math.sin(rot),lx=(w[0]-ox)*k,ly=(oy-w[1])*k;PV.tx=X-(lx*c-ly*s);PV.ty=Y-(lx*s+ly*c)}
+function pvRotate(r){const cv=$('pv_cv'),X=cv.clientWidth/2,Y=cv.clientHeight/2,w=toW(X,Y);PV.rot=r;setAt(w,X,Y);pvDraw()}
 function pvFit(b){if(!PV)return;const cv=$('pv_cv'),W=cv.clientWidth,H=cv.clientHeight;
  if(!b){b=null;const add=(x,y)=>{if(!b)b=[x,y,x,y];else{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}};
   for(const it of plans.filter(p=>p.on&&p.bb))if(Number.isFinite(it.bb[0])){add(it.bb[0],it.bb[1]);add(it.bb[2],it.bb[3])}if(!b&&plv.blk)for(const bl of PV.hb)for(const h of bl.holes)add(h.x,h.y)}
- if(!b){PV.k=1;PV.tx=W/2;PV.ty=H/2;return pvDraw()}
- const w=Math.max(b[2]-b[0],1),h=Math.max(b[3]-b[1],1),top=64,bot=40;PV.k=Math.min(W/w,(H-top-bot)/h)*.92;
- PV.tx=W/2-((b[0]+b[2])/2-PV.ox)*PV.k;PV.ty=top+(H-top-bot)/2-(PV.oy-(b[1]+b[3])/2)*PV.k;pvDraw()}
+ const top=64,bot=40;if(!b){PV.k=1;setAt([PV.ox,PV.oy],W/2,H/2);return pvDraw()}
+ let w=Math.max(b[2]-b[0],1),h=Math.max(b[3]-b[1],1);if(PV.rot){const c=Math.abs(Math.cos(PV.rot)),s=Math.abs(Math.sin(PV.rot));[w,h]=[w*c+h*s,w*s+h*c]}
+ PV.k=Math.min(W/w,(H-top-bot)/h)*.92;setAt([(b[0]+b[2])/2,(b[1]+b[3])/2],W/2,top+(H-top-bot)/2);pvDraw()}
 let pvRaf=0;function pvDraw(){if(pvRaf)return;pvRaf=requestAnimationFrame(()=>{pvRaf=0;pvPaint()})}
 const HC={'':'#8e8e93',st:'#32d4f5',ok:'#34c759',pb:'#ff3b30',nb:'#ff9f0a'};
 function pvPaint(){if(!PV||$('pv').hidden)return;const cv=$('pv_cv'),c=cv.getContext('2d'),d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
- const{k,tx,ty,ox,oy}=PV;c.setTransform(1,0,0,1,0,0);c.fillStyle='#15181d';c.fillRect(0,0,cv.width,cv.height);
- c.setTransform(d*k,0,0,d*k,d*tx,d*ty);c.lineWidth=1.1/k;c.lineJoin=c.lineCap='round';
+ const{k,tx,ty,rot}=PV,cs=Math.cos(rot),sn=Math.sin(rot);c.setTransform(1,0,0,1,0,0);c.fillStyle='#15181d';c.fillRect(0,0,cv.width,cv.height);
+ c.setTransform(d*k*cs,d*k*sn,-d*k*sn,d*k*cs,d*tx,d*ty);c.lineWidth=1.1/k;c.lineJoin=c.lineCap='round';
  for(const l of PV.L){if(pvHid(l))continue;for(const[col,P2]of l.paths){c.strokeStyle=col;c.stroke(P2)}}
- c.setTransform(d,0,0,d,0,0);const sx=x=>(x-ox)*k+tx,sy=y=>(oy-y)*k+ty,inV=(X,Y)=>X>-40&&X<W+40&&Y>-40&&Y<H+40;
+ c.setTransform(d,0,0,d,0,0);const inV=(X,Y)=>X>-40&&X<W+40&&Y>-40&&Y<H+40;
  /* texts */
- let nt=0;c.textBaseline='alphabetic';for(const l of PV.L){if(pvHid(l))continue;for(const t of l.tx){const fs=t[2]*k;if(fs<6.5||fs>400)continue;const X=sx(t[0]),Y=sy(t[1]);if(!inV(X,Y))continue;if(++nt>2500)break;
-   c.fillStyle=t[5]?aci(t[5]):l.col;c.font=`${Math.min(fs,60).toFixed(1)}px -apple-system,Arial,sans-serif`;if(t[3]){c.save();c.translate(X,Y);c.rotate(-t[3]*Math.PI/180);c.fillText(t[4],0,0);c.restore()}else c.fillText(t[4],X,Y)}}
+ let nt=0;c.textBaseline='alphabetic';for(const l of PV.L){if(pvHid(l))continue;for(const t of l.tx){const fs=t[2]*k;if(fs<6.5||fs>400)continue;const[X,Y]=toS(t[0],t[1]);if(!inV(X,Y))continue;if(++nt>2500)break;
+   c.fillStyle=t[5]?aci(t[5]):l.col;c.font=`${Math.min(fs,60).toFixed(1)}px -apple-system,Arial,sans-serif`;const an=-(t[3]||0)*Math.PI/180+rot;if(an){c.save();c.translate(X,Y);c.rotate(an);c.fillText(t[4],0,0);c.restore()}else c.fillText(t[4],X,Y)}}
  /* points */
- const vis=[];for(const l of PV.L){if(pvHid(l))continue;for(const p of l.pt){const X=sx(p[0]),Y=sy(p[1]);if(inV(X,Y))vis.push([X,Y,p,l])}}
+ const vis=[];for(const l of PV.L){if(pvHid(l))continue;for(const p of l.pt){const[X,Y]=toS(p[0],p[1]);if(inV(X,Y))vis.push([X,Y,p,l])}}
  c.lineWidth=1.4;for(const[X,Y,p,l]of vis){c.strokeStyle=p[4]?aci(p[4]):l.col;c.beginPath();c.moveTo(X-3.5,Y);c.lineTo(X+3.5,Y);c.moveTo(X,Y-3.5);c.lineTo(X,Y+3.5);c.stroke()}
- if(vis.length&&vis.length<2500){c.font='11px -apple-system,Arial,sans-serif';c.fillStyle='rgba(235,235,245,.78)';const occ=new Set(),cell=(x,y)=>Math.floor(x/16)+','+Math.floor(y/13);
+ if(vis.length&&vis.length<2500){c.font='11px -apple-system,Arial,sans-serif';c.fillStyle='rgba(235,235,245,.78)';const occ=new Set();
   for(const[X,Y,p]of vis){const s=[p[3]&&p[3].length<18?p[3]:'',p[2]!=null?fm(p[2]):''].filter(Boolean).join('  ');if(!s)continue;const w=c.measureText(s).width,x0=X+5,y0=Y-14,ks=[];let free=true;
-   for(let gx=Math.floor(x0/16);gx<=Math.floor((x0+w)/16)&&free;gx++)for(let gy=Math.floor(y0/13);gy<=Math.floor((Y-3)/13);gy++){const k=gx+','+gy;if(occ.has(k)){free=false;break}ks.push(k)}
-   if(!free)continue;ks.forEach(k=>occ.add(k));c.fillText(s,x0,Y-4)}}
+   for(let gx=Math.floor(x0/16);gx<=Math.floor((x0+w)/16)&&free;gx++)for(let gy=Math.floor(y0/13);gy<=Math.floor((Y-3)/13);gy++){const kk=gx+','+gy;if(occ.has(kk)){free=false;break}ks.push(kk)}
+   if(!free)continue;ks.forEach(kk=>occ.add(kk));c.fillText(s,x0,Y-4)}}
  /* blocks */
- if(plv.blk)for(const b of PV.hb){const r=Math.max(2.2,Math.min(6,.6*k));for(const h of b.holes){const X=sx(h.x),Y=sy(h.y);if(!inV(X,Y))continue;c.fillStyle=HC[hcls(b,h)]||HC[''];c.beginPath();c.arc(X,Y,r,0,7);c.fill()}
-  if(b.holes.length){let h=b.holes[0];for(const q of b.holes)if(q.y>h.y)h=q;const X=sx(h.x),Y=sy(h.y)-r-6;if(inV(X,Y)){c.font='600 12px -apple-system,Arial,sans-serif';c.fillStyle='#ff9f0a';c.fillText('Блок '+b.name,X-r,Y)}}}
+ if(plv.blk)for(const b of PV.hb){const r=Math.max(2.2,Math.min(6,.6*k));for(const h of b.holes){const[X,Y]=toS(h.x,h.y);if(!inV(X,Y))continue;c.fillStyle=HC[hcls(b,h)]||HC[''];c.beginPath();c.arc(X,Y,r,0,7);c.fill()}
+  if(b.holes.length){let h=b.holes[0],hy=-Infinity;for(const q of b.holes){const Y=toS(q.x,q.y)[1];if(-Y>hy){hy=-Y;h=q}}let[X,Y]=toS(h.x,h.y);Y-=r+6;if(inV(X,Y)){c.font='600 12px -apple-system,Arial,sans-serif';c.fillStyle='#ff9f0a';c.fillText('Блок '+b.name,X-r,Y)}}}
  /* selection & measure */
- if(PV.sel){const X=sx(PV.sel.x),Y=sy(PV.sel.y);c.strokeStyle='#ff9f0a';c.lineWidth=2;c.beginPath();c.arc(X,Y,9,0,7);c.stroke()}
- if(PV.M.length){c.strokeStyle='#ff9f0a';c.fillStyle='#ff9f0a';c.lineWidth=2.2;c.beginPath();PV.M.forEach((m,i)=>{const X=sx(m.x),Y=sy(m.y);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();
-  for(const m of PV.M){c.beginPath();c.arc(sx(m.x),sy(m.y),4.5,0,7);c.fill()}}
+ if(PV.sel){const[X,Y]=toS(PV.sel.x,PV.sel.y);c.strokeStyle='#ff9f0a';c.lineWidth=2;c.beginPath();c.arc(X,Y,9,0,7);c.stroke()}
+ if(PV.M.length){c.strokeStyle='#ff9f0a';c.fillStyle='#ff9f0a';c.lineWidth=2.2;c.beginPath();PV.M.forEach((m,i)=>{const[X,Y]=toS(m.x,m.y);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();
+  for(const m of PV.M){const[X,Y]=toS(m.x,m.y);c.beginPath();c.arc(X,Y,4.5,0,7);c.fill()}}
+ /* north rose */
+ $('pv_rose').style.transform=`rotate(${rot}rad)`;$('pv_rose').parentElement.classList.toggle('rot',Math.abs(rot)>.01);
  /* scale bar */
  const tgt=110/k,p10=Math.pow(10,Math.floor(Math.log10(tgt)));let L=p10;for(const m of[1,2,5,10])if(m*p10<=tgt)L=m*p10;const sc=$('pv_sc');sc.querySelector('i').style.width=(L*k).toFixed(0)+'px';sc.querySelector('span').textContent=L>=1000?`${L/1000} км`:L>=1?`${L} м`:`${Math.round(L*100)} см`}
 /* pick nearest point / hole / text */
-function pvPick(X,Y,R=24){const{k,tx,ty,ox,oy}=PV;const sx=x=>(x-ox)*k+tx,sy=y=>(oy-y)*k+ty;let best=null,bd=R;
- const tr=(x,y,o)=>{const dd=Math.hypot(sx(x)-X,sy(y)-Y);if(dd<bd){bd=dd;best=o}};
+function pvPick(X,Y,R=24){const{k}=PV;let best=null,bd=R;
+ const tr=(x,y,o)=>{const[sx,sy]=toS(x,y),dd=Math.hypot(sx-X,sy-Y);if(dd<bd){bd=dd;best=o}};
  for(const l of PV.L){if(pvHid(l))continue;for(const p of l.pt)tr(p[0],p[1],{x:p[0],y:p[1],z:p[2],nm:p[3],ly:l.nm,f:l.p.name});
   for(const t of l.tx)if(t[2]*k>=6.5)tr(t[0],t[1],{x:t[0],y:t[1],z:/^[+-]?\d+([.,]\d+)?$/.test(t[4])?parseFloat(t[4].replace(',','.')):null,nm:t[4],ly:l.nm,f:l.p.name,txt:1})}
  if(plv.blk)for(const b of PV.hb)for(const h of b.holes){const f=b.f[h.n]||{};tr(h.x,h.y,{x:h.x,y:h.y,z:Number.isFinite(h.z)&&h.z?h.z:null,nm:'Скв. '+h.n,ly:'Блок '+b.name,hole:{b,h,f}})}
@@ -1994,20 +2048,25 @@ function pvPick(X,Y,R=24){const{k,tx,ty,ox,oy}=PV;const sx=x=>(x-ox)*k+tx,sy=y=>
 const fx=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 function dms(a){a=((a%360)+360)%360;let dd=Math.floor(a),mm=Math.round((a-dd)*60);if(mm===60){dd=(dd+1)%360;mm=0}return `${dd}°${String(mm).padStart(2,'0')}′`}
 function pvInfo(h){const el=$('pv_info');if(!h){el.hidden=true;return}el.innerHTML=h;el.hidden=false}
-function pvTap(X,Y){const{k,tx,ty,ox,oy}=PV;const wx=(X-tx)/k+ox,wy=oy-(Y-ty)/k;const hit=pvPick(X,Y);
- if(PV.ms){const m=hit&&!hit.txt?{x:hit.x,y:hit.y,z:hit.z}:hit&&hit.txt?{x:hit.x,y:hit.y,z:hit.z}:{x:wx,y:wy,z:null};if(PV.M.length>=2&&!PV.chain)PV.M=[];PV.M.push(m);pvMeasure();pvDraw();return}
+function pvTap(X,Y){const[wx,wy]=toW(X,Y);const hit=pvPick(X,Y);
+ if(PV.ms){const m=hit?{x:hit.x,y:hit.y,z:hit.z}:{x:wx,y:wy,z:null};if(PV.M.length>=2&&!PV.chain)PV.M=[];PV.M.push(m);pvMeasure();pvDraw();return}
  PV.sel=hit;pvDraw();
  if(!hit){pvInfo(`<b>Точка на плане</b><div class="pvxy"><span>X ${fx(wy)}</span><span>Y ${fx(wx)}</span></div>`);return}
- let ex='';if(hit.hole){const{b,h,f}=hit.hole;ex=`<div class="pvx">Проект ${Number.isFinite(h.d)?fm(h.d,1)+' м':'—'}${Number.isFinite(f.fd)?` · факт ${fm(f.fd,1)} м · ${dWord(f.fd-(h.d??f.fd))}`:f.s?' · разбита':''}</div>`}
+ let ex='';if(hit.hole){const{h,f}=hit.hole;ex=`<div class="pvx">Проект ${Number.isFinite(h.d)?fm(h.d,1)+' м':'—'}${Number.isFinite(f.fd)?` · факт ${fm(f.fd,1)} м · ${dWord(f.fd-(h.d??f.fd))}`:f.s?' · разбита':''}</div>`}
  pvInfo(`<b>${esc(hit.nm||'Точка')}</b><div class="pvxy"><span>X ${fx(hit.y)}</span><span>Y ${fx(hit.x)}</span>${hit.z!=null?`<span>Z ${fx(hit.z)}</span>`:''}</div>${ex}<div class="pvl">${esc(hit.ly)}${hit.f?' · '+esc(hit.f):''}</div>`)}
 function pvMeasure(){const M=PV.M;if(M.length<2){pvInfo('<b>Измерение</b><div class="pvl">Нажмите вторую точку. Рядом с точкой съёмки — прилипает к ней.</div>');return}
  let S=0;for(let i=1;i<M.length;i++)S+=Math.hypot(M[i].x-M[i-1].x,M[i].y-M[i-1].y);const a=M[M.length-2],b=M[M.length-1],dE=b.x-a.x,dN=b.y-a.y,s=Math.hypot(dE,dN);
- const dz=a.z!=null&&b.z!=null?b.z-a.z:null;
- pvInfo(`<b>${M.length>2?`Длина ломаной ${fm(S,2)} м`:`Расстояние ${fm(s,2)} м`}</b><div class="pvxy">${M.length>2?`<span>Последний отрезок ${fm(s,2)} м</span>`:''}<span>Дир. угол ${dms(Math.atan2(dE,dN)*180/Math.PI)}</span>${dz!=null?`<span>Δh ${dz>0?'+':''}${fm(dz,2)} м</span><span>Уклон ${s?fm(dz/s*100,1):'—'} %</span>`:''}</div><div class="pvl"><button class="lnk" id="pv_chain">${PV.chain?'Закончить ломаную':'Продолжить ломаную'}</button> <button class="lnk" id="pv_mclr">Сбросить</button></div>`)}
+ const dz=a.z!=null&&b.z!=null?b.z-a.z:null,az=Math.atan2(dE,dN)*180/Math.PI,dd=cdir(az);
+ pvInfo(`<b>${M.length>2?`Длина ломаной ${fm(S,2)} м`:`Расстояние ${fm(s,2)} м`}</b><div class="pvxy">${M.length>2?`<span>Последний отрезок ${fm(s,2)} м</span>`:''}<span>Дир. угол ${dms(az)}</span><span>Направление: ${dd[1].toLowerCase()}</span>${dz!=null?`<span>Δh ${dz>0?'+':''}${fm(dz,2)} м</span><span>Уклон ${s?fm(dz/s*100,1):'—'} %</span>`:''}</div><div class="pvl"><button class="lnk" id="pv_chain">${PV.chain?'Закончить ломаную':'Продолжить ломаную'}</button> <button class="lnk" id="pv_mclr">Сбросить</button></div>`)}
 $('pv_info').addEventListener('click',e=>{if(e.target.id==='pv_mclr'){PV.M=[];PV.chain=false;pvInfo('<b>Измерение</b><div class="pvl">Нажмите первую точку.</div>');pvDraw();return}if(e.target.id==='pv_chain'){PV.chain=!PV.chain;pvMeasure();return}if(!PV.ms){pvInfo(null);PV.sel=null;pvDraw()}});
 $('pv_ms').addEventListener('click',()=>{PV.ms=!PV.ms;PV.M=[];PV.chain=false;PV.sel=null;$('pv_ms').setAttribute('aria-pressed',PV.ms);pvInfo(PV.ms?'<b>Измерение</b><div class="pvl">Нажмите первую точку.</div>':null);pvDraw()});
 $('pv_fit').addEventListener('click',()=>pvFit());
-$('pv_x').addEventListener('click',()=>{$('pv').hidden=true;document.body.classList.remove('pvon');PV=null;if(tab==='plan')renderPlan()});
+function pvCm(h){if(!PV||!PV.cm)return;pvRotate(-h*Math.PI/180)}
+async function pvCmOff(){if(PV&&PV.cm){PV.cm=false;cmpStop(pvCm);$('pv_cm').setAttribute('aria-pressed','false')}}
+$('pv_cm').addEventListener('click',async()=>{if(PV.cm){pvCmOff();pvInfo('<b>Компас выключен</b><div class="pvl">План остался повёрнутым. Нажмите на стрелку «С», чтобы север снова был вверху.</div>');return}
+ const ok=await cmpStart(pvCm);if(!ok)return;PV.cm=true;$('pv_cm').setAttribute('aria-pressed','true');pvInfo('<b>План по компасу</b><div class="pvl">Держите телефон горизонтально: верх экрана — то, куда вы смотрите. Рядом с техникой и металлом компас врёт.</div>')});
+$('pv_n').addEventListener('click',()=>{pvCmOff();pvRotate(0);pvInfo(null)});
+$('pv_x').addEventListener('click',()=>{pvCmOff();$('pv').hidden=true;document.body.classList.remove('pvon');PV=null;if(tab==='plan')renderPlan()});
 function pvLayers(){const ll=$('pv_ll');const rows=PV.L.map((l,i)=>`<label class="pvrow"><input type="checkbox" data-li="${i}" ${pvHid(l)?'':'checked'}><i style="background:${l.col}"></i><span>${esc(l.nm)}<small>${plans.filter(p=>p.on).length>1?esc(l.p.name)+' · ':''}${l.cnt}</small></span></label>`);
  if(PV.hb.length)rows.unshift(`<label class="pvrow"><input type="checkbox" data-li="blk" ${plv.blk?'checked':''}><i style="background:#34c759"></i><span>Блоки на бурение<small>${PV.hb.length} · цвет — разбивка, перебур, недобур</small></span></label>`);ll.innerHTML=rows.join('')||'<p class="pvl">Слоёв нет</p>'}
 $('pv_lay').addEventListener('click',()=>{const el=$('pv_layers');el.hidden=!el.hidden;if(!el.hidden)pvLayers()});
@@ -2015,21 +2074,25 @@ $('pv_lx').addEventListener('click',()=>$('pv_layers').hidden=true);
 $('pv_ll').addEventListener('change',e=>{const t=e.target.closest('[data-li]');if(!t)return;if(t.dataset.li==='blk')plv.blk=t.checked;else{const l=PV.L[+t.dataset.li],p=l.p;p.hid=p.hid||[];if(t.checked)p.hid=p.hid.filter(x=>x!==l.nm);else if(!p.hid.includes(l.nm))p.hid.push(l.nm)}savePlans();pvDraw()});
 function pvAll(on){for(const l of PV.L){const p=l.p;p.hid=p.hid||[];if(on)p.hid=p.hid.filter(x=>x!==l.nm);else if(!p.hid.includes(l.nm))p.hid.push(l.nm)}plv.blk=on;savePlans();pvLayers();pvDraw()}
 $('pv_lall').addEventListener('click',()=>pvAll(true));$('pv_lnone').addEventListener('click',()=>pvAll(false));
-/* gestures */
+/* gestures: pan, pinch-zoom, twist-rotate */
 {const cv=$('pv_cv'),P=new Map();let g=null,lastTap=0;
  const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
- const zoomAt=(X,Y,f)=>{const k2=Math.max(1e-4,Math.min(PV.k*f,500));const wx=(X-PV.tx)/PV.k,wy=(Y-PV.ty)/PV.k;PV.k=k2;PV.tx=X-wx*k2;PV.ty=Y-wy*k2;pvDraw()};
- const start=()=>{const a=[...P.values()];if(a.length===1)g={m:1,x:a[0].x,y:a[0].y,tx:PV.tx,ty:PV.ty,t:Date.now(),mv:g&&g.m===2?1:0};else if(a.length>=2){const[p,q]=a;g={m:2,d:Math.hypot(p.x-q.x,p.y-q.y)||1,cx:(p.x+q.x)/2,cy:(p.y+q.y)/2,k:PV.k,tx:PV.tx,ty:PV.ty,mv:1}}};
+ const zoomAt=(X,Y,f)=>{const w=toW(X,Y);PV.k=Math.max(1e-4,Math.min(PV.k*f,500));setAt(w,X,Y);pvDraw()};
+ const start=()=>{const a=[...P.values()];if(a.length===1)g={m:1,x:a[0].x,y:a[0].y,tx:PV.tx,ty:PV.ty,t:Date.now(),mv:g&&g.m===2?1:0};
+  else if(a.length>=2){const[p,q]=a,cx=(p.x+q.x)/2,cy=(p.y+q.y)/2;g={m:2,d:Math.hypot(p.x-q.x,p.y-q.y)||1,a:Math.atan2(q.y-p.y,q.x-p.x),w:toW(cx,cy),k:PV.k,rot:PV.rot,tw:false,mv:1}}};
  cv.addEventListener('pointerdown',e=>{if(!PV)return;e.preventDefault();cv.setPointerCapture(e.pointerId);P.set(e.pointerId,pos(e));start()});
  cv.addEventListener('pointermove',e=>{if(!PV||!P.has(e.pointerId)||!g)return;P.set(e.pointerId,pos(e));const a=[...P.values()];
   if(g.m===1&&a.length===1){const dx=a[0].x-g.x,dy=a[0].y-g.y;if(!g.mv&&Math.hypot(dx,dy)<7)return;g.mv=1;PV.tx=g.tx+dx;PV.ty=g.ty+dy;pvDraw()}
-  else if(g.m===2&&a.length>=2){const[p,q]=a,d=Math.hypot(p.x-q.x,p.y-q.y),cx=(p.x+q.x)/2,cy=(p.y+q.y)/2;const k2=Math.max(1e-4,Math.min(g.k*d/g.d,500));const wx=(g.cx-g.tx)/g.k,wy=(g.cy-g.ty)/g.k;PV.k=k2;PV.tx=cx-wx*k2;PV.ty=cy-wy*k2;pvDraw()}});
+  else if(g.m===2&&a.length>=2){const[p,q]=a,d=Math.hypot(p.x-q.x,p.y-q.y),cx=(p.x+q.x)/2,cy=(p.y+q.y)/2;PV.k=Math.max(1e-4,Math.min(g.k*d/g.d,500));
+   if(!PV.cm){let da=Math.atan2(q.y-p.y,q.x-p.x)-g.a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!g.tw&&Math.abs(da)>.2)g.tw=true;if(g.tw)PV.rot=g.rot+da}
+   setAt(g.w,cx,cy);pvDraw()}});
  const end=e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);P.delete(e.pointerId);
   if(g&&g.m===1&&!g.mv&&P.size===0&&Date.now()-g.t<400&&e.type==='pointerup'){const now=Date.now();if(now-lastTap<300&&!PV.ms){zoomAt(p.x,p.y,2);lastTap=0}else{lastTap=now;pvTap(p.x,p.y)}}
   if(P.size)start();else g=null};
  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
  cv.addEventListener('wheel',e=>{if(!PV)return;e.preventDefault();const p=pos(e);zoomAt(p.x,p.y,Math.exp(-e.deltaY*0.0015))},{passive:false});
  addEventListener('resize',()=>{if(PV)pvDraw()})}
+
 
 let sub='';function route(){let h=location.hash.slice(1);sub='';if(/^set(-|$)/.test(h)){sub=h.slice(4);h='set'}tab=['day','obj','blk','rep','diary','set','scan','plan'].includes(h)?h:'day';$('setlink').toggleAttribute('aria-current',tab==='set');$('dlink').toggleAttribute('aria-current',tab==='diary');$('scanlink').toggleAttribute('aria-current',tab==='scan');document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===(tab==='plan'?'blk':tab)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
 addEventListener('hashchange',route);
