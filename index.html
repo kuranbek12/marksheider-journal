@@ -181,6 +181,56 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
 .mvb{min-width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
 .mvn{position:absolute;top:50%;left:10px;transform:translateY(-50%)}
 body.diary .tabs a[aria-current]{color:var(--mut)}
+/* ---- v11: calmer layout ---- */
+h2.pt{font:800 30px/1.1 var(--f);letter-spacing:-.02em;margin:16px 4px 14px;display:block}
+.chips.sx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px;-webkit-overflow-scrolling:touch}.chips.sx::-webkit-scrollbar{display:none}.chips.sx .chip{flex:none}
+.srch{border-radius:12px;background:var(--fill)!important;border-color:transparent!important;min-height:44px}
+.ki{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent)}.ki svg{width:22px;height:22px}
+.rec{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.rec::before{display:none}
+.rec .rb{flex:1;min-width:0}
+.rec .r1{display:flex;align-items:baseline;gap:10px}.rec .r1 .n{flex:1;min-width:0;font-weight:650;font-size:17px;line-height:1.3}
+.rec time{font-size:13.5px;font-weight:500;padding:0;flex:none}
+.rec .a{font-size:14.5px;line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec .ac{color:var(--k);font-weight:600}
+.rec .itx{font-size:15.5px;line-height:1.35;margin-top:3px}
+.vs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.v{font-size:13.5px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--fill);color:var(--ink);font-variant-numeric:tabular-nums}
+.v.vb{font-size:15px;font-weight:700;background:color-mix(in srgb,var(--k) 12%,var(--card));color:var(--ink)}
+.v.ok{color:var(--grn);background:light-dark(#e6f6ec,#12301f)}.v.bad{color:var(--red);background:light-dark(#fdeceb,#3a1513)}
+.v.st{color:var(--mut)}
+.prog{margin-top:9px}.prog .bar{height:7px;border-radius:99px;background:var(--fill);overflow:hidden}.prog .bar i{display:block;height:100%;border-radius:99px;background:var(--k)}.prog span{display:block;font-size:13.5px;color:var(--mut);margin-top:5px}.prog b{color:var(--ink)}
+.iact{padding:0 16px 8px 68px;gap:20px}
+/* day header with stats */
+.date{grid-template-rows:auto auto}
+.date .stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.date .stats div{background:none;border-radius:0;padding:0 4px;font:inherit;text-align:center}
+.date .stats div+div{border-left:1px solid rgba(255,255,255,.12)}
+.date .stats b{display:block;font:700 22px/1.1 var(--f);color:#fff;letter-spacing:-.01em}.date .stats span{display:inline;font-size:12.5px;color:#aeb4bd}
+/* objects list */
+.ocards{display:block;background:var(--card);border-radius:16px;overflow:hidden;margin-top:12px}
+.ocards:has(.empty){background:none}
+.orow{display:flex;align-items:center;border-bottom:1px solid var(--line)}.orow:last-child{border-bottom:0}
+.om{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 4px 12px 16px;background:none;border:0;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.om .rb{flex:1;min-width:0;display:block}.om .n{display:block;font-weight:650;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.om .a{display:block;font-size:13.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oh{text-align:right;flex:none;font-variant-numeric:tabular-nums}.oh b{display:block;font-size:16px}.oh small{font-size:12.5px;font-weight:600;color:var(--grn)}.oh small.bad{color:var(--red)}
+.oplus{flex:none;width:36px;height:36px;margin:0 12px 0 6px;border-radius:50%;border:0;background:var(--accs);color:var(--acc);font-size:22px;font-weight:500;line-height:1;cursor:pointer}
+/* report */
+.fsum{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:10px;padding:10px 14px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:500 15px var(--f);cursor:pointer;text-align:left}.fsum b{color:var(--acc);font-weight:600;flex:none}
+.fbox{margin-top:4px}
+.rseg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;margin:18px 0 14px;border-radius:12px;background:var(--fill)}
+.rseg button{min-height:38px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 14.5px var(--f);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.rseg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.rseg i{font-style:normal;font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--acc);color:#fff;display:inline-grid;place-items:center}.rseg i:empty{display:none}
+.kp{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.kp div{padding:12px}.kp b{font-size:24px}
+.send{margin-top:14px;background:var(--card);border-radius:18px;padding:14px}
+.btn.wide{width:100%;min-height:54px;font-size:17px}.btn.wide svg{width:21px;height:21px}
+.send3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sq{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:0;border-radius:14px;background:var(--fill);color:var(--ink);font:500 13.5px var(--f);cursor:pointer}
+.rtx{margin-top:14px;background:var(--card);border-radius:16px;overflow:hidden}.rtx summary{padding:14px 16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.rtx summary::after{content:'›';color:var(--mut);transform:rotate(90deg);font-size:20px;line-height:1}.rtx[open] summary::after{transform:rotate(-90deg)}.rtx summary::-webkit-details-marker{display:none}.rtx pre{border-radius:0;border-top:1px solid var(--line);max-height:none}
+/* entry sheet kind chips */
+.chip.kd{display:inline-flex;align-items:center;gap:7px}.chip.kd::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--k)}.chip.kd[aria-pressed=true]{background:var(--k)!important}.chip.kd[aria-pressed=true]::before{background:#fff}
 /* header buttons */
 .top h1{min-width:0}
 .hb{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);flex:none;text-decoration:none;box-shadow:0 1px 3px rgb(0 0 0/.08)}
@@ -243,9 +293,9 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   <div class="date">
    <b id="dnum"></b><div id="dtxt"></div>
    <div class="arrows"><button class="ib" id="prev" aria-label="Предыдущий день">‹</button><button class="ib" id="next" aria-label="Следующий день">›</button></div>
+   <div class="stats" id="stats"></div>
   </div>
   <button class="today" id="tod" hidden>Вернуться к сегодня</button>
-  <div class="stats" id="stats"></div>
   <h2>План на день <small id="pcount"></small></h2>
   <ul class="plan" id="plan"></ul>
   <form class="addt" id="tform"><input id="tnew" placeholder="Добавить работу в план" aria-label="Новая работа"><button class="btn line" aria-label="Добавить">+</button></form>
@@ -255,10 +305,9 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
  </section>
 
  <section data-tab="obj" hidden>
-  <h2 style="margin-top:20px">Объекты</h2>
-  <p style="margin:0 4px;color:var(--mut);font-size:15px">Последняя проверка и последняя отметка по каждому забою и отвалу.</p>
-  <div class="chips" id="ofil" style="margin-top:12px"></div>
-  <input id="osearch" placeholder="Поиск объекта" aria-label="Поиск объекта" style="margin-top:10px">
+  <h2 class="pt">Объекты</h2>
+  <input id="osearch" type="search" placeholder="Поиск объекта" aria-label="Поиск объекта" class="srch">
+  <div class="chips sx" id="ofil" style="margin-top:10px"></div>
   <div class="ocards" id="ocards"></div>
   <h2 id="hh">История</h2>
   <div id="hist"></div>
@@ -275,8 +324,8 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 
  <section data-tab="blk" hidden>
   <div id="bl_list">
-   <h2 style="margin-top:20px">Блоки <small>проект на бурение</small></h2>
-   <label class="btn red" for="bl_file" style="width:100%">Открыть файл AutoCAD (DXF / DWG)</label><input type="file" id="bl_file" hidden>
+   <h2 class="pt">Блоки</h2>
+   <label class="btn red" for="bl_file" style="width:100%">Открыть файл AutoCAD (DXF)</label><input type="file" id="bl_file" hidden>
    <p class="hint" id="bl_hint">Откройте проект на бурение: скважины появятся на плане. На каждой скважине можно отметить разбивку и записать фактическую глубину — перебур и недобур посчитаются сразу.</p>
    <div class="ocards" id="bl_cards"></div>
   </div>
@@ -318,24 +367,30 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
  </section>
 
  <section data-tab="rep" hidden>
-  <h2 style="margin-top:20px">Отчёт за период</h2>
-  <div class="chips" id="pre"></div>
-  <div class="g2" style="margin-top:12px">
+  <h2 class="pt">Отчёт</h2>
+  <div class="chips sx" id="pre"></div>
+  <button class="fsum" id="rfbtn" aria-expanded="false"><span id="rfsum"></span><b>Изменить</b></button>
+  <div class="g2 fbox" id="rflt" hidden>
    <div><label class="lb" for="rf" style="margin-top:0">С</label><input type="date" id="rf"></div>
    <div><label class="lb" for="rt" style="margin-top:0">По</label><input type="date" id="rt"></div>
    <div><label class="lb" for="rk">Тип объекта</label><select id="rk"></select></div>
    <div><label class="lb" for="ro">Объект содержит</label><input id="ro" placeholder="напр. Забой 3"></div>
   </div>
-  <div class="kp" id="rkp"></div>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button class="btn red" id="xl">Отправить Excel</button><button class="btn line" id="sh">Отправить текстом</button><button class="btn line" id="cp">Копировать текст</button><button class="btn line" id="mzip">Фото и видео (ZIP)</button></div>
-  <h2>Маркшейдерские указания <small id="icount"></small></h2>
-  <div class="chips" id="ifil"></div>
-  <div class="feed" id="ilist" style="margin-top:10px"></div>
-  <button class="btn line" id="inew" style="margin-top:10px;width:100%">+ Новое указание</button>
-  <h2>Текст отчёта</h2>
-  <pre id="rtext"></pre>
-  <h2>Записи за период</h2>
-  <div class="scroll"><table class="stack" id="rtab"></table></div>
+  <div class="rseg" id="rseg" role="tablist"><button data-rs="sum" aria-pressed="true">Сводка</button><button data-rs="ind">Указания <i id="icount"></i></button><button data-rs="tab">Записи</button></div>
+  <div data-rp="sum">
+   <div class="kp" id="rkp"></div>
+   <div class="send"><button class="btn red wide" id="xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Отправить Excel</button>
+    <div class="send3"><button class="sq" id="sh"><span class="ki" style="--k:#0ea5e9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Текстом</button><button class="sq" id="cp"><span class="ki" style="--k:#8b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span>Копировать</button><button class="sq" id="mzip"><span class="ki" style="--k:#16a34a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span>Фото ZIP</button></div></div>
+   <details class="rtx"><summary>Текст отчёта</summary><pre id="rtext"></pre></details>
+  </div>
+  <div data-rp="ind" hidden>
+   <div class="chips sx" id="ifil"></div>
+   <div class="feed" id="ilist" style="margin-top:10px"></div>
+   <button class="btn line" id="inew" style="margin-top:12px;width:100%">+ Новое указание</button>
+  </div>
+  <div data-rp="tab" hidden>
+   <div class="scroll"><table class="stack" id="rtab"></table></div>
+  </div>
  </section>
  <section data-tab="set" hidden>
   <div class="sv" data-sv="">
@@ -348,7 +403,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
     <a href="#set-sig" class="row"><span class="ico" style="--c1:#a855f7;--c2:#6366f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-1 4-4 6-4s1.5 3 4 3 3-3 6-3"/><path d="M14.5 4.5l3 3L9 16l-4 1 1-4z"/></svg></span><span class="rt">Подпись маркшейдера<small id="st_sig">Не сохранена</small></span><img id="st_sigimg" class="sigmini" alt="" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
    <p class="glab">Телефон</p>
    <div class="grp"><a href="#set-data" class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="rt">Копия и память<small id="st_data">…</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
-    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 9 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 11 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
   </div>
 
   <div class="sv" data-sv="cloud" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
@@ -393,7 +448,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 9</p></div>
+   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 11</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -518,11 +573,19 @@ function objects(rs){const m=new Map();for(const r of rs){const k=(r.obj||'').tr
 
 /* ---------- day ---------- */
 let cur=ds(new Date()),tab='day';
+/* object kinds: colour + icon */
+const KSV=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const KC={'Забой':['#ef6a12',KSV('<path d="M3 20h18"/><path d="M5 20l4-9 4 5 3-4 4 8"/>')],'Отвал':['#b7791f',KSV('<path d="M2 19h20"/><path d="M4 19c2-5 5-9 8-9s6 4 8 9"/>')],'Уступ':['#8b5cf6',KSV('<path d="M3 20h5v-5h5v-5h5V5h3"/>')],'Блок':['#2563eb',KSV('<circle cx="7" cy="7" r="1.8"/><circle cx="17" cy="7" r="1.8"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/><circle cx="12" cy="12" r="1.8"/>')],'Склад':['#16a34a',KSV('<path d="M3 19l5-8 4 5 3-3 6 6z"/><path d="M3 19h18"/>')],'Дорога':['#64748b',KSV('<path d="M8 3L5 21M16 3l3 18M12 5v2M12 11v2M12 17v2"/>')],'Другое':['#94a3b8',KSV('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>')],'IND':['#e11d48',KSV('<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>')]};
+const kc=k=>KC[k]||KC['Другое'];
+const kIco=k=>{const[c,i]=kc(k);return `<span class="ki" style="--k:${c}">${i}</span>`};
 function recRow(r,ctl){const dh=Number.isFinite(r.hf)&&Number.isFinite(r.hp)?r.hf-r.hp:NaN;
  if(r.act===IND)return indRow(r,ctl);
- return `<button class="rec" ${ctl?`data-ed="${esc(r.id)}" data-d="${esc(r.date)}"`:'tabindex="-1"'}><time>${esc(r.time||'')}</time><div><div class="t">${esc(r.kind)} · ${esc(r.act)}</div><div class="n">${esc(r.obj||'—')}</div>${Number.isFinite(r.cnt)||Number.isFinite(r.left)?`<div class="a"><b style="color:var(--ink)">Разбито ${Number.isFinite(r.cnt)?r.cnt:'—'}</b>${Number.isFinite(r.left)?` · осталось ${r.left}`:''}${Number.isFinite(r.tot)?` из ${r.tot}`:''}</div>`:''}${r.note||Number.isFinite(r.vol)?`<div class="a">${Number.isFinite(r.vol)?'Объём '+Math.round(r.vol).toLocaleString('ru-RU')+' м³. ':''}${esc(r.note||'')}</div>`:''}${recMedia(r)}</div><div class="h">${Number.isFinite(r.hf)?fm(r.hf):''}${Number.isFinite(dh)?`<small class="${Math.abs(dh)>TOL?'bad':''}">${sg(dh)} от ${fm(r.hp)}</small>`:''}</div></button>`}
+ const v=[];if(Number.isFinite(r.hf))v.push(`<span class="v vb">${fm(r.hf)}</span>`);if(Number.isFinite(dh))v.push(`<span class="v ${Math.abs(dh)>TOL?'bad':'ok'}">${sg(dh)} от ${fm(r.hp)}</span>`);if(Number.isFinite(r.vol))v.push(`<span class="v">${Math.round(r.vol).toLocaleString('ru-RU')} м³</span>`);
+ const hasP=Number.isFinite(r.cnt)||Number.isFinite(r.left),tot=Number.isFinite(r.tot)?r.tot:(Number.isFinite(r.cnt)&&Number.isFinite(r.left)?r.cnt+r.left:NaN),done=Number.isFinite(tot)&&Number.isFinite(r.left)?tot-r.left:r.cnt;
+ const prog=hasP?`<div class="prog"><div class="bar"><i style="width:${Number.isFinite(tot)&&tot>0?Math.min(100,Math.round(done/tot*100)):0}%"></i></div><span>Разбито <b>${Number.isFinite(r.cnt)?r.cnt:'—'}</b>${Number.isFinite(r.left)?` · осталось <b>${r.left}</b>`:''}${Number.isFinite(r.tot)?` из ${r.tot}`:''}</span></div>`:'';
+ return `<button class="rec" style="--k:${kc(r.kind)[0]}" ${ctl?`data-ed="${esc(r.id)}" data-d="${esc(r.date)}"`:'tabindex="-1"'}>${kIco(r.kind)}<div class="rb"><div class="r1"><span class="n">${esc(r.obj||'—')}</span><time>${esc(r.time||'')}</time></div><div class="a"><b class="ac">${esc(r.act)}</b>${r.note?' · '+esc(r.note):''}</div>${v.length?`<div class="vs">${v.join('')}</div>`:''}${prog}${recMedia(r)}</div></button>`}
 function indRow(r,ctl){const cls=r.st==='done'?'ok':r.st==='no'||overdue(r)?'bad':'';
- return `<button class="rec ind" ${ctl?`data-ed="${esc(r.id)}" data-d="${esc(r.date)}"`:'tabindex="-1"'}><time>${esc(r.time||'')}</time><div><div class="t">Указание${r.num?' № '+r.num:''}${r.to?' → '+esc(r.to):''}</div><div class="n">${esc(r.note||'(без текста)')}</div><div class="a">${r.obj?esc(r.obj)+' · ':''}${esc(hum(r.date))}${r.due?' · срок '+esc(hum(r.due)):''}</div>${recMedia(r)}</div><div class="h"><small class="st ${cls}">${overdue(r)?'Просрочено':stName(r.st)}</small></div></button>`}
+ return `<button class="rec ind" style="--k:${kc('IND')[0]}" ${ctl?`data-ed="${esc(r.id)}" data-d="${esc(r.date)}"`:'tabindex="-1"'}>${kIco('IND')}<div class="rb"><div class="r1"><span class="n">Указание${r.num?' № '+r.num:''}</span><time>${esc(r.time||'')}</time></div><div class="itx">${esc(r.note||'(без текста)')}</div><div class="a">${r.to?'→ '+esc(r.to)+' · ':''}${r.obj?esc(r.obj)+' · ':''}${r.due?'срок '+esc(hum(r.due)):esc(hum(r.date))}</div><div class="vs"><span class="v st ${cls}">${overdue(r)?'Просрочено':stName(r.st)}</span></div>${recMedia(r)}</div></button>`}
 function indText(r){return [`МАРКШЕЙДЕРСКОЕ УКАЗАНИЕ${r.num?' № '+r.num:''} от ${hum(r.date)}${r.time?' '+r.time:''}`,r.to?`Кому: ${r.to}`:'',r.obj?`Объект: ${r.obj}`:'',`Указание: ${r.note||''}`,Number.isFinite(r.hp)?`Проектная отметка: ${fm(r.hp)} м`:'',r.due?`Срок: ${hum(r.due)}`:'',`Статус: ${stName(r.st)}`].filter(Boolean).join('\n')}
 function renderDay(){const d=days[cur]||{tasks:[],recs:[]},dt=pd(cur),td=ds(new Date());
  $('dnum').textContent=dt.getDate();$('dtxt').innerHTML=`${MON[dt.getMonth()]} ${dt.getFullYear()}<span>${WD[dt.getDay()]}${cur===td?', сегодня':''}</span>`;$('tod').hidden=cur===td;
@@ -541,7 +604,7 @@ $('feed').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(
 
 /* ---------- entry sheet ---------- */
 let sSt='',sK=KINDS[0],sA=ACTS[0],sEdit=null,sDate=null,hpAuto=false,lastFocus=null;
-$('s_kinds').innerHTML=KINDS.map(k=>`<button type="button" class="chip" data-k="${k}">${k}</button>`).join('');
+$('s_kinds').innerHTML=KINDS.map(k=>`<button type="button" class="chip kd" data-k="${k}" style="--k:${kc(k)[0]}">${k}</button>`).join('');
 $('s_acts').innerHTML=ACTS.map(a=>`<button type="button" class="chip" data-a="${a}">${a}</button>`).join('');
 function pressK(){document.querySelectorAll('#s_kinds .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sK));recent()}
 function pressA(){document.querySelectorAll('#s_acts .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===sA));const i=sA===IND,z=sA==='Разбивка';$('s_rz').hidden=!z;$('s_marks').hidden=z;$('s_dlt').hidden=z;if(z)fillRz();$('s_ind').hidden=!i;$('s_hf').closest('div').hidden=i;$('s_notel').textContent=i?'Текст указания':'Примечание';$('s_note').placeholder=i?'напр. Отработать забой до отм. 540,00, не допускать перебора':'напр. подошва ровная';$('s_note').rows=i?4:2;if(i)tos()}
@@ -598,14 +661,15 @@ function renderObj(){const rs=allRecs(),q=$('osearch').value.trim().toLowerCase(
  $('ofil').innerHTML=['Все',...KINDS].map(k=>`<button class="chip" data-fk="${k}" aria-pressed="${fk===k}">${k}</button>`).join('');
  const os=objects(rs).filter(o=>(fk==='Все'||o.kind===fk)&&(!q||o.obj.toLowerCase().includes(q)));
  $('ocards').innerHTML=os.length?os.map(o=>{const L=o.lastH,dh=L&&Number.isFinite(L.hp)?L.hf-L.hp:NaN,ago=Math.round((td-pd(o.last.date))/864e5);
-  return `<div class="oc"><div class="t">${esc(o.kind)} · ${ago===0?'сегодня':ago===1?'вчера':ago+' '+plural(ago,'день','дня','дней')+' назад'}</div><div class="n">${esc(o.obj)}</div><div class="h">${L?fm(L.hf):'—'}</div><div class="d ${Math.abs(dh)>TOL?'bad':''}">${L?(Number.isFinite(dh)?`${sg(dh)} от проекта ${fm(L.hp)}`:'без проектной отметки'):'отметок нет'}</div><div class="d">${esc(o.last.act)} ${esc(hum(o.last.date))} · всего ${o.n}</div><button class="btn line" data-new="${esc(o.obj)}" data-k="${esc(o.kind)}">+ Запись</button></div>`}).join(''):'<div class="empty">Объектов нет. Они появятся после первой записи.</div>';
+  const when=ago===0?'сегодня':ago===1?'вчера':ago+' '+plural(ago,'день','дня','дней')+' назад';
+  return `<div class="orow"><button class="om" data-of="${esc(o.obj)}">${kIco(o.kind)}<span class="rb"><span class="n">${esc(o.obj)}</span><span class="a">${esc(o.last.act)} · ${when} · ${o.n} ${plural(o.n,'запись','записи','записей')}</span></span>${L?`<span class="oh"><b>${fm(L.hf)}</b>${Number.isFinite(dh)?`<small class="${Math.abs(dh)>TOL?'bad':'ok'}">${sg(dh)}</small>`:''}</span>`:''}</button><button class="oplus" data-new="${esc(o.obj)}" data-k="${esc(o.kind)}" aria-label="Новая запись: ${esc(o.obj)}">+</button></div>`}).join(''):'<div class="empty">Объектов нет. Они появятся после первой записи.</div>';
  const hs=rs.filter(r=>(fk==='Все'||r.kind===fk)&&(!q||(r.obj||'').toLowerCase().includes(q))).reverse().slice(0,300);
  $('hh').textContent=q?`История: ${hs.length} ${plural(hs.length,'запись','записи','записей')}`:'История';
  let o='',last='';for(const r of hs){if(r.date!==last){o+=`<div class="dayh">${esc(hum(r.date))}<span>${WD[pd(r.date).getDay()]}</span></div>`;last=r.date}o+=recRow(r,true)}
  $('hist').innerHTML=o||'<div class="empty">Записей нет.</div>'}
 $('ofil').addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(b){fk=b.dataset.fk;renderObj()}});
 $('osearch').addEventListener('input',renderObj);
-$('ocards').addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(b)openSheet({obj:b.dataset.new,kind:b.dataset.k})});
+$('ocards').addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(b){openSheet({obj:b.dataset.new,kind:b.dataset.k});return}const o=e.target.closest('[data-of]');if(o){$('osearch').value=o.dataset.of;renderObj();$('hh').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('hist').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)openSheet({id:b.dataset.ed,date:b.dataset.d})});
 
 /* ---------- report ---------- */
@@ -634,7 +698,7 @@ function repText(R){const L=[`Маркшейдерский отчёт за ${R.f
  return L.join('\n')}
 let ifk='all';
 function renderInd(R){const L=R.ind.slice().reverse().filter(r=>ifk==='all'||(ifk==='open'?!r.st:r.st==='done'));const open=R.ind.filter(r=>!r.st).length;
- $('icount').textContent=R.ind.length?`${R.ind.length}, открыто ${open}`:'';
+ $('icount').textContent=open?String(open):'';
  $('ifil').innerHTML=[['all','Все'],['open','Открытые'],['done','Выполненные']].map(([v,n])=>`<button class="chip" data-if="${v}" aria-pressed="${ifk===v}">${n}</button>`).join('');
  $('ilist').innerHTML=L.length?L.map(r=>`<div class="irow">${indRow(r,true)}<div class="iact">${r.st!=='done'?`<button class="lnk" data-idone="${esc(r.id)}" data-d="${esc(r.date)}">✓ Выполнено</button>`:`<button class="lnk" data-iopen="${esc(r.id)}" data-d="${esc(r.date)}">Вернуть в работу</button>`}<button class="lnk" data-iblank="${esc(r.id)}" data-d="${esc(r.date)}">Бланк PDF</button><button class="lnk" data-ish="${esc(r.id)}" data-d="${esc(r.date)}" style="color:var(--mut)">Текстом</button></div></div>`).join(''):'<div class="empty">За этот период указаний нет.</div>'}
 $('ifil').addEventListener('click',e=>{const b=e.target.closest('[data-if]');if(b){ifk=b.dataset.if;renderRep()}});
@@ -645,7 +709,12 @@ $('ilist').addEventListener('click',async e=>{const g=(b,k)=>(days[b.dataset.d]?
  if(b=e.target.closest('[data-iblank]')){openBlank(b.dataset.d,b.dataset.iblank);return}
  if(b=e.target.closest('[data-ish]')){const r=g(b,'ish');if(!r)return;const t=indText(Object.assign({date:b.dataset.d},r));if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x&&x.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Текст указания скопирован')}catch(x){msg('Не удалось отправить')}return}
  if(b=e.target.closest('[data-ed]'))openSheet({id:b.dataset.ed,date:b.dataset.d})});
+let rsub='sum';
+$('rseg').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;rsub=b.dataset.rs;renderRep()});
+$('rfbtn').addEventListener('click',()=>{const h=!$('rflt').hidden;$('rflt').hidden=h;$('rfbtn').setAttribute('aria-expanded',String(!h));$('rfbtn').querySelector('b').textContent=h?'Изменить':'Скрыть'});
 function renderRep(){preChips();storageNote();const R=repData();renderInd(R);
+ for(const b of document.querySelectorAll('#rseg [data-rs]'))b.setAttribute('aria-pressed',String(b.dataset.rs===rsub));for(const d of document.querySelectorAll('[data-rp]'))d.hidden=d.dataset.rp!==rsub;
+ {const k=$('rk').value,q=$('ro').value.trim();$('rfsum').textContent=`${R.f?hum(R.f):'…'} — ${R.t?hum(R.t):'…'}${k&&k!=='Все'?' · '+k:''}${q?' · «'+q+'»':''}`}
  $('rkp').innerHTML=[[R.work.size,'рабочих дней'],[R.tasks.length?R.tasks.filter(x=>x.done).length+'/'+R.tasks.length:'—','план'],[R.rs.length,'записей'],[R.rs.filter(r=>Number.isFinite(r.hf)).length,'отметок'],[R.ind.length,'указаний'],[R.objs.length,'объектов']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('');
  $('rtext').textContent=repText(R);
  $('rtab').innerHTML='<thead><tr><th>Дата</th><th>Время</th><th>Объект</th><th>Что сделано</th><th class="r">Отметка</th><th class="r">Проект</th><th class="r">Δ</th><th>Примечание</th></tr></thead><tbody>'+(R.rs.length?R.rs.map(r=>`<tr><td>${esc(hum(r.date))}</td><td>${esc(r.time||'')}</td><td>${esc(r.obj)}<br><span style="color:var(--mut)">${esc(r.kind)}</span></td><td>${esc(r.act)}</td><td class="r">${fm(r.hf)}</td><td class="r">${fm(r.hp)}</td><td class="r">${Number.isFinite(r.hf)&&Number.isFinite(r.hp)?sg(r.hf-r.hp):''}</td><td>${esc(r.note||'')}${Number.isFinite(r.vol)?(r.note?'. ':'')+'Объём '+Math.round(r.vol)+' м³':''}</td></tr>`).join(''):'<tr><td colspan="8" style="color:var(--mut)">За этот период записей нет.</td></tr>')+'</tbody>'}
