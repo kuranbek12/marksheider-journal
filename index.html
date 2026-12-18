@@ -167,6 +167,22 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
 
 .sigpad{display:block;width:100%;height:170px;background:#fff;border:2px dashed #c7c7cc;border-radius:12px;touch-action:none}
 #ib .foot .btn:first-child{flex:0 0 auto}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.mgrid:empty{display:none}
+.mth{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--fill)}
+.mth img{width:100%;height:100%;object-fit:cover;display:block}
+.mth .mopen{all:unset;display:block;width:100%;height:100%;cursor:pointer}
+.mth .mdel{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.mth .vd{position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:2px 6px;border-radius:6px}
+.mth.miss{background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 6px,var(--line) 6px,var(--line) 12px)}
+.mstrip{display:flex;gap:5px;margin-top:6px;align-items:center}
+.mth.sm{width:46px;height:46px;border-radius:8px;flex:none;cursor:zoom-in}.mth.sm .vd{font-size:10px;padding:0 4px;left:3px;bottom:3px}
+.mstrip .more{font-size:13px;color:var(--mut);font-weight:600}
+#mv{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column}
+.mvbar{display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top,0px)) 10px 10px;color:#fff;font-weight:600}
+#mv_box{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.mvb{min-width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
+.mvn{position:absolute;top:50%;left:10px;transform:translateY(-50%)}
 #inst{margin-top:12px;padding:14px 16px;background:var(--accs);border-radius:16px}
 @media(prefers-reduced-motion:reduce){#msg{transition:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
@@ -257,7 +273,7 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
    <div><label class="lb" for="ro">Объект содержит</label><input id="ro" placeholder="напр. Забой 3"></div>
   </div>
   <div class="kp" id="rkp"></div>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button class="btn red" id="xl">Отправить Excel</button><button class="btn line" id="sh">Отправить текстом</button><button class="btn line" id="cp">Копировать текст</button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button class="btn red" id="xl">Отправить Excel</button><button class="btn line" id="sh">Отправить текстом</button><button class="btn line" id="cp">Копировать текст</button><button class="btn line" id="mzip">Фото и видео (ZIP)</button></div>
   <h2>Маркшейдерские указания <small id="icount"></small></h2>
   <div class="chips" id="ifil"></div>
   <div class="feed" id="ilist" style="margin-top:10px"></div>
@@ -276,9 +292,9 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
    <div id="pf_padw" hidden style="margin-top:12px"><canvas id="pf_pad" class="sigpad"></canvas><div style="display:flex;gap:10px;margin-top:10px"><button class="btn line" id="pf_clr">Стереть</button><button class="btn red" id="pf_ok" style="flex:1">Сохранить подпись</button></div></div>
   </div>
   <h2>Данные</h2>
-  <div class="panel"><p style="margin:0 0 4px;color:var(--mut)" id="bnote"></p>
-  <p style="margin:0;color:var(--mut);font-size:15px">Все записи хранятся только в этом телефоне. Раз в неделю сохраняйте копию в «Файлы» или отправляйте себе в Telegram: если телефон потеряется или сломается, журнал восстановится из копии.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="btn" id="bk">Сохранить копию</button><label class="btn line" for="rs">Восстановить из копии</label><input type="file" id="rs" accept=".json,application/json" hidden></div></div>
+  <div class="panel"><p style="margin:0 0 4px;color:var(--mut)" id="bnote"></p><p style="margin:0 0 4px;color:var(--mut);font-size:15px" id="snote"></p>
+  <p style="margin:0;color:var(--mut);font-size:15px">Все записи, фото и видео хранятся только в этом телефоне. Копия журнала — это записи без фото; фото и видео сохраняйте отдельно кнопкой «Фото и видео (ZIP)» в отчёте (их тоже можно восстановить отсюда). Раз в неделю сохраняйте копию в «Файлы» или отправляйте себе в Telegram: если телефон потеряется или сломается, журнал восстановится из копии.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="btn" id="bk">Сохранить копию</button><label class="btn line" for="rs">Восстановить из копии</label><input type="file" id="rs" accept=".json,.zip,application/json,application/zip" hidden></div></div>
  </section>
 </div>
 
@@ -317,6 +333,9 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
   <div id="s_dlt"></div>
   <label class="lb" for="s_note" id="s_notel">Примечание</label>
   <textarea id="s_note" rows="2" placeholder="напр. подошва ровная"></textarea>
+  <span class="lb">Фото и видео <span id="s_mcount"></span></span>
+  <div class="mgrid" id="s_media"></div>
+  <div style="display:flex;gap:6px 16px;margin-top:8px;flex-wrap:wrap;align-items:center"><label class="btn line" for="s_mfile">📷 Снять или выбрать</label><input type="file" id="s_mfile" accept="image/*,video/*" multiple hidden><button class="lnk" id="s_mshare" type="button" hidden>Отправить все</button></div>
   <details class="more"><summary>Время и объём</summary>
    <div class="g2"><div><label class="lb" for="s_tm">Время</label><input id="s_tm" type="time"></div><div><label class="lb" for="s_vol">Объём, м³</label><input id="s_vol" inputmode="decimal"></div></div>
   </details>
@@ -331,6 +350,11 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
   <div id="ib_padw" hidden style="margin-top:6px"><span class="lb" style="margin-top:4px">Подпись получившего — пальцем в рамке</span><canvas id="ib_pad" class="sigpad"></canvas><div style="display:flex;gap:10px;margin-top:10px"><button class="btn line" id="ib_clr">Стереть</button><button class="btn red" id="ib_ok" style="flex:1">Сохранить подпись</button></div></div>
   <div class="foot"><button class="btn line" id="ib_jpg">Фото</button><button class="btn red" id="ib_pdf">Отправить PDF</button></div>
  </div>
+</div>
+<div id="mv" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото">
+ <div class="mvbar"><button class="mvb" id="mv_close" aria-label="Закрыть">×</button><span id="mv_n"></span><button class="mvb" id="mv_share" aria-label="Отправить" style="font-size:16px;width:auto;padding:0 14px">Отправить</button></div>
+ <div id="mv_box"></div>
+ <button class="mvb mvn" id="mv_prev" aria-label="Предыдущее">‹</button><button class="mvb mvn" id="mv_next" aria-label="Следующее" style="right:10px;left:auto">›</button>
 </div>
 <div id="msg" role="status" aria-live="polite"><span id="mtext"></span><button id="mundo" hidden>Отменить</button></div>
 
@@ -380,9 +404,9 @@ function objects(rs){const m=new Map();for(const r of rs){const k=(r.obj||'').tr
 let cur=ds(new Date()),tab='day';
 function recRow(r,ctl){const dh=Number.isFinite(r.hf)&&Number.isFinite(r.hp)?r.hf-r.hp:NaN;
  if(r.act===IND)return indRow(r,ctl);
- return `<button class="rec" ${ctl?`data-ed="${esc(r.id)}" data-d="${esc(r.date)}"`:'tabindex="-1"'}><time>${esc(r.time||'')}</time><div><div class="t">${esc(r.kind)} · ${esc(r.act)}</div><div class="n">${esc(r.obj||'—')}</div>${Number.isFinite(r.cnt)||Number.isFinite(r.left)?`<div class="a"><b style="color:var(--ink)">Разбито ${Number.isFinite(r.cnt)?r.cnt:'—'}</b>${Number.isFinite(r.left)?` · осталось ${r.left}`:''}${Number.isFinite(r.tot)?` из ${r.tot}`:''}</div>`:''}${r.note||Number.isFinite(r.vol)?`<div class="a">${Number.isFinite(r.vol)?'Объём '+Math.round(r.vol).toLocaleString('ru-RU')+' м³. ':''}${esc(r.note||'')}</div>`:''}</div><div class="h">${Number.isFinite(r.hf)?fm(r.hf):''}${Number.isFinite(dh)?`<small class="${Math.abs(dh)>TOL?'bad':''}">${sg(dh)} от ${fm(r.hp)}</small>`:''}</div></button>`}
+ return `<button class="rec" ${ctl?`data-ed="${esc(r.id)}" data-d="${esc(r.date)}"`:'tabindex="-1"'}><time>${esc(r.time||'')}</time><div><div class="t">${esc(r.kind)} · ${esc(r.act)}</div><div class="n">${esc(r.obj||'—')}</div>${Number.isFinite(r.cnt)||Number.isFinite(r.left)?`<div class="a"><b style="color:var(--ink)">Разбито ${Number.isFinite(r.cnt)?r.cnt:'—'}</b>${Number.isFinite(r.left)?` · осталось ${r.left}`:''}${Number.isFinite(r.tot)?` из ${r.tot}`:''}</div>`:''}${r.note||Number.isFinite(r.vol)?`<div class="a">${Number.isFinite(r.vol)?'Объём '+Math.round(r.vol).toLocaleString('ru-RU')+' м³. ':''}${esc(r.note||'')}</div>`:''}${recMedia(r)}</div><div class="h">${Number.isFinite(r.hf)?fm(r.hf):''}${Number.isFinite(dh)?`<small class="${Math.abs(dh)>TOL?'bad':''}">${sg(dh)} от ${fm(r.hp)}</small>`:''}</div></button>`}
 function indRow(r,ctl){const cls=r.st==='done'?'ok':r.st==='no'||overdue(r)?'bad':'';
- return `<button class="rec ind" ${ctl?`data-ed="${esc(r.id)}" data-d="${esc(r.date)}"`:'tabindex="-1"'}><time>${esc(r.time||'')}</time><div><div class="t">Указание${r.num?' № '+r.num:''}${r.to?' → '+esc(r.to):''}</div><div class="n">${esc(r.note||'(без текста)')}</div><div class="a">${r.obj?esc(r.obj)+' · ':''}${esc(hum(r.date))}${r.due?' · срок '+esc(hum(r.due)):''}</div></div><div class="h"><small class="st ${cls}">${overdue(r)?'Просрочено':stName(r.st)}</small></div></button>`}
+ return `<button class="rec ind" ${ctl?`data-ed="${esc(r.id)}" data-d="${esc(r.date)}"`:'tabindex="-1"'}><time>${esc(r.time||'')}</time><div><div class="t">Указание${r.num?' № '+r.num:''}${r.to?' → '+esc(r.to):''}</div><div class="n">${esc(r.note||'(без текста)')}</div><div class="a">${r.obj?esc(r.obj)+' · ':''}${esc(hum(r.date))}${r.due?' · срок '+esc(hum(r.due)):''}</div>${recMedia(r)}</div><div class="h"><small class="st ${cls}">${overdue(r)?'Просрочено':stName(r.st)}</small></div></button>`}
 function indText(r){return [`МАРКШЕЙДЕРСКОЕ УКАЗАНИЕ${r.num?' № '+r.num:''} от ${hum(r.date)}${r.time?' '+r.time:''}`,r.to?`Кому: ${r.to}`:'',r.obj?`Объект: ${r.obj}`:'',`Указание: ${r.note||''}`,Number.isFinite(r.hp)?`Проектная отметка: ${fm(r.hp)} м`:'',r.due?`Срок: ${hum(r.due)}`:'',`Статус: ${stName(r.st)}`].filter(Boolean).join('\n')}
 function renderDay(){const d=days[cur]||{tasks:[],recs:[]},dt=pd(cur),td=ds(new Date());
  $('dnum').textContent=dt.getDate();$('dtxt').innerHTML=`${MON[dt.getMonth()]} ${dt.getFullYear()}<span>${WD[dt.getDay()]}${cur===td?', сегодня':''}</span>`;$('tod').hidden=cur===td;
@@ -425,9 +449,9 @@ function fillHp(){const o=$('s_obj').value.trim().toLowerCase();if(!o||($('s_hp'
 function delta(){const f=num($('s_hf').value),p=num($('s_hp').value),el=$('s_dlt');if(Number.isFinite(f)&&Number.isFinite(p)){const d=f-p;el.textContent=`Отклонение от проекта: ${sg(d)} м`;el.style.color=Math.abs(d)>TOL?'var(--red)':'var(--mut)'}else el.textContent=hpAuto&&$('s_hp').value?'Проектная отметка взята из прошлой записи':''}
 $('s_obj').addEventListener('change',fillHp);$('s_obj').addEventListener('blur',fillHp);$('s_obj').addEventListener('input',()=>{if(sA==='Разбивка')fillRz()});
 $('s_hf').addEventListener('input',delta);$('s_hp').addEventListener('input',()=>{hpAuto=false;delta()});
-function openSheet(ed){lastFocus=document.activeElement;sEdit=null;sDate=tab==='day'?cur:ds(new Date());hpAuto=false;
+function openSheet(ed){lastFocus=document.activeElement;mediaReset([]);sEdit=null;sDate=tab==='day'?cur:ds(new Date());hpAuto=false;
  for(const i of['s_obj','s_hf','s_hp','s_note','s_tm','s_vol','s_to','s_due','s_tot','s_cnt','s_left'])$(i).value='';sSt='';leftMan=false;totAuto=false;
- if(ed&&ed.id){const r=(days[ed.date]?.recs||[]).find(x=>x.id===ed.id);if(r){sEdit=r.id;sDate=ed.date;sK=normK(r.kind);sA=normA(r.act);$('s_obj').value=r.obj||'';$('s_hf').value=fm(r.hf);$('s_hp').value=fm(r.hp);$('s_note').value=r.note||'';$('s_tm').value=r.time||'';$('s_vol').value=Number.isFinite(r.vol)?r.vol:'';$('s_to').value=r.to||'';$('s_due').value=r.due||'';sSt=r.st||'';for(const k of['tot','cnt','left'])$('s_'+k).value=Number.isFinite(r[k])?r[k]:'';leftMan=Number.isFinite(r.left)}}
+ if(ed&&ed.id){const r=(days[ed.date]?.recs||[]).find(x=>x.id===ed.id);if(r){sEdit=r.id;sDate=ed.date;sK=normK(r.kind);sA=normA(r.act);$('s_obj').value=r.obj||'';$('s_hf').value=fm(r.hf);$('s_hp').value=fm(r.hp);$('s_note').value=r.note||'';$('s_tm').value=r.time||'';$('s_vol').value=Number.isFinite(r.vol)?r.vol:'';$('s_to').value=r.to||'';$('s_due').value=r.due||'';sSt=r.st||'';for(const k of['tot','cnt','left'])$('s_'+k).value=Number.isFinite(r[k])?r[k]:'';leftMan=Number.isFinite(r.left);mediaReset(r.media)}}
  else if(ed&&ed.act){sA=ed.act;sK='Другое'}
  else if(sA===IND)sA=ACTS[0];
  else if(ed&&ed.obj){sK=ed.kind||sK;$('s_obj').value=ed.obj}
@@ -436,8 +460,8 @@ function openSheet(ed){lastFocus=document.activeElement;sEdit=null;sDate=tab==='
 function closeSheet(){$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
 $('fab').addEventListener('click',()=>openSheet());$('s_close').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('ib').hidden)closeBlank();else if(!$('sheet').hidden)closeSheet()});
-$('s_save').addEventListener('click',()=>{const obj=$('s_obj').value.trim(),hf=num($('s_hf').value),hp=num($('s_hp').value),vol=num($('s_vol').value);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mv').hidden)closeViewer();else if(!$('ib').hidden)closeBlank();else if(!$('sheet').hidden)closeSheet()});
+$('s_save').addEventListener('click',async()=>{const obj=$('s_obj').value.trim(),hf=num($('s_hf').value),hp=num($('s_hp').value),vol=num($('s_vol').value);
  const isI=sA===IND;
  if(!obj&&!isI){msg('Укажите объект');$('s_obj').focus();return}
  if(isI&&!$('s_note').value.trim()){msg('Напишите текст указания');$('s_note').focus();return}
@@ -446,10 +470,11 @@ $('s_save').addEventListener('click',()=>{const obj=$('s_obj').value.trim(),hf=n
  const rec={id:sEdit||uid(),time:$('s_tm').value||old?.time||now(),kind:sK,obj,act:sA,hf:Number.isFinite(hf)?hf:null,hp:Number.isFinite(hp)?hp:null,vol:Number.isFinite(vol)?vol:null,note:$('s_note').value.trim()};
  if(sA==='Разбивка'){rec.hf=null;rec.hp=null;for(const k of['tot','cnt','left']){const v=num($('s_'+k).value);rec[k]=Number.isFinite(v)?Math.round(v):null}}
  if(isI){rec.hf=null;rec.to=$('s_to').value.trim();rec.due=$('s_due').value||'';rec.st=sSt;for(const k of['num','sigR','sigAt','doneAt'])if(old&&old[k])rec[k]=old[k];if(!rec.num)rec.num=indNum(rec,sDate);if(sSt==='done'&&!rec.doneAt)rec.doneAt=ds(new Date());if(sSt!=='done')delete rec.doneAt}
+ try{const md=await mediaCommit();if(md.length)rec.media=md}catch(e){msg('Не удалось сохранить фото: память телефона заполнена?');return}
  if(old)d.recs[d.recs.indexOf(old)]=rec;else d.recs.push(rec);
  const ed=!!sEdit;closeSheet();put(sDate);msg(isI?(ed?'Указание изменено':'Указание сохранено'):ed?'Запись изменена':'Запись сохранена')});
 $('s_blank').addEventListener('click',()=>{const id=sEdit,d=sDate;$('s_save').click();setTimeout(()=>openBlank(d,id),50)});
-$('s_del').addEventListener('click',()=>{const d=D(sDate),i=d.recs.findIndex(r=>r.id===sEdit);if(i<0)return;const[r]=d.recs.splice(i,1),day=sDate;closeSheet();put(day);msg('Запись удалена',()=>{D(day).recs.splice(i,0,r);put(day)})});
+$('s_del').addEventListener('click',()=>{const d=D(sDate),i=d.recs.findIndex(r=>r.id===sEdit);if(i<0)return;const[r]=d.recs.splice(i,1),day=sDate;closeSheet();put(day);msg('Запись удалена',()=>{D(day).recs.splice(i,0,r);put(day)});setTimeout(mediaGC,9000)});
 
 /* ---------- objects ---------- */
 let fk='Все';
@@ -488,7 +513,7 @@ function repText(R){const L=[`Маркшейдерский отчёт за ${R.f
  const tot=R.rs.reduce((s,r)=>s+(Number.isFinite(r.vol)?r.vol:0),0);if(tot)L.push('',`Замерено объёма: ${Math.round(tot).toLocaleString('ru-RU')} м³`);
  const und=R.tasks.filter(x=>!x.done);if(und.length){L.push('','Не выполнено по плану:');und.forEach(x=>L.push(`• ${hum(x.date)}: ${x.t}`))}
  if(R.ind.length){L.push('','МАРКШЕЙДЕРСКИЕ УКАЗАНИЯ:');R.ind.forEach((r,i)=>L.push(`${r.num?'№'+r.num:i+1+'.'} ${hum(r.date)}${r.to?' → '+r.to:''}${r.obj?' ('+r.obj+')':''}: ${r.note||''}${r.due?'. Срок '+hum(r.due):''}. ${overdue(r)?'Просрочено':stName(r.st)}`))}
- const wk=R.rs.filter(r=>r.act!==IND);if(wk.length){L.push('','По дням:');let last='';for(const r of wk){if(r.date!==last){L.push(hum(r.date)+':');last=r.date}L.push(`  ${r.time||''} ${r.obj} — ${r.act.toLowerCase()}`+(Number.isFinite(r.hf)?`, отм. ${fm(r.hf)}`:'')+(Number.isFinite(r.hp)&&Number.isFinite(r.hf)?` (${sg(r.hf-r.hp)})`:'')+(Number.isFinite(r.cnt)?`, разбито ${r.cnt}`:'')+(Number.isFinite(r.left)?`, осталось ${r.left}`+(Number.isFinite(r.tot)?` из ${r.tot}`:''):'')+(Number.isFinite(r.vol)?`, ${Math.round(r.vol)} м³`:'')+(r.note?`. ${r.note}`:''))}}
+ const wk=R.rs.filter(r=>r.act!==IND);if(wk.length){L.push('','По дням:');let last='';for(const r of wk){if(r.date!==last){L.push(hum(r.date)+':');last=r.date}L.push(`  ${r.time||''} ${r.obj} — ${r.act.toLowerCase()}`+(Number.isFinite(r.hf)?`, отм. ${fm(r.hf)}`:'')+(Number.isFinite(r.hp)&&Number.isFinite(r.hf)?` (${sg(r.hf-r.hp)})`:'')+(Number.isFinite(r.cnt)?`, разбито ${r.cnt}`:'')+(Number.isFinite(r.left)?`, осталось ${r.left}`+(Number.isFinite(r.tot)?` из ${r.tot}`:''):'')+(Number.isFinite(r.vol)?`, ${Math.round(r.vol)} м³`:'')+(r.note?`. ${r.note}`:'')+(r.media?.length?` [фото/видео: ${r.media.length}]`:''))}}
  const bl=blkRep(R.f,R.t);if(bl.length){L.push('','БЛОКИ (бурение):');for(const x of bl)L.push(`• ${x.b.name}: разбито ${x.S.s} из ${x.S.N} (за период ${x.sp}), осталось ${x.S.left}`+(x.S.c?`; проверено глубин ${x.S.c}: в допуске ${x.S.ok}, перебур ${x.S.pb}, недобур ${x.S.nb}`:''))}
  return L.join('\n')}
 let ifk='all';
@@ -504,7 +529,7 @@ $('ilist').addEventListener('click',async e=>{const g=(b,k)=>(days[b.dataset.d]?
  if(b=e.target.closest('[data-iblank]')){openBlank(b.dataset.d,b.dataset.iblank);return}
  if(b=e.target.closest('[data-ish]')){const r=g(b,'ish');if(!r)return;const t=indText(Object.assign({date:b.dataset.d},r));if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x&&x.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Текст указания скопирован')}catch(x){msg('Не удалось отправить')}return}
  if(b=e.target.closest('[data-ed]'))openSheet({id:b.dataset.ed,date:b.dataset.d})});
-function renderRep(){preChips();const R=repData();renderInd(R);
+function renderRep(){preChips();storageNote();const R=repData();renderInd(R);
  $('rkp').innerHTML=[[R.work.size,'рабочих дней'],[R.tasks.length?R.tasks.filter(x=>x.done).length+'/'+R.tasks.length:'—','план'],[R.rs.length,'записей'],[R.rs.filter(r=>Number.isFinite(r.hf)).length,'отметок'],[R.ind.length,'указаний'],[R.objs.length,'объектов']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('');
  $('rtext').textContent=repText(R);
  $('rtab').innerHTML='<thead><tr><th>Дата</th><th>Время</th><th>Объект</th><th>Что сделано</th><th class="r">Отметка</th><th class="r">Проект</th><th class="r">Δ</th><th>Примечание</th></tr></thead><tbody>'+(R.rs.length?R.rs.map(r=>`<tr><td>${esc(hum(r.date))}</td><td>${esc(r.time||'')}</td><td>${esc(r.obj)}<br><span style="color:var(--mut)">${esc(r.kind)}</span></td><td>${esc(r.act)}</td><td class="r">${fm(r.hf)}</td><td class="r">${fm(r.hp)}</td><td class="r">${Number.isFinite(r.hf)&&Number.isFinite(r.hp)?sg(r.hf-r.hp):''}</td><td>${esc(r.note||'')}${Number.isFinite(r.vol)?(r.note?'. ':'')+'Объём '+Math.round(r.vol)+' м³':''}</td></tr>`).join(''):'<tr><td colspan="8" style="color:var(--mut)">За этот период записей нет.</td></tr>')+'</tbody>'}
@@ -514,7 +539,7 @@ $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeTe
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc(b){let c=~0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(~c)>>>0}
 function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;const d0=new Date(),tm=(d0.getHours()<<11)|(d0.getMinutes()<<5)|(d0.getSeconds()>>1),dt=((d0.getFullYear()-1980)<<9)|((d0.getMonth()+1)<<5)|d0.getDate();
- for(const fl of files){const nm=enc.encode(fl.name),d=enc.encode(fl.data),c=crc(d);const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);parts.push(h.buffer,nm,d);
+ for(const fl of files){const nm=enc.encode(fl.name),d=fl.data instanceof Uint8Array?fl.data:enc.encode(fl.data),c=crc(d);const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,tm,true);h.setUint16(12,dt,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);parts.push(h.buffer,nm,d);
   const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(12,tm,true);e.setUint16(14,dt,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);cd.push(e.buffer,nm);off+=30+nm.length+d.length}
  const cs=cd.reduce((s,p)=>s+p.byteLength,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);return new Blob([...parts,...cd,z.buffer])}
 const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
@@ -529,7 +554,7 @@ function xlsx(sh){const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes
 const r3=v=>Number.isFinite(v)?+v.toFixed(3):'';
 function book(){const R=repData(),per=`${R.f?hum(R.f):''} – ${R.t?hum(R.t):''}`;
  return xlsx([{name:'Отчёт',rows:[['**Отчёт за '+per],...repText(R).split('\n').map(l=>[l])],w:[110]},
-  {name:'Записи',rows:[['**Записи за '+per],[],['**Дата','**Время','**Тип','**Объект','**Что сделано','**Отметка факт, м','**Проект, м','**Отклонение, м','**Объём, м³','**Разбито скв.','**Осталось скв.','**Примечание'],...R.rs.map(r=>[hum(r.date),r.time||'',r.kind,r.obj,r.act,r3(r.hf),r3(r.hp),Number.isFinite(r.hf)&&Number.isFinite(r.hp)?r3(r.hf-r.hp):'',r3(r.vol),Number.isFinite(r.cnt)?r.cnt:'',Number.isFinite(r.left)?r.left:'',r.note||''])],w:[11,8,9,26,14,15,11,14,10,12,13,40]},
+  {name:'Записи',rows:[['**Записи за '+per],[],['**Дата','**Время','**Тип','**Объект','**Что сделано','**Отметка факт, м','**Проект, м','**Отклонение, м','**Объём, м³','**Разбито скв.','**Осталось скв.','**Примечание','**Фото/видео'],...R.rs.map(r=>[hum(r.date),r.time||'',r.kind,r.obj,r.act,r3(r.hf),r3(r.hp),Number.isFinite(r.hf)&&Number.isFinite(r.hp)?r3(r.hf-r.hp):'',r3(r.vol),Number.isFinite(r.cnt)?r.cnt:'',Number.isFinite(r.left)?r.left:'',r.note||'',r.media?.length||''])],w:[11,8,9,26,14,15,11,14,10,12,13,40,12]},
   {name:'Блоки',rows:[['**Блоки за '+per],[],['**Блок','**Скважин','**Разбито всего','**Разбито за период','**Осталось','**Проверено глубин','**В допуске','**Перебур','**Недобур','**Макс. перебур, м','**Макс. недобур, м'],...blkRep(R.f,R.t).map(x=>[x.b.name,x.S.N,x.S.s,x.sp,x.S.left,x.S.c,x.S.ok,x.S.pb,x.S.nb,x.S.pb?r3(x.S.mx):'',x.S.nb?r3(x.S.mn):''])],w:[22,10,14,17,10,17,11,10,10,17,17]},
   {name:'Объекты',rows:[['**Объекты за '+per],[],['**Объект','**Тип','**Записей','**Последняя проверка','**Последняя отметка, м','**Дата отметки','**Отклонение, м'],...R.objs.map(o=>{const h=o.lastH;return[o.obj,o.kind,o.n,hum(o.last.date)+' '+(o.last.time||''),h?r3(h.hf):'',h?hum(h.date):'',h&&Number.isFinite(h.hp)?r3(h.hf-h.hp):'']})],w:[26,9,9,19,20,13,14]},
   {name:'Указания',rows:[['**Маркшейдерские указания за '+per],[],['**№','**Дата','**Время','**Кому','**Объект','**Текст указания','**Срок','**Статус'],...R.ind.map((r,i)=>[r.num||'',hum(r.date),r.time||'',r.to||'',r.obj||'',r.note||'',r.due?hum(r.due):'',overdue(r)?'Просрочено':stName(r.st)])],w:[5,11,8,26,22,60,11,14]},
@@ -540,7 +565,8 @@ async function give(blob,name,title){const file=new File([blob],name,{type:blob.
 $('xl').addEventListener('click',async()=>{const R=repData();const bl=book();await give(new Blob([bl],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`otchet_${R.f||''}_${R.t||''}.xlsx`,'Отчёт маркшейдера')});
 $('sh').addEventListener('click',async()=>{const t=$('rtext').textContent;if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Текст скопирован')}catch(e){msg('Не удалось отправить')}});
 $('bk').addEventListener('click',async()=>{const data=JSON.stringify({app:'mk-journal',v:2,saved:new Date().toISOString(),days,blocks,prof:prof(),sig:localStorage.getItem(SIG)||''});const ok=await give(new Blob([data],{type:'application/json'}),`zhurnal_kopiya_${ds(new Date())}.json`,'Копия журнала');if(ok){localStorage.setItem(LB,new Date().toISOString());syncNote();msg('Копия сохранена')}});
-$('rs').addEventListener('change',()=>{const fl=$('rs').files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),src=j.days||j;let nr=0,nt=0;for(const[k,v]of Object.entries(src)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!v)continue;const d=D(k);for(const r of v.recs||[])if(r&&r.id&&!d.recs.some(x=>x.id===r.id)){d.recs.push(r);nr++}for(const t of v.tasks||[])if(t&&t.id&&!d.tasks.some(x=>x.id===t.id)){d.tasks.push(t);nt++}}if(j.prof&&!localStorage.getItem(PROF))localStorage.setItem(PROF,JSON.stringify(j.prof));if(j.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,j.sig);fillProf();let nb=0;for(const b of j.blocks||[]){if(!b||!b.id||!Array.isArray(b.holes))continue;const ex=blocks.find(x=>x.id===b.id);if(!ex){blocks.push(b);nb++}else for(const[k,v]of Object.entries(b.f||{}))if(!ex.f[k])ex.f[k]=v}if(nb||(j.blocks||[]).length)saveB();put(ds(new Date()));msg(`Восстановлено: ${nr} записей, ${nt} работ`+(nb?`, ${nb} блоков`:''))}catch(e){msg('Файл не похож на копию журнала')}};rd.readAsText(fl);$('rs').value=''});
+$('rs').addEventListener('change',async()=>{const fl=$('rs').files[0];if(!fl)return;
+ if(/\.zip$/i.test(fl.name)||fl.type.includes('zip')){$('rs').value='';msg('Восстанавливаю фото…');try{const n=await importZip(await fl.arrayBuffer());msg(n?`Восстановлено фото и видео: ${n}`:'Новых фото не найдено. Сначала восстановите копию журнала, потом ZIP');render()}catch(e){msg('Не удалось прочитать ZIP')}return}const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),src=j.days||j;let nr=0,nt=0;for(const[k,v]of Object.entries(src)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!v)continue;const d=D(k);for(const r of v.recs||[])if(r&&r.id&&!d.recs.some(x=>x.id===r.id)){d.recs.push(r);nr++}for(const t of v.tasks||[])if(t&&t.id&&!d.tasks.some(x=>x.id===t.id)){d.tasks.push(t);nt++}}if(j.prof&&!localStorage.getItem(PROF))localStorage.setItem(PROF,JSON.stringify(j.prof));if(j.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,j.sig);fillProf();let nb=0;for(const b of j.blocks||[]){if(!b||!b.id||!Array.isArray(b.holes))continue;const ex=blocks.find(x=>x.id===b.id);if(!ex){blocks.push(b);nb++}else for(const[k,v]of Object.entries(b.f||{}))if(!ex.f[k])ex.f[k]=v}if(nb||(j.blocks||[]).length)saveB();put(ds(new Date()));msg(`Восстановлено: ${nr} записей, ${nt} работ`+(nb?`, ${nb} блоков`:''))}catch(e){msg('Файл не похож на копию журнала')}};rd.readAsText(fl);$('rs').value=''});
 /* ---------- blocks: drilling project from DXF/DWG ---------- */
 const BK='mk.blocks';let blocks=[];try{blocks=JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){blocks=[]}
 function saveB(){try{localStorage.setItem(BK,JSON.stringify(blocks))}catch(e){msg('Память телефона заполнена')}}
@@ -555,7 +581,7 @@ function blkRep(f,t){const inR=d=>d&&(!f||d>=f)&&(!t||d<=t);return blocks.map(b=
 /* day record for block work */
 function syncDay(b){const td=ds(new Date()),d=D(td),S=bst(b);
  const st=b.holes.filter(h=>b.f[h.n]?.s===td).length,ch=b.holes.filter(h=>b.f[h.n]?.fdt===td&&Number.isFinite(b.f[h.n].fd));
- const up=(id,rec)=>{const i=d.recs.findIndex(r=>r.id===id);if(!rec){if(i>=0)d.recs.splice(i,1);return}rec.id=id;rec.time=i>=0?d.recs[i].time:now();if(i>=0)d.recs[i]=rec;else d.recs.push(rec)};
+ const up=(id,rec)=>{const i=d.recs.findIndex(r=>r.id===id);if(!rec){if(i>=0)d.recs.splice(i,1);return}rec.id=id;rec.time=i>=0?d.recs[i].time:now();if(i>=0&&d.recs[i].media)rec.media=d.recs[i].media;if(i>=0)d.recs[i]=rec;else d.recs.push(rec)};
  up(`b:${b.id}:r`,st?{kind:'Блок',obj:b.name,act:'Разбивка',hf:null,hp:null,vol:null,tot:S.N,cnt:st,left:S.left,note:'по проекту из файла'}:null);
  if(ch.length){let ok=0,pb=0,nb=0,mx=0,mn=0;for(const h of ch){const dd=Number.isFinite(h.d)?b.f[h.n].fd-h.d:0;if(dd>dtol+1e-9){pb++;mx=Math.max(mx,dd)}else if(dd<-dtol-1e-9){nb++;mn=Math.min(mn,dd)}else ok++}
   up(`b:${b.id}:g`,{kind:'Блок',obj:b.name,act:'Глубины',hf:null,hp:null,vol:null,note:`Проверено ${ch.length} скв.: в допуске ${ok}, перебур ${pb}${pb?` (до ${sg(mx)} м)`:''}, недобур ${nb}${nb?` (до ${sg(mn)} м)`:''}`})}
@@ -800,6 +826,77 @@ $('pf_sign').addEventListener('click',()=>{$('pf_padw').hidden=false;if(!pfPad)p
 $('pf_clr').addEventListener('click',()=>pfPad&&pfPad.clear());
 $('pf_ok').addEventListener('click',()=>{const s=pfPad&&pfPad.data();if(!s){msg('Распишитесь в рамке пальцем');return}localStorage.setItem(SIG,s);$('pf_padw').hidden=true;fillProf();msg('Подпись маркшейдера сохранена')});
 fillProf();
+
+/* ---------- photo & video (IndexedDB) ---------- */
+const extOf=o=>o.t!=='v'?'jpg':/quicktime/.test(o.type||'')?'mov':/webm/.test(o.type||'')?'webm':'mp4';
+const idb=new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('mk-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+idb.catch(()=>{});
+const tx=async(mode,fn)=>{const db=await idb;return new Promise((res,rej)=>{const t=db.transaction('m',mode),st=t.objectStore('m');let out;const q=fn(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('abort'))})};
+const mput=o=>tx('readwrite',s=>s.put(o)),mget=id=>tx('readonly',s=>s.get(id)),mdel=id=>tx('readwrite',s=>s.delete(id)),mkeys=()=>tx('readonly',s=>s.getAllKeys());
+const thumbURL=new Map();
+async function thumbOf(id){if(thumbURL.has(id))return thumbURL.get(id);const o=await mget(id).catch(()=>null);const u=o&&o.thumb?URL.createObjectURL(o.thumb):'';thumbURL.set(id,u);return u}
+function hydrate(root){for(const im of (root||document).querySelectorAll('img[data-th]:not([src])')){const id=im.dataset.th;thumbOf(id).then(u=>{if(u)im.src=u;else im.closest('.mth')?.classList.add('miss')})}}
+const canvasBlob=(cv,q=0.82)=>new Promise(r=>cv.toBlob(r,'image/jpeg',q));
+function drawScaled(src,w,h,max){const k=Math.min(1,max/Math.max(w,h)),cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);return cv}
+function loadImage(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{res(i);setTimeout(()=>URL.revokeObjectURL(u),1000)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};i.src=u})}
+function videoFrame(file){return new Promise(res=>{const u=URL.createObjectURL(file),v=document.createElement('video');let done=false;const fin=x=>{if(done)return;done=true;URL.revokeObjectURL(u);res(x)};
+ v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;
+ v.onloadedmetadata=()=>{const dur=v.duration;try{v.currentTime=Math.min(0.5,(dur||1)/3)}catch(e){fin({dur})}};
+ v.onseeked=()=>{try{const cv=drawScaled(v,v.videoWidth,v.videoHeight,360);fin({cv,dur:v.duration})}catch(e){fin({dur:v.duration})}};
+ v.onerror=()=>fin({});setTimeout(()=>fin({}),6000)})}
+function playIcon(){const cv=document.createElement('canvas');cv.width=cv.height=240;const c=cv.getContext('2d');c.fillStyle='#1d232b';c.fillRect(0,0,240,240);c.fillStyle='#fff';c.beginPath();c.moveTo(95,75);c.lineTo(170,120);c.lineTo(95,165);c.fill();return cv}
+async function prepMedia(file){const isV=/^video\//.test(file.type)||/\.(mov|mp4|m4v|3gp|webm)$/i.test(file.name);
+ if(isV){const f=await videoFrame(file),cv=f.cv||playIcon();return{id:uid(),t:'v',blob:file,type:file.type||'video/mp4',thumb:await canvasBlob(cv,0.7),dur:Number.isFinite(f.dur)?Math.round(f.dur):null,size:file.size,name:file.name}}
+ const im=await loadImage(file),big=drawScaled(im,im.naturalWidth,im.naturalHeight,2000),blob=await canvasBlob(big,0.82),th=drawScaled(im,im.naturalWidth,im.naturalHeight,360);
+ return{id:uid(),t:'i',blob,type:'image/jpeg',thumb:await canvasBlob(th,0.7),size:blob.size,name:file.name}}
+/* sheet media state */
+let sMedia=[],sMediaNew=new Map();
+function mediaReset(list){sMedia=(list||[]).map(m=>({id:m.id,t:m.t,dur:m.dur}));sMediaNew=new Map();renderSM()}
+function renderSM(){$('s_mshare').hidden=!sMedia.length;$('s_mcount').textContent=sMedia.length?`(${sMedia.length})`:'';
+ $('s_media').innerHTML=sMedia.map((m,i)=>{const nw=sMediaNew.get(m.id);return `<div class="mth ${m.t==='v'?'vid':''}"><button type="button" class="mopen" data-mi="${i}" aria-label="Открыть">${nw?`<img src="${nw.url}" alt="">`:`<img data-th="${esc(m.id)}" alt="">`}${m.t==='v'?`<span class="vd">▶${m.dur?' '+Math.floor(m.dur/60)+':'+pad(m.dur%60):''}</span>`:''}</button><button type="button" class="mdel" data-md="${i}" aria-label="Убрать">×</button></div>`}).join('');hydrate($('s_media'))}
+$('s_mfile').addEventListener('change',async()=>{const fs_=[...$('s_mfile').files];$('s_mfile').value='';if(!fs_.length)return;msg(fs_.length>1?`Обрабатываю ${fs_.length} файла…`:'Обрабатываю…');
+ for(const f of fs_){if(f.size>300*1024*1024){msg(`Видео «${f.name}» больше 300 МБ — снимите короче`);continue}try{const m=await prepMedia(f);m.url=URL.createObjectURL(m.thumb);sMediaNew.set(m.id,m);sMedia.push({id:m.id,t:m.t,dur:m.dur})}catch(e){msg('Не удалось открыть файл '+f.name)}}
+ renderSM();$('msg').classList.remove('on')});
+$('s_media').addEventListener('click',e=>{const d=e.target.closest('[data-md]');if(d){const i=+d.dataset.md,[m]=sMedia.splice(i,1);sMediaNew.delete(m.id);renderSM();return}
+ const o=e.target.closest('[data-mi]');if(o)openViewer(sMedia,+o.dataset.mi)});
+async function mediaCommit(){const keep=new Set(sMedia.map(m=>m.id));for(const[id,m]of sMediaNew)if(keep.has(id)){await mput({id,t:m.t,blob:m.blob,type:m.type,thumb:m.thumb,size:m.size,dur:m.dur,name:m.name,at:new Date().toISOString()});thumbURL.set(id,m.url)}
+ sMediaNew=new Map();return sMedia.map(m=>Object.assign({id:m.id,t:m.t},m.dur?{dur:m.dur}:{}))}
+/* garbage: blobs not referenced by any record */
+async function mediaGC(){try{const used=new Set();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])used.add(m.id);for(const k of await mkeys())if(!used.has(k)){await mdel(k);thumbURL.delete(k)}}catch(e){}}
+setTimeout(mediaGC,4000);
+/* viewer */
+let mvList=[],mvI=0,mvURL='';
+async function openViewer(list,i){mvList=list;mvI=i;$('mv').hidden=false;document.body.style.overflow='hidden';await mvShow()}
+async function mvShow(){const m=mvList[mvI];if(!m)return;if(mvURL){URL.revokeObjectURL(mvURL);mvURL=''}
+ const nw=sMediaNew.get(m.id),o=nw||await mget(m.id).catch(()=>null);$('mv_n').textContent=`${mvI+1} / ${mvList.length}`;$('mv_prev').hidden=$('mv_next').hidden=mvList.length<2;
+ if(!o){$('mv_box').innerHTML='<p style="color:#fff">Файл не найден в телефоне</p>';return}
+ mvURL=URL.createObjectURL(o.blob);$('mv_box').innerHTML=o.t==='v'?`<video src="${mvURL}" controls playsinline style="max-width:100%;max-height:100%"></video>`:`<img src="${mvURL}" alt="" style="max-width:100%;max-height:100%;object-fit:contain">`}
+function closeViewer(){$('mv').hidden=true;$('mv_box').innerHTML='';if(mvURL){URL.revokeObjectURL(mvURL);mvURL=''}if($('sheet').hidden&&$('ib').hidden)document.body.style.overflow=''}
+$('mv_close').addEventListener('click',closeViewer);
+$('mv_prev').addEventListener('click',()=>{mvI=(mvI-1+mvList.length)%mvList.length;mvShow()});$('mv_next').addEventListener('click',()=>{mvI=(mvI+1)%mvList.length;mvShow()});
+$('mv_share').addEventListener('click',async()=>{const m=mvList[mvI],o=sMediaNew.get(m.id)||await mget(m.id).catch(()=>null);if(!o)return;const ext=extOf(o);await give(o.blob instanceof Blob?new Blob([o.blob],{type:o.type}):o.blob,`foto_${m.id}.${ext}`,'Фото')});
+{let sx=null;$('mv_box').addEventListener('touchstart',e=>{sx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});$('mv_box').addEventListener('touchend',e=>{if(sx==null||mvList.length<2)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){mvI=(mvI+(dx<0?1:-1)+mvList.length)%mvList.length;mvShow()}sx=null})}
+/* feed thumbnails */
+function recMedia(r){const M=r.media||[];if(!M.length)return'';return `<span class="mstrip">${M.slice(0,4).map((m,i)=>`<span class="mth sm ${m.t==='v'?'vid':''}" data-rv="${i}"><img data-th="${esc(m.id)}" alt="">${m.t==='v'?'<span class="vd">▶</span>':''}</span>`).join('')}${M.length>4?`<span class="more">+${M.length-4}</span>`:''}</span>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rv]');if(!t)return;const b=t.closest('[data-ed]');if(!b)return;e.stopPropagation();e.preventDefault();const r=(days[b.dataset.d]?.recs||[]).find(x=>x.id===b.dataset.ed);if(r&&r.media)openViewer(r.media,+t.dataset.rv)},true);
+new MutationObserver(()=>hydrate()).observe(document.body,{childList:true,subtree:true});
+/* share all media of a record */
+async function shareRecMedia(list){const files=[];for(const m of list){const o=sMediaNew.get(m.id)||await mget(m.id).catch(()=>null);if(o)files.push(new File([o.blob],`${m.id}.${extOf(o)}`,{type:o.type}))}
+ if(!files.length)return;if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e&&e.name==='AbortError')return}}for(const f of files)await give(f,f.name,'Фото')}
+$('s_mshare').addEventListener('click',()=>shareRecMedia(sMedia));
+/* zip export / import of media */
+const safeName=s=>String(s||'').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40);
+$('mzip').addEventListener('click',async()=>{const R=repData(),items=[];for(const r of R.rs)for(const m of r.media||[])items.push([r,m]);if(!items.length){msg('За этот период фото и видео нет');return}
+ msg(`Собираю ${items.length} файлов…`);const files=[];for(const[r,m]of items){const o=await mget(m.id).catch(()=>null);if(!o)continue;const ext=extOf(o);files.push({name:`${r.date}_${(r.time||'').replace(':','-')}_${safeName(r.obj||r.act)}_${m.id}.${ext}`,data:new Uint8Array(await o.blob.arrayBuffer())})}
+ await give(zip(files),`foto_${R.f||''}_${R.t||''}.zip`,'Фото и видео')});
+async function importZip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let p=0,n=0;const known=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])known.set(m.id,m);
+ while(p+30<=buf.byteLength&&dv.getUint32(p,true)===0x04034b50){const sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),xl=dv.getUint16(p+28,true),name=dec.decode(u8.subarray(p+30,p+30+nl)),st=p+30+nl+xl,data=u8.slice(st,st+sz);p=st+sz;
+  const id=(name.match(/_([a-z0-9]+)\.(jpg|jpeg|mp4|mov|m4v|webm)$/i)||[])[1],m=id&&known.get(id);if(!m)continue;if(await mget(id).catch(()=>null))continue;
+  const isV=m.t==='v',type=isV?(/\.mov$/i.test(name)?'video/quicktime':/\.webm$/i.test(name)?'video/webm':'video/mp4'):'image/jpeg',file=new File([data],name,{type});let thumb;
+  try{if(isV){const f=await videoFrame(file);thumb=await canvasBlob(f.cv||playIcon(),0.7)}else{const im=await loadImage(file);thumb=await canvasBlob(drawScaled(im,im.naturalWidth,im.naturalHeight,360),0.7)}}catch(e){thumb=await canvasBlob(playIcon(),0.7)}
+  await mput({id,t:m.t,blob:file,type,thumb,size:data.length,dur:m.dur});thumbURL.delete(id);n++}
+ return n}
+async function storageNote(){try{const e=await navigator.storage.estimate();const mb=x=>Math.round(x/1048576);$('snote').textContent=`Занято в телефоне: ${mb(e.usage||0)} МБ${e.quota?` из ~${mb(e.quota)} МБ`:''}`}catch(e){}}
 
 /* ---------- routing ---------- */
 function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else renderRep();if(!$('sheet').hidden)recent()}
