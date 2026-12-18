@@ -399,6 +399,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 .auto>span{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 2px 8px}
 .auto .chip{background:var(--card)!important;font-size:14px;min-height:36px;white-space:nowrap}.auto .chip.best{box-shadow:inset 0 0 0 2px var(--acc)!important;color:var(--acc);font-weight:600}
 .toind{margin-left:8px;border:0;border-radius:99px;background:var(--acc);color:#fff;font:600 13px var(--f);padding:6px 12px;cursor:pointer;vertical-align:middle}
+.gwhy{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:#fff4e5;border:1px solid #fdba74;color:#7c2d12;font-size:14px;line-height:1.4}.gwhy p{margin:0}.gwhy a{display:inline-block;margin-top:8px;font-weight:600;color:#c2410c}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -584,6 +585,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   <div class="sv" data-sv="cloud" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
    <div class="hero cl"><div class="hbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/></svg></div><p class="hk">Google Диск</p><p class="ht" id="g_st"></p><p class="hs" id="g_acc"></p>
     <div class="hbtn"><button class="btn wh" id="g_in">Войти через Google</button><button class="btn wh" id="g_now" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>Синхронизировать</button></div></div>
+   <div class="gwhy" id="g_why" hidden><p id="g_whyt"></p><a id="g_whyl" target="_blank" rel="noopener" hidden>Открыть Google Cloud →</a></div>
    <p class="glab">Как это работает</p>
    <div class="grp">
     <div class="row"><span class="ico" style="--c1:#3b82f6;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Само, когда есть интернет<small class="wr">Журнал, блоки, указания, дневник, фото и видео — в папку «Журнал маркшейдера».</small></span></div>
@@ -623,7 +625,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 17</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 18</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -1391,7 +1393,7 @@ function gLogin(silent){if(!GCID){msg('Вход через Google ещё не н
   const first=!G.on;G.tok=p.get('access_token');G.exp=Date.now()+(+p.get('expires_in')||3600)*1000;G.on=true;G.err='';if(first)G.dirty=1;gsave();gJust=first?'first':'again'}
  else{G.err=p.get('error')==='access_denied'?'denied':'auth';gsave()}})();
 async function gf(url,o={}){if(!gTok())throw new Error('auth');o.headers=Object.assign({Authorization:'Bearer '+G.tok},o.headers||{});const r=await fetch(url,o);
- if(r.status===401){G.tok='';gsave();throw new Error('auth')}if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error('http '+r.status+' '+t.slice(0,300));e.status=r.status;if(r.status===403&&/storageQuota|quotaExceeded/i.test(t))e.quota=1;throw e}return r}
+ if(r.status===401){G.tok='';gsave();throw new Error('auth')}if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error('http '+r.status+' '+t.slice(0,300));e.status=r.status;try{const j=JSON.parse(t).error||{};e.gmsg=j.message||'';e.reason=((j.errors||[])[0]||{}).reason||((j.details||[]).find(d=>d.reason)||{}).reason||j.status||''}catch(_){}if(r.status===403&&/storageQuota|quotaExceeded/i.test(t))e.quota=1;throw e}return r}
 async function gFolder(){if(G.fid){try{const r=await (await gf(`${DAPI}/${G.fid}?fields=id,trashed`)).json();if(!r.trashed)return G.fid}catch(e){if(e.message==='auth')throw e}}
  const q=encodeURIComponent(`name='${FOLD}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);const r=await (await gf(`${DAPI}?q=${q}&fields=files(id)&orderBy=createdTime`)).json();
  if(r.files&&r.files[0])G.fid=r.files[0].id;else G.fid=(await (await gf(DAPI+'?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FOLD,mimeType:'application/vnd.google-apps.folder'})})).json()).id;gsave();return G.fid}
@@ -1435,8 +1437,17 @@ async function gSync(manual){if(!G.on)return;if(gBusy){if(manual)msg('Синхр
   if(!G.email){try{G.email=(await (await gf('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).json()).user.emailAddress||''}catch(e){}}
   if(gVer===v)G.dirty=0;else gTimer=setTimeout(()=>gSync(),15000);G.last=new Date().toISOString();G.err='';
   if(manual||gJust==='first')msg(got?`Синхронизировано. Загружено фото и видео: ${got}`:'Синхронизировано с Google Диском');gJust=false}
- catch(e){console.warn('sync',e);G.err=e.message==='auth'?'auth':e.quota?'quota':navigator.onLine?'fail':'net';if(manual)msg(G.err==='auth'?'Нужно войти в Google ещё раз':G.err==='quota'?'Google Диск заполнен':'Не удалось синхронизировать, попробую позже')}
+ catch(e){console.warn('sync',e);const w=gWhy(e);G.err=w.err;G.why=w.t;G.whyL=w.l||'';if(manual)msg(w.t)}
  finally{gBusy=false;gsave();gPill();if(got)render()}}
+function gWhy(e){const r=(e.reason||'')+' '+(e.gmsg||'')+' '+e.message;
+ if(e.message==='auth')return{err:'auth',t:'Нужно войти в Google ещё раз'};
+ if(e.quota)return{err:'quota',t:'Google Диск заполнен — освободите место'};
+ if(!navigator.onLine||e instanceof TypeError&&!e.status)return{err:'net',t:'Нет связи с Google — попробую, когда появится интернет'};
+ if(/SERVICE_DISABLED|accessNotConfigured|has not been used|is disabled/i.test(r))return{err:'fail',t:'В проекте Google не включён «Google Drive API». Откройте ссылку ниже, нажмите «Включить» и подождите 2–3 минуты.',l:'https://console.cloud.google.com/apis/library/drive.googleapis.com?project=995512899136'};
+ if(/insufficientPermissions|SCOPE_INSUFFICIENT|insufficient authentication scopes/i.test(r))return{err:'scope',t:'Google не дал доступ к Диску. Нажмите «Войти ещё раз» и поставьте галочку «Google Диск».'};
+ if(/rateLimit|userRateLimit|RESOURCE_EXHAUSTED/i.test(r)||e.status===429)return{err:'fail',t:'Google временно ограничил запросы — попробую через минуту'};
+ if(e.status>=500)return{err:'fail',t:'Сервер Google сейчас не отвечает — попробую позже'};
+ return{err:'fail',t:'Не удалось синхронизировать'+(e.status?` (ошибка Google ${e.status}${e.reason?': '+e.reason:''})`:'')+(e.gmsg?'. '+e.gmsg.slice(0,140):'')}}
 let gBusyT='';function gPill(busy){if(!G||!G.on)return false;const s=$('sync'),t=s.querySelector('span');gBusyT=busy||'';
  if(busy){s.className='ok busy';t.textContent='☁ '+busy}
  else if(G.err==='auth'||G.err==='denied'||G.err==='scope'||(!gTok()&&G.dirty)){s.className='warn';t.textContent='☁ Войти'}
@@ -1447,7 +1458,8 @@ let gBusyT='';function gPill(busy){if(!G||!G.on)return false;const s=$('sync'),t
  gPanel();return true}
 function gWhen(iso){const d=new Date(iso),td=ds(new Date());return ds(d)===td?pad(d.getHours())+':'+pad(d.getMinutes()):hum(ds(d))}
 function gPanel(){const st=$('g_st');if(!st)return;const on=G&&G.on;$('g_in').hidden=on&&gTok()&&G.err!=='auth';$('g_in').textContent=on?'Войти ещё раз':'Войти через Google';$('g_now').hidden=$('g_out').hidden=!on;
- st.textContent=!on?'Облако выключено':gBusy?'Идёт синхронизация…':G.err==='quota'?'Google Диск заполнен — освободите место':G.err==='auth'||G.err==='scope'?'Нужно войти ещё раз':G.err==='denied'?'Вход отменён':G.dirty?'Есть изменения, ещё не отправленные в облако':G.last?`Синхронизировано: ${gWhen(G.last)}`:'Подключено';
+ const gw=$('g_why');if(gw){const sh=on&&!gBusy&&G.err&&G.why;gw.hidden=!sh;if(sh){$('g_whyt').textContent=G.why;$('g_whyl').hidden=!G.whyL;$('g_whyl').href=G.whyL||'#'}}
+ st.textContent=!on?'Облако выключено':gBusy?'Идёт синхронизация…':G.err==='quota'?'Google Диск заполнен — освободите место':G.err==='auth'||G.err==='scope'?'Нужно войти ещё раз':G.err==='denied'?'Вход отменён':G.err==='fail'||G.err==='net'?'Синхронизация не прошла':G.dirty?'Есть изменения, ещё не отправленные в облако':G.last?`Синхронизировано: ${gWhen(G.last)}`:'Подключено';
  if(gBusy&&gBusyT)st.textContent=gBusyT;$('g_acc').textContent=on&&G.email?G.email:on?'':'Журнал не пропадёт, даже если потеряете телефон';const pill=$('sync');const sc=$('st_cloud'),tg=$('st_ctag');if(sc){sc.textContent=on?(G.email||st.textContent):'Копии в ваш Google Диск';tg.textContent=!on?'Выкл':gBusy?'…':/warn/.test(pill.className)?'!':G.dirty?'Ждёт':'Вкл';tg.className='tag'+(!on?'':gBusy||G.dirty?' wait':/warn/.test(pill.className)?' warn':' on')}}
 $('g_in').addEventListener('click',()=>gLogin(false));
 $('g_now').addEventListener('click',()=>gSync(true));
