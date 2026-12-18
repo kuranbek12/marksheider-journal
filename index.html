@@ -425,10 +425,10 @@ body.pvon{overflow:hidden}
 .pvrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:15px}
 .pvrow input{-webkit-appearance:checkbox;appearance:auto;width:20px;height:20px;min-height:0;padding:0;margin:0;border-radius:4px;box-shadow:none;flex:none;accent-color:#f97316}
 .pvrow i{flex:none;width:14px;height:14px;border-radius:4px}.pvrow span{min-width:0;overflow:hidden;text-overflow:ellipsis}.pvrow small{display:block;color:#aeb4bd;font-size:12px}
-.pvn{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 66px);width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer}.pvn svg{width:56px;height:56px;display:block;transition:transform .08s linear}
+.pvn{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 66px);width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer}.pvn svg{width:56px;height:56px;display:block;will-change:transform}
 .pvn::after{content:'Север вверх';position:absolute;left:62px;top:18px;white-space:nowrap;font:600 12px var(--f);color:#ff9f0a;display:none}.pvn.rot::after{display:block}
 .cm{overflow:auto;touch-action:auto}.cmb{max-width:420px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 70px) 20px 40px;text-align:center}
-.cmw{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:0 auto}.cmd{width:100%;height:100%;display:block}#cm_rose{transform-origin:150px 150px;transition:transform .1s linear}
+.cmw{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:0 auto}.cmd{width:100%;height:100%;display:block}#cm_dial{will-change:transform;transform:translateZ(0)}.cmacc{margin-top:6px;font-size:13px;color:#8e8e93;min-height:18px}.cmacc.bad{color:#ff9f0a;font-weight:600}
 .cmmark{position:absolute;left:50%;top:-14px;margin-left:-9px;border:9px solid transparent;border-top:14px solid #ff9f0a;z-index:1}
 .cmdeg{margin-top:18px;font:700 54px/1 var(--f);font-variant-numeric:tabular-nums}.cmdir{margin-top:6px;font:650 24px var(--f)}.cmkz{color:#ff9f0a;font:600 18px var(--f);margin-top:2px;min-height:22px}
 .cmhelp{margin-top:20px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);color:#d1d1d6;font-size:14.5px;line-height:1.45;text-align:left}
@@ -670,7 +670,7 @@ body.pvon{overflow:hidden}
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 20</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 21</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -697,8 +697,8 @@ body.pvon{overflow:hidden}
 <div class="pv cm" id="cm" hidden role="dialog" aria-modal="true" aria-label="Компас">
  <div class="pvtop"><button class="pvb" id="cm_x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="pvt">Компас</span></div>
  <div class="cmb">
-  <div class="cmw"><div class="cmmark"></div><svg viewBox="0 0 300 300" class="cmd"><g id="cm_rose"></g></svg></div>
-  <div class="cmdeg" id="cm_deg">—</div><div class="cmdir" id="cm_dir"></div><div class="cmkz" id="cm_kz"></div>
+  <div class="cmw"><div class="cmmark"></div><svg viewBox="0 0 300 300" class="cmd" id="cm_dial"><g id="cm_rose"></g></svg></div>
+  <div class="cmdeg" id="cm_deg">—</div><div class="cmdir" id="cm_dir"></div><div class="cmkz" id="cm_kz"></div><div class="cmacc" id="cm_acc"></div>
   <div class="cmhelp"><b>С</b> — север (солтүстік), <b>Ю</b> — юг (оңтүстік), <b>В</b> — восток (шығыс), <b>З</b> — запад (батыс).<br>Держите телефон горизонтально, экраном вверх. Оранжевая метка сверху — куда вы смотрите. Рядом с экскаватором, самосвалом и металлом компас ошибается.</div>
   <label class="cmcor">Поправка компаса, °<input id="cm_cor" inputmode="decimal" placeholder="0"></label>
   <p class="cmnote">Магнитное склонение и сближение меридианов для вашего карьера — у главного маркшейдера. Если не знаете, оставьте 0.</p>
@@ -1960,25 +1960,29 @@ $('pl_show').addEventListener('click',()=>pvOpen());
 /* ---- compass (shared) ---- */
 const CDIR=[['С','Север','Солтүстік'],['СВ','Северо-восток','Солтүстік-шығыс'],['В','Восток','Шығыс'],['ЮВ','Юго-восток','Оңтүстік-шығыс'],['Ю','Юг','Оңтүстік'],['ЮЗ','Юго-запад','Оңтүстік-батыс'],['З','Запад','Батыс'],['СЗ','Северо-запад','Солтүстік-батыс']];
 const cdir=h=>CDIR[Math.round((((h%360)+360)%360)/45)%8];
-const CMP={h:null,raw:null,on:0,subs:new Set(),corr:num(localStorage.getItem('mk.ccor'))||0,last:0};
-function cmpEv(e){let h=null;if(e.webkitCompassHeading!=null&&e.webkitCompassHeading>=0)h=e.webkitCompassHeading;else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
- const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;h=((h+so+CMP.corr)%360+360)%360;CMP.last=Date.now();
- if(CMP.h==null)CMP.h=h;else{const d=((h-CMP.h+540)%360)-180;CMP.h=((CMP.h+d*.3)%360+360)%360}for(const f of CMP.subs)f(CMP.h)}
+const CMP={t:null,d:null,on:0,subs:new Set(),corr:num(localStorage.getItem('mk.ccor'))||0,last:0,acc:null,raf:0,ts:0};
+function cmpEv(e){let h=null;if(e.webkitCompassHeading!=null&&e.webkitCompassHeading>=0){h=e.webkitCompassHeading;CMP.acc=e.webkitCompassAccuracy}else if((e.absolute||e.type==='deviceorientationabsolute')&&e.alpha!=null)h=360-e.alpha;if(h==null||!Number.isFinite(h))return;
+ const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;h=h+so+CMP.corr;CMP.last=Date.now();
+ if(CMP.t==null){CMP.t=CMP.d=((h%360)+360)%360}else CMP.t+=(((h-CMP.t)%360)+540)%360-180;if(!CMP.raf)CMP.raf=requestAnimationFrame(cmpTick)}
+function cmpTick(ts){CMP.raf=0;if(!CMP.subs.size||CMP.t==null)return;const dt=CMP.ts?Math.min(.1,(ts-CMP.ts)/1000):.016;CMP.ts=ts;
+ const diff=CMP.t-CMP.d;CMP.d+=Math.abs(diff)<.05?diff:diff*(1-Math.exp(-dt/.09));for(const f of CMP.subs)f(CMP.d);
+ if(Math.abs(CMP.t-CMP.d)>.05)CMP.raf=requestAnimationFrame(cmpTick);else CMP.ts=0}
 async function cmpStart(cb){if(typeof DeviceOrientationEvent==='undefined'){msg('На этом устройстве нет компаса');return false}
  if(typeof DeviceOrientationEvent.requestPermission==='function'){try{if(await DeviceOrientationEvent.requestPermission()!=='granted'){msg('Разрешите доступ к «Движению и ориентации»');return false}}catch(e){msg('Компас недоступен: откройте журнал через Safari');return false}}
- CMP.subs.add(cb);if(!CMP.on){addEventListener('deviceorientationabsolute',cmpEv,true);addEventListener('deviceorientation',cmpEv,true);CMP.on=1;CMP.h=null}
+ CMP.subs.add(cb);if(!CMP.on){addEventListener('deviceorientationabsolute',cmpEv,true);addEventListener('deviceorientation',cmpEv,true);CMP.on=1;CMP.t=CMP.d=null}else if(CMP.d!=null)cb(CMP.d);
  const t0=Date.now();setTimeout(()=>{if(CMP.subs.has(cb)&&CMP.last<t0)msg('Компас не отвечает. На компьютере его нет — нужен телефон.')},2500);return true}
-function cmpStop(cb){CMP.subs.delete(cb);if(!CMP.subs.size&&CMP.on){removeEventListener('deviceorientationabsolute',cmpEv,true);removeEventListener('deviceorientation',cmpEv,true);CMP.on=0;CMP.h=null}}
+function cmpStop(cb){CMP.subs.delete(cb);if(!CMP.subs.size&&CMP.on){removeEventListener('deviceorientationabsolute',cmpEv,true);removeEventListener('deviceorientation',cmpEv,true);CMP.on=0;CMP.t=CMP.d=null;CMP.ts=0}}
 /* full-screen compass */
 {const g=$('cm_rose');let ticks='';for(let a=0;a<360;a+=5){const big=a%30===0,r1=big?118:a%10===0?124:128;const t=a*Math.PI/180;ticks+=`<line x1="${(150+r1*Math.sin(t)).toFixed(1)}" y1="${(150-r1*Math.cos(t)).toFixed(1)}" x2="${(150+134*Math.sin(t)).toFixed(1)}" y2="${(150-134*Math.cos(t)).toFixed(1)}" stroke="${big?'#fff':'#8e8e93'}" stroke-width="${big?2.2:1.2}"/>`;
   if(big&&a%90)ticks+=`<text x="${(150+104*Math.sin(t)).toFixed(1)}" y="${(150-104*Math.cos(t)+4).toFixed(1)}" fill="#aeb4bd" font-size="11" text-anchor="middle" transform="rotate(${a} ${(150+104*Math.sin(t)).toFixed(1)} ${(150-104*Math.cos(t)).toFixed(1)})">${a}</text>`}
  const L=[['С',0,'#ff453a'],['В',90,'#fff'],['Ю',180,'#fff'],['З',270,'#fff'],['СВ',45,'#aeb4bd'],['ЮВ',135,'#aeb4bd'],['ЮЗ',225,'#aeb4bd'],['СЗ',315,'#aeb4bd']];
  for(const[t,a,c]of L){const r=a%90?86:92,big=!(a%90),x=150+r*Math.sin(a*Math.PI/180),y=150-r*Math.cos(a*Math.PI/180);ticks+=`<text x="${x.toFixed(1)}" y="${(y+(big?9:5)).toFixed(1)}" fill="${c}" font-size="${big?26:14}" font-weight="700" text-anchor="middle" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})">${t}</text>`}
  g.innerHTML=ticks+'<path d="M150 62 L160 150 L150 142 L140 150Z" fill="#ff453a"/><path d="M150 238 L160 150 L150 158 L140 150Z" fill="#636366"/><circle cx="150" cy="150" r="6" fill="#fff"/>'}
-const cmF=h=>{$('cm_rose').style.transform=`rotate(${-h}deg)`;const d=cdir(h);$('cm_deg').textContent=Math.round(h)%360+'°';$('cm_dir').textContent=d[1];$('cm_kz').textContent=d[2]};
+let cmTxt='';const cmF=h=>{$('cm_dial').style.transform=`rotate(${(-h).toFixed(2)}deg)`;const n=((Math.round(h)%360)+360)%360,a=CMP.acc,k=n+'|'+(a==null?'':a<0||a>25?'bad':Math.round(a));if(k===cmTxt)return;cmTxt=k;const d=cdir(n);$('cm_deg').textContent=n+'°';$('cm_dir').textContent=d[1];$('cm_kz').textContent=d[2];
+ $('cm_acc').textContent=a==null?'':a<0||a>25?'Компас неточный: покачайте телефон восьмёркой в воздухе':`Точность ±${Math.round(a)}°`;$('cm_acc').classList.toggle('bad',a!=null&&(a<0||a>25))};
 async function cmOpen(){$('cm').hidden=false;document.body.classList.add('pvon');$('cm_cor').value=CMP.corr?String(CMP.corr).replace('.',','):'';$('cm_deg').textContent='—';$('cm_dir').textContent='Поверните телефон';$('cm_kz').textContent='';if(!await cmpStart(cmF)){$('cm_dir').textContent='Компас недоступен'}}
-$('cm_x').addEventListener('click',()=>{cmpStop(cmF);$('cm').hidden=true;if($('pv').hidden)document.body.classList.remove('pvon')});
-$('cm_cor').addEventListener('change',()=>{const v=num($('cm_cor').value);CMP.corr=Number.isFinite(v)?Math.max(-30,Math.min(30,v)):0;localStorage.setItem('mk.ccor',CMP.corr);CMP.h=null;msg(CMP.corr?`Поправка ${CMP.corr}° сохранена`:'Поправка убрана')});
+$('cm_x').addEventListener('click',()=>{cmpStop(cmF);cmTxt='';$('cm').hidden=true;if($('pv').hidden)document.body.classList.remove('pvon')});
+$('cm_cor').addEventListener('change',()=>{const v=num($('cm_cor').value);CMP.corr=Number.isFinite(v)?Math.max(-30,Math.min(30,v)):0;localStorage.setItem('mk.ccor',CMP.corr);CMP.t=CMP.d=null;cmTxt='';msg(CMP.corr?`Поправка ${CMP.corr}° сохранена`:'Поправка убрана')});
 document.addEventListener('click',e=>{if(e.target.closest('[data-cmp]'))cmOpen()});
 
 /* ---- viewer ---- */
@@ -2061,7 +2065,7 @@ function pvMeasure(){const M=PV.M;if(M.length<2){pvInfo('<b>Измерение</
 $('pv_info').addEventListener('click',e=>{if(e.target.id==='pv_mclr'){PV.M=[];PV.chain=false;pvInfo('<b>Измерение</b><div class="pvl">Нажмите первую точку.</div>');pvDraw();return}if(e.target.id==='pv_chain'){PV.chain=!PV.chain;pvMeasure();return}if(!PV.ms){pvInfo(null);PV.sel=null;pvDraw()}});
 $('pv_ms').addEventListener('click',()=>{PV.ms=!PV.ms;PV.M=[];PV.chain=false;PV.sel=null;$('pv_ms').setAttribute('aria-pressed',PV.ms);pvInfo(PV.ms?'<b>Измерение</b><div class="pvl">Нажмите первую точку.</div>':null);pvDraw()});
 $('pv_fit').addEventListener('click',()=>pvFit());
-function pvCm(h){if(!PV||!PV.cm)return;pvRotate(-h*Math.PI/180)}
+function pvCm(h){if(!PV||!PV.cm)return;const r=-h*Math.PI/180;if(Math.abs(r-PV.rot)<.0015)return;pvRotate(r)}
 async function pvCmOff(){if(PV&&PV.cm){PV.cm=false;cmpStop(pvCm);$('pv_cm').setAttribute('aria-pressed','false')}}
 $('pv_cm').addEventListener('click',async()=>{if(PV.cm){pvCmOff();pvInfo('<b>Компас выключен</b><div class="pvl">План остался повёрнутым. Нажмите на стрелку «С», чтобы север снова был вверху.</div>');return}
  const ok=await cmpStart(pvCm);if(!ok)return;PV.cm=true;$('pv_cm').setAttribute('aria-pressed','true');pvInfo('<b>План по компасу</b><div class="pvl">Держите телефон горизонтально: верх экрана — то, куда вы смотрите. Рядом с техникой и металлом компас врёт.</div>')});
