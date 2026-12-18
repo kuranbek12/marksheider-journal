@@ -239,6 +239,53 @@ h2.pt{font:800 30px/1.1 var(--f);letter-spacing:-.02em;margin:16px 4px 14px;disp
 .rzq .btn{min-height:50px;width:100%}.rzof{font-size:17px!important}
 .rzq p{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--mut)}
 .rzq[hidden]{display:none}
+/* ---- diary: memory book ---- */
+:root{--serif:"New York","Iowan Old Style",ui-serif,Georgia,"Times New Roman",serif}
+body.diary{--bg:light-dark(#f6efe4,#14110e);--card:light-dark(#fffaf2,#221c16);--line:light-dark(#eadfcd,#3a3027);--fill:light-dark(#efe4d3,#2d251d)}
+body.diary .tabs{background:light-dark(rgba(246,239,228,.88),rgba(20,17,14,.88))}
+.dcov{position:relative;margin-top:12px;border-radius:26px;overflow:hidden;min-height:190px;display:flex;align-items:flex-end;color:#fff;background:radial-gradient(circle at 90% 0%,rgba(255,170,90,.55),transparent 55%),linear-gradient(160deg,#4a2f1f,#22170f 70%);box-shadow:0 12px 30px rgba(60,35,15,.25)}
+.dcov::before{content:'';position:absolute;right:-50px;top:-60px;width:170px;height:170px;border-radius:50%;box-shadow:0 0 0 18px rgba(255,190,120,.16),0 0 0 40px rgba(255,190,120,.09),0 0 0 64px rgba(255,190,120,.05)}
+.dcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.dcov img[hidden]{display:none}
+.dcov.hasimg{min-height:250px}.dcov.hasimg::before{display:none}.dcov.hasimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 35%,rgba(0,0,0,.72))}
+.dcin{position:relative;z-index:1;padding:18px 20px 20px;width:100%}
+.dback{position:absolute;top:-0px;left:20px;transform:translateY(-100%);color:#fff;text-decoration:none;font-size:15px;font-weight:600;opacity:.9}
+.dcov .dback{position:relative;transform:none;left:0;display:inline-block;margin-bottom:auto}
+.dcov{flex-direction:column;align-items:stretch;justify-content:space-between}.dcov .dcin{display:flex;flex-direction:column;min-height:inherit;justify-content:space-between;gap:40px}
+.dcov h2{font:700 40px/1 var(--serif);margin:0;letter-spacing:-.01em;color:#fff;display:block}
+.dcov p{margin:8px 0 0;font-size:15px;color:rgba(255,255,255,.88)}
+.otdh{display:flex;align-items:baseline;justify-content:space-between;margin:24px 4px 4px}.otdh span{font:700 24px var(--serif)}.otdh small{color:var(--mut);font-size:14px}
+.pol{display:flex;gap:14px;overflow-x:auto;padding:14px 16px 18px;margin:0 -16px;scrollbar-width:none}.pol::-webkit-scrollbar{display:none}
+.pc{flex:none;width:156px;padding:9px 9px 12px;background:#fff;color:#2b2118;border:0;border-radius:4px;box-shadow:0 8px 20px rgba(60,35,15,.18),0 1px 3px rgba(0,0,0,.1);transform:rotate(-2.5deg);text-align:center;cursor:pointer;font:inherit}
+.pc:nth-child(even){transform:rotate(2deg)}.pc:nth-child(3n){transform:rotate(-1deg)}
+.pim{display:block;aspect-ratio:1;background:#f1e7d8;overflow:hidden;border-radius:2px}.pim img{width:100%;height:100%;object-fit:cover;display:block}
+.pnt{display:flex;align-items:center;justify-content:center;height:100%;padding:10px;font:italic 15px/1.3 var(--serif);color:#6b5442}
+.pc b{display:block;margin-top:8px;font:700 16px var(--serif);color:#b4531a}.pc small{display:block;font-size:12.5px;color:#7a6656;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar{display:flex;gap:10px;align-items:center;margin-top:22px}
+.dvw{flex:1;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:var(--fill)}
+.dvw button{min-height:38px;border:0;border-radius:9px;background:none;font:600 15px var(--f);color:var(--ink);cursor:pointer}.dvw button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(60,35,15,.15)}
+.dsr{width:44px;height:44px;border-radius:12px;border:0;background:var(--fill);color:var(--ink);display:grid;place-items:center;cursor:pointer}.dsr svg{width:20px;height:20px}
+body.diary .dmon{font:400 22px var(--serif);text-transform:none;letter-spacing:0;color:var(--ink);margin:26px 4px 12px}body.diary .dmon b{font-weight:700}
+.de{display:block;padding:0;border-radius:22px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 10px rgba(60,35,15,.07)}
+.de.ph .dimg{position:relative;aspect-ratio:4/3;background:var(--fill)}.de.ph .dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.ddate{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600}
+.dmore{position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.88);color:#2b2118;font-size:13px;font-weight:700}
+.dmood{position:absolute;right:12px;top:12px;font-size:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.dplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:22px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dtx{padding:14px 18px 16px}
+.de h3{margin:0;font:700 21px/1.25 var(--serif);letter-spacing:-.005em}
+.de p{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:light-dark(#4a3f35,#d8cfc4);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.dago{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:#b4531a;background:light-dark(#fbe6d4,#3a2414);padding:3px 9px;border-radius:99px;margin-bottom:8px}
+.de.nt{position:relative;padding:16px 18px 18px;background:var(--nb)}
+.de.nt.s-w{--nb:light-dark(#eef3fb,#151c26);--na:#5b7fb8}.de.nt.s-sp{--nb:light-dark(#eef7ec,#152016);--na:#4f9a5a}.de.nt.s-su{--nb:light-dark(#fdf5e2,#241e12);--na:#c98a14}.de.nt.s-au{--nb:light-dark(#fbece2,#26180f);--na:#c8642a}
+.ntop{display:flex;justify-content:space-between;align-items:center}.ddate2{font-size:13px;font-weight:700;color:var(--na);text-transform:uppercase;letter-spacing:.05em}.dmood2{font-size:22px}
+.dq{display:block;font:700 54px/0.6 var(--serif);color:var(--na);opacity:.35;margin:16px 0 0 -2px;height:22px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:16px;overflow:hidden}
+.gt{position:relative;aspect-ratio:1;border:0;padding:0;background:var(--fill);cursor:pointer}.gt img{width:100%;height:100%;object-fit:cover;display:block}.gt span{position:absolute;right:6px;bottom:4px;color:#fff;font-size:13px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.dempty{text-align:center;padding:34px 20px;background:var(--card);border-radius:22px;margin-top:16px}.dei{font-size:44px}.dempty b{display:block;font:700 22px var(--serif);margin-top:6px}.dempty p{color:var(--mut);margin:8px 0 0;font-size:15px}
+.dfoot{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dice{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-radius:20px;background:linear-gradient(135deg,#ffb36b,#ef6a12);color:#fff;text-align:left;cursor:pointer;font:600 17px var(--f);box-shadow:0 8px 20px rgba(239,106,18,.3)}
+.dice small{display:block;font-weight:400;font-size:14px;opacity:.9}.dd6{font-size:30px}.dice[hidden]{display:none}
+.moods .chip{font-size:22px;min-width:48px;padding:0 10px}
 /* header buttons */
 .top h1{min-width:0}
 .hb{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);flex:none;text-decoration:none;box-shadow:0 1px 3px rgb(0 0 0/.08)}
@@ -279,22 +326,53 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 .note{display:flex;gap:12px;align-items:flex-start;background:var(--accs);border-radius:16px;padding:14px;margin-top:16px}.note p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink)}
 .about{text-align:center;padding:10px 0 20px}.about img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px rgb(0 0 0/.2)}.about h2{display:block;margin:14px 0 2px;font-size:22px}.about p{margin:0;color:var(--mut)}
 
-.dhero{margin-top:12px;padding:16px 18px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#3b2a1f,#1d232b 70%);box-shadow:0 6px 20px rgba(29,35,43,.18)}
-.dhero h2{margin:6px 0 4px;color:#fff;font-size:26px}.dhero p{margin:0;color:#d5c7bb;font-size:15px}
-.dmon{font-weight:700;font-size:15px;color:var(--mut);margin:20px 4px 8px;text-transform:uppercase;letter-spacing:.04em}
-.de{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer}
-.dd{text-align:center;border-right:1px solid var(--line);padding-right:10px}.dd b{display:block;font-size:30px;line-height:1;color:var(--acc)}.dd span{font-size:12px;color:var(--mut)}.dd em{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--acc);margin-top:4px}
-.db h3{margin:0 0 4px;font-size:17px;line-height:1.25}.db p{margin:0;color:light-dark(#3a3a3c,#d1d1d6);font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
-.de .mstrip .mth.sm{width:64px;height:64px}
 #inst{margin-top:12px;padding:14px 16px;background:var(--accs);border-radius:16px}
 @media(prefers-reduced-motion:reduce){#msg{transition:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+/* scanner */
+.khero{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px 18px;margin-bottom:16px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#3b4a63 0,transparent 60%),linear-gradient(160deg,#1f2937,#111827)}
+.khero p{margin:0 0 16px;max-width:30ch;font-size:15px;line-height:1.4;color:#d1d5db;position:relative}
+.kbt{display:flex;gap:10px;flex-wrap:wrap;position:relative}.kbt .btn{flex:1;min-width:130px}
+.khero .btn.line{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+.kart{position:relative;height:96px;margin:2px 0 14px}
+.kart i{position:absolute;width:66px;height:88px;border-radius:6px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.kart i::before{content:"";position:absolute;left:10px;right:10px;top:14px;height:40px;background:repeating-linear-gradient(#cbd5e1 0 3px,transparent 3px 9px)}
+.kart i:nth-child(1){left:6px;top:6px;transform:rotate(-9deg);opacity:.55}.kart i:nth-child(2){left:40px;top:2px;transform:rotate(5deg);opacity:.8}
+.kart i:nth-child(3){left:78px;top:4px;transform:rotate(-2deg);outline:2.5px dashed #ff8a2b;outline-offset:5px}
+.klist{background:var(--card);border-radius:18px;overflow:hidden}
+.kd{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.kd+.kd{border-top:1px solid var(--line)}.kd:active{background:var(--fill)}
+.kth{width:46px;height:60px;border-radius:6px;background:var(--fill);overflow:hidden;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}.kth img{width:100%;height:100%;object-fit:cover;display:block}
+.kd .rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.kd b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kd small{color:var(--mut)}
+.kd .chev{width:18px;height:18px;color:var(--mut);flex:none}
+#sc{position:fixed;inset:0;z-index:55;background:#0b0b0c;color:#fff;display:flex;flex-direction:column;touch-action:none}
+.scbar{display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top,0px)) 10px 6px}
+.scbar>span{display:flex;flex-direction:column;align-items:center}.scbar small{color:#9ca3af;font-size:12px}
+#sc_stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;margin:4px 14px}
+#sc_cv{display:block;max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#sc_ov{position:absolute;overflow:visible;touch-action:none}
+.sctl{padding:8px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.schint{margin:0 0 10px;text-align:center;color:#9ca3af;font-size:13px}
+.scrow{display:flex;gap:8px;align-items:stretch}.scrow .btn{flex:1;min-height:56px}
+.scb{width:64px;min-height:56px;border:0;border-radius:14px;background:#1f2023;color:#fff;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.scb small{font-size:10.5px;color:#c5c7cc}
+.scf{display:flex;gap:6px;background:#1f2023;border-radius:12px;padding:4px;margin-bottom:10px}
+.scf button{flex:1;border:0;background:none;color:#d1d5db;font:600 14px var(--f);min-height:38px;border-radius:9px}
+.scf button[aria-pressed=true]{background:#fff;color:#111}
+.kvname{font:700 20px var(--f)!important;border:0!important;background:none!important;padding:4px 0!important;min-height:40px;flex:1;min-width:0}
+.kvsub{margin:0 0 12px;color:var(--mut);font-size:14px}
+.kvpages{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-bottom:16px}
+.kvp{position:relative}.kvo{display:block;width:100%;aspect-ratio:3/4;border:0;padding:0;border-radius:8px;overflow:hidden;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.16)}
+.kvo img{width:100%;height:100%;object-fit:cover;display:block}
+.kvn{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}
+.kvx{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#1f2937;color:#fff;font-size:16px;line-height:1}
+.kvact{display:flex;gap:8px;flex-wrap:wrap}.kvact .btn{flex:1;min-width:120px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div class="wrap">
- <div class="top"><img src="icon-192.png" alt=""><h1>Журнал<span>маркшейдера</span></h1><a href="#diary" class="hb dia" id="dlink" aria-label="Дневник" title="Дневник"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M12 7.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 9.6l2-.3z" fill="currentColor" stroke="none"/></svg></a><a href="#set" class="hb" id="setlink" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="sync" class="ok local"><i></i><span></span></span></a></div>
+ <div class="top"><img src="icon-192.png" alt=""><h1>Журнал<span>маркшейдера</span></h1><a href="#scan" class="hb" id="scanlink" aria-label="Сканер документов" title="Сканер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></a><a href="#diary" class="hb dia" id="dlink" aria-label="Дневник" title="Дневник"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M12 7.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 9.6l2-.3z" fill="currentColor" stroke="none"/></svg></a><a href="#set" class="hb" id="setlink" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="sync" class="ok local"><i></i><span></span></span></a></div>
 
  <div id="inst" hidden>Чтобы установить на iPhone: нажмите <b>«Поделиться»</b> внизу Safari, затем <b>«На экран „Домой“»</b>. После этого журнал работает без интернета. <button class="lnk" id="instx" style="display:block">Понятно</button></div>
  <section data-tab="day">
@@ -322,12 +400,13 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
  </section>
 
  <section data-tab="diary" hidden>
-  <div class="dhero"><a href="#day" class="lnk" style="color:#ffd9b8;padding:0;min-height:0">‹ К работе</a><h2>Дневник</h2><p>Интересные моменты — чтобы через годы открыть и вспомнить.</p><div id="d_sum" style="font-weight:600;margin-top:6px"></div></div>
+  <div class="dcov" id="d_cov"><img id="d_covimg" alt=""><div class="dcin"><a href="#day" class="dback">‹ К работе</a><h2>Дневник</h2><p id="d_sum">Моменты, которые хочется помнить</p></div></div>
   <div id="d_otd"></div>
-  <input id="d_q" placeholder="Поиск по дневнику" aria-label="Поиск по дневнику" style="margin-top:16px">
-  <div class="chips" id="d_years" style="margin-top:10px"></div>
-  <div id="d_list" style="margin-top:6px"></div>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><button class="btn line" id="d_rand">🎲 Случайное воспоминание</button><button class="btn line" id="d_zip">Сохранить дневник с фото (ZIP)</button></div>
+  <div class="dbar"><div class="dvw" id="d_vw"><button data-v="feed" aria-pressed="true">Лента</button><button data-v="grid" aria-pressed="false">Фото</button></div><button class="dsr" id="d_sbtn" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
+  <input id="d_q" type="search" class="srch" placeholder="Поиск по дневнику" aria-label="Поиск по дневнику" hidden style="margin-top:12px">
+  <div class="chips sx" id="d_years" style="margin-top:12px"></div>
+  <div id="d_list"></div>
+  <div class="dfoot"><button class="dice" id="d_rand"><span class="dd6">🎲</span><span>Случайное воспоминание<small>Откройте что-нибудь из прошлого</small></span></button><button class="lnk" id="d_zip">Сохранить дневник с фото (ZIP)</button></div>
  </section>
 
  <section data-tab="blk" hidden>
@@ -401,6 +480,17 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
    <div class="scroll"><table class="stack" id="rtab"></table></div>
   </div>
  </section>
+ <section data-tab="scan" hidden>
+  <h2 class="pt">Сканер</h2>
+  <div class="khero">
+   <div class="kart" aria-hidden="true"><i></i><i></i><i></i></div>
+   <p>Сфотографируйте приказ, наряд-допуск или схему — края листа найдутся сами, фон станет белым, текст чётким.</p>
+   <div class="kbt"><label class="btn red" for="k_cam">📷 Сканировать</label><label class="btn line" for="k_gal">Из галереи</label></div>
+   <input type="file" id="k_cam" accept="image/*" capture="environment" hidden><input type="file" id="k_gal" accept="image/*" multiple hidden>
+  </div>
+  <input id="k_q" type="search" class="srch" placeholder="Поиск по названию" hidden>
+  <div id="k_list"></div>
+ </section>
  <section data-tab="set" hidden>
   <div class="sv" data-sv="">
    <h2 class="sth">Настройки</h2>
@@ -412,7 +502,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
     <a href="#set-sig" class="row"><span class="ico" style="--c1:#a855f7;--c2:#6366f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-1 4-4 6-4s1.5 3 4 3 3-3 6-3"/><path d="M14.5 4.5l3 3L9 16l-4 1 1-4z"/></svg></span><span class="rt">Подпись маркшейдера<small id="st_sig">Не сохранена</small></span><img id="st_sigimg" class="sigmini" alt="" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
    <p class="glab">Телефон</p>
    <div class="grp"><a href="#set-data" class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="rt">Копия и память<small id="st_data">…</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
-    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 12 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 13 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
   </div>
 
   <div class="sv" data-sv="cloud" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
@@ -457,7 +547,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 12</p></div>
+   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 13</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -503,7 +593,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   <textarea id="s_note" rows="2" placeholder="напр. подошва ровная"></textarea>
   <span class="lb">Фото и видео <span id="s_mcount"></span></span>
   <div class="mgrid" id="s_media"></div>
-  <div style="display:flex;gap:6px 16px;margin-top:8px;flex-wrap:wrap;align-items:center"><label class="btn line" for="s_mfile">📷 Снять или выбрать</label><input type="file" id="s_mfile" accept="image/*,video/*" multiple hidden><button class="lnk" id="s_mshare" type="button" hidden>Отправить все</button></div>
+  <div style="display:flex;gap:6px 16px;margin-top:8px;flex-wrap:wrap;align-items:center"><label class="btn line" for="s_mfile">📷 Снять или выбрать</label><button class="btn line" type="button" id="s_scan">📄 Скан документа</button><input type="file" id="s_mfile" accept="image/*,video/*" multiple hidden><button class="lnk" id="s_mshare" type="button" hidden>Отправить все</button></div>
   <details class="more"><summary>Время и объём</summary>
    <div class="g2"><div><label class="lb" for="s_tm">Время</label><input id="s_tm" type="time"></div><div><label class="lb" for="s_vol">Объём, м³</label><input id="s_vol" inputmode="decimal"></div></div>
   </details>
@@ -524,11 +614,28 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   <div class="hd"><h3 id="d_stitle">Новое воспоминание</h3><button class="ib" id="d_close" aria-label="Закрыть">×</button></div>
   <label class="lb" for="d_date">Дата</label><input id="d_date" type="date" style="max-width:220px">
   <label class="lb" for="d_title">Заголовок</label><input id="d_title" placeholder="напр. Первый взрыв на гор. 540" autocomplete="off">
+  <span class="lb">Настроение</span><div class="chips moods" id="d_mood"></div>
   <label class="lb" for="d_text">Что произошло</label><textarea id="d_text" rows="7" placeholder="Опишите момент: кто был рядом, что запомнилось…"></textarea>
   <span class="lb">Фото и видео <span id="d_mcount"></span></span>
   <div class="mgrid" id="d_media"></div>
   <div style="display:flex;gap:6px 16px;margin-top:8px;flex-wrap:wrap;align-items:center"><label class="btn line" for="d_mfile">📷 Снять или выбрать</label><input type="file" id="d_mfile" accept="image/*,video/*" multiple hidden><button class="lnk" id="d_mshare" type="button" hidden>Отправить все</button></div>
   <div class="foot"><button class="btn line" id="d_del" hidden>Удалить</button><button class="btn red" id="d_save">Сохранить</button></div>
+ </div>
+</div>
+<div id="sc" hidden role="dialog" aria-modal="true" aria-labelledby="sc_t">
+ <div class="scbar"><button class="mvb" id="sc_x" aria-label="Закрыть">×</button><span><b id="sc_t">Границы листа</b><small id="sc_n"></small></span><span style="width:44px"></span></div>
+ <div id="sc_stage"><canvas id="sc_cv"></canvas><svg id="sc_ov"></svg></div>
+ <div class="sctl" id="sc_c1"><p class="schint">Потяните за уголки, чтобы точно обвести лист</p><div class="scrow"><button class="scb" id="sc_rot">⟳<small>Повернуть</small></button><button class="scb" id="sc_auto">✦<small>Авто</small></button><button class="scb" id="sc_all">⛶<small>Весь кадр</small></button><button class="btn red" id="sc_next">Далее</button></div></div>
+ <div class="sctl" id="sc_c2" hidden><div class="scf" id="sc_f"><button data-sf="doc">Документ</button><button data-sf="bw">Ч/Б</button><button data-sf="color">Цвет</button><button data-sf="orig">Оригинал</button></div><div class="scrow"><button class="scb" id="sc_back">‹<small>Границы</small></button><button class="scb" id="sc_more">＋<small>Ещё стр.</small></button><button class="btn red" id="sc_done">Готово</button></div></div>
+ <input type="file" id="sc_in" accept="image/*" capture="environment" hidden>
+</div>
+<div class="sheet" id="kv" hidden role="dialog" aria-modal="true" aria-label="Документ">
+ <div class="pn">
+  <div class="hd"><input id="kv_name" class="kvname" aria-label="Название документа" autocomplete="off"><button class="ib" id="kv_x" aria-label="Закрыть">×</button></div>
+  <p class="kvsub" id="kv_n"></p>
+  <div class="kvpages" id="kv_pages"></div>
+  <div class="kvact"><button class="btn red" id="kv_pdf">PDF — отправить</button><button class="btn line" id="kv_jpg">Фото</button><button class="btn line" id="kv_add">＋ Страница</button></div>
+  <div class="foot"><button class="btn line" id="kv_del">Удалить документ</button></div>
  </div>
 </div>
 <div id="mv" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото">
@@ -646,9 +753,9 @@ function openSheet(ed){lastFocus=document.activeElement;mediaReset([]);sEdit=nul
  $('s_blank').hidden=!(sEdit&&sA===IND);$('s_title').textContent=sA===IND?(sEdit?'Изменить указание':'Новое указание'):sEdit?'Изменить запись':sDate===ds(new Date())?'Новая запись':'Запись на '+hum(sDate);$('s_del').hidden=!sEdit;
  pressK();pressA();pressS();fillHp();$('sheet').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>(sA===IND?$('s_to'):$('s_obj').value?$('s_hf'):$('s_obj')).focus({preventScroll:true}),30)}
 function closeSheet(){$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
-$('fab').addEventListener('click',()=>tab==='diary'?openDSheet():openSheet());$('s_close').addEventListener('click',closeSheet);
+$('fab').addEventListener('click',()=>tab==='diary'?openDSheet():tab==='scan'?$('k_cam').click():openSheet());$('s_close').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mv').hidden)closeViewer();else if(!$('dsheet').hidden)closeDSheet();else if(!$('ib').hidden)closeBlank();else if(!$('sheet').hidden)closeSheet()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mv').hidden)closeViewer();else if(!$('sc').hidden)$('sc_x').click();else if(!$('kv').hidden)closeDoc();else if(!$('dsheet').hidden)closeDSheet();else if(!$('ib').hidden)closeBlank();else if(!$('sheet').hidden)closeSheet()});
 $('s_save').addEventListener('click',async()=>{const obj=$('s_obj').value.trim(),hf=num($('s_hf').value),hp=num($('s_hp').value),vol=num($('s_vol').value);
  const isI=sA===IND;
  if(!obj&&!isI){msg('Укажите объект');$('s_obj').focus();return}
@@ -758,9 +865,9 @@ async function give(blob,name,title){const file=new File([blob],name,{type:blob.
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return true}
 $('xl').addEventListener('click',async()=>{const R=repData();const bl=book();await give(new Blob([bl],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`otchet_${R.f||''}_${R.t||''}.xlsx`,'Отчёт маркшейдера')});
 $('sh').addEventListener('click',async()=>{const t=$('rtext').textContent;if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Текст скопирован')}catch(e){msg('Не удалось отправить')}});
-$('bk').addEventListener('click',async()=>{const data=JSON.stringify({app:'mk-journal',v:2,saved:new Date().toISOString(),days,blocks,diary,prof:prof(),sig:localStorage.getItem(SIG)||''});const ok=await give(new Blob([data],{type:'application/json'}),`zhurnal_kopiya_${ds(new Date())}.json`,'Копия журнала');if(ok){localStorage.setItem(LB,new Date().toISOString());syncNote();msg('Копия сохранена')}});
+$('bk').addEventListener('click',async()=>{const data=JSON.stringify({app:'mk-journal',v:2,saved:new Date().toISOString(),days,blocks,diary,docs,prof:prof(),sig:localStorage.getItem(SIG)||''});const ok=await give(new Blob([data],{type:'application/json'}),`zhurnal_kopiya_${ds(new Date())}.json`,'Копия журнала');if(ok){localStorage.setItem(LB,new Date().toISOString());syncNote();msg('Копия сохранена')}});
 $('rs').addEventListener('change',async()=>{const fl=$('rs').files[0];if(!fl)return;
- if(/\.zip$/i.test(fl.name)||fl.type.includes('zip')){$('rs').value='';msg('Восстанавливаю фото…');try{const n=await importZip(await fl.arrayBuffer());msg(n?`Восстановлено фото и видео: ${n}`:'Новых фото не найдено. Сначала восстановите копию журнала, потом ZIP');render()}catch(e){msg('Не удалось прочитать ZIP')}return}const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),src=j.days||j;let nr=0,nt=0;for(const[k,v]of Object.entries(src)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!v)continue;const d=D(k);for(const r of v.recs||[])if(r&&r.id&&!d.recs.some(x=>x.id===r.id)){d.recs.push(r);nr++}for(const t of v.tasks||[])if(t&&t.id&&!d.tasks.some(x=>x.id===t.id)){d.tasks.push(t);nt++}}if(j.prof&&!localStorage.getItem(PROF))localStorage.setItem(PROF,JSON.stringify(j.prof));if(j.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,j.sig);fillProf();let nd=0;for(const e of j.diary||[])if(e&&e.id&&!diary.some(x=>x.id===e.id)){diary.push(e);nd++}if(nd)saveDiary();let nb=0;for(const b of j.blocks||[]){if(!b||!b.id||!Array.isArray(b.holes))continue;const ex=blocks.find(x=>x.id===b.id);if(!ex){blocks.push(b);nb++}else for(const[k,v]of Object.entries(b.f||{}))if(!ex.f[k])ex.f[k]=v}if(nb||(j.blocks||[]).length)saveB();put(ds(new Date()));msg(`Восстановлено: ${nr} записей, ${nt} работ`+(nb?`, ${nb} блоков`:'')+(nd?`, ${nd} в дневнике`:''))}catch(e){msg('Файл не похож на копию журнала')}};rd.readAsText(fl);$('rs').value=''});
+ if(/\.zip$/i.test(fl.name)||fl.type.includes('zip')){$('rs').value='';msg('Восстанавливаю фото…');try{const n=await importZip(await fl.arrayBuffer());msg(n?`Восстановлено фото и видео: ${n}`:'Новых фото не найдено. Сначала восстановите копию журнала, потом ZIP');render()}catch(e){msg('Не удалось прочитать ZIP')}return}const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),src=j.days||j;let nr=0,nt=0;for(const[k,v]of Object.entries(src)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!v)continue;const d=D(k);for(const r of v.recs||[])if(r&&r.id&&!d.recs.some(x=>x.id===r.id)){d.recs.push(r);nr++}for(const t of v.tasks||[])if(t&&t.id&&!d.tasks.some(x=>x.id===t.id)){d.tasks.push(t);nt++}}if(j.prof&&!localStorage.getItem(PROF))localStorage.setItem(PROF,JSON.stringify(j.prof));if(j.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,j.sig);fillProf();let nd=0;for(const e of j.diary||[])if(e&&e.id&&!diary.some(x=>x.id===e.id)){diary.push(e);nd++}if(nd)saveDiary();let nk=0;for(const k of j.docs||[])if(k&&k.id&&Array.isArray(k.pages)&&!docs.some(x=>x.id===k.id)){docs.push(k);nk++}if(nk)saveDocs();let nb=0;for(const b of j.blocks||[]){if(!b||!b.id||!Array.isArray(b.holes))continue;const ex=blocks.find(x=>x.id===b.id);if(!ex){blocks.push(b);nb++}else for(const[k,v]of Object.entries(b.f||{}))if(!ex.f[k])ex.f[k]=v}if(nb||(j.blocks||[]).length)saveB();put(ds(new Date()));msg(`Восстановлено: ${nr} записей, ${nt} работ`+(nb?`, ${nb} блоков`:'')+(nd?`, ${nd} в дневнике`:'')+(nk?`, ${nk} документов`:''))}catch(e){msg('Файл не похож на копию журнала')}};rd.readAsText(fl);$('rs').value=''});
 /* ---------- blocks: drilling project from DXF/DWG ---------- */
 const BK='mk.blocks';let blocks=[];try{blocks=JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){blocks=[]}
 function saveB(){try{localStorage.setItem(BK,JSON.stringify(blocks))}catch(e){msg('Память телефона заполнена')}dirty()}
@@ -1038,7 +1145,7 @@ const tx=async(mode,fn)=>{const db=await idb;return new Promise((res,rej)=>{cons
 const mput=o=>tx('readwrite',s=>s.put(o)),mget=id=>tx('readonly',s=>s.get(id)),mdel=id=>tx('readwrite',s=>s.delete(id)),mkeys=()=>tx('readonly',s=>s.getAllKeys());
 const thumbURL=new Map();
 async function thumbOf(id){if(thumbURL.has(id))return thumbURL.get(id);const o=await mget(id).catch(()=>null);const u=o&&o.thumb?URL.createObjectURL(o.thumb):'';thumbURL.set(id,u);return u}
-function hydrate(root){for(const im of (root||document).querySelectorAll('img[data-th]:not([src])')){const id=im.dataset.th;thumbOf(id).then(u=>{if(u)im.src=u;else im.closest('.mth')?.classList.add('miss')})}}
+function hydrate(root){for(const im of (root||document).querySelectorAll('img[data-th]:not([src])')){const id=im.dataset.th;thumbOf(id).then(u=>{if(u)im.src=u;else im.closest('.mth')?.classList.add('miss')})}for(const im of (root||document).querySelectorAll('img[data-fu]:not([src])')){const id=im.dataset.fu;fullOf(id).then(u=>{if(u&&im.dataset.fu===id)im.src=u})}}
 const canvasBlob=(cv,q=0.82)=>new Promise(r=>cv.toBlob(r,'image/jpeg',q));
 function drawScaled(src,w,h,max){const k=Math.min(1,max/Math.max(w,h)),cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);return cv}
 function loadImage(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{res(i);setTimeout(()=>URL.revokeObjectURL(u),1000)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};i.src=u})}
@@ -1064,6 +1171,7 @@ function MediaEd(ids){const E={list:[],nw:new Map()};EDS.push(E);
  $(ids.grid).addEventListener('click',e=>{const d=e.target.closest('[data-md]');if(d){const i=+d.dataset.md,[m]=E.list.splice(i,1);E.nw.delete(m.id);E.render();return}
   const o=e.target.closest('[data-mi]');if(o)openViewer(E.list,+o.dataset.mi)});
  $(ids.share).addEventListener('click',()=>shareMedia(E.list));
+ E.addPrepared=m=>{m.url=URL.createObjectURL(m.thumb);E.nw.set(m.id,m);E.list.push({id:m.id,t:'i'});E.render()};
  E.commit=async()=>{const keep=new Set(E.list.map(m=>m.id));for(const[id,m]of E.nw)if(keep.has(id)){await mput({id,t:m.t,blob:m.blob,type:m.type,thumb:m.thumb,size:m.size,dur:m.dur,name:m.name,at:new Date().toISOString()});thumbURL.set(id,m.url)}
   E.nw=new Map();return E.list.map(m=>Object.assign({id:m.id,t:m.t},m.dur?{dur:m.dur}:{}))};
  return E}
@@ -1071,7 +1179,7 @@ const pending=id=>{for(const E of EDS){const m=E.nw.get(id);if(m)return m}return
 const recEd=MediaEd({grid:'s_media',count:'s_mcount',file:'s_mfile',share:'s_mshare'});
 const mediaReset=l=>recEd.reset(l),mediaCommit=()=>recEd.commit();
 /* every media id that something still uses */
-function usedMedia(){const used=new Set();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])used.add(m.id);for(const e of diary)for(const m of e.media||[])used.add(m.id);return used}
+function usedMedia(){const used=new Set();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])used.add(m.id);for(const e of diary)for(const m of e.media||[])used.add(m.id);for(const d of docs)for(const m of d.pages||[])used.add(m.id);return used}
 async function mediaGC(){try{const used=usedMedia();for(const k of await mkeys())if(!used.has(k)){await mdel(k);thumbURL.delete(k)}}catch(e){}}
 setTimeout(mediaGC,4000);
 /* viewer */
@@ -1081,7 +1189,7 @@ async function mvShow(){const m=mvList[mvI];if(!m)return;if(mvURL){URL.revokeObj
  const o=pending(m.id)||await mget(m.id).catch(()=>null);$('mv_n').textContent=`${mvI+1} / ${mvList.length}`;$('mv_prev').hidden=$('mv_next').hidden=mvList.length<2;
  if(!o){$('mv_box').innerHTML='<p style="color:#fff">Файл не найден в телефоне</p>';return}
  mvURL=URL.createObjectURL(o.blob);$('mv_box').innerHTML=o.t==='v'?`<video src="${mvURL}" controls playsinline style="max-width:100%;max-height:100%"></video>`:`<img src="${mvURL}" alt="" style="max-width:100%;max-height:100%;object-fit:contain">`}
-function closeViewer(){$('mv').hidden=true;$('mv_box').innerHTML='';if(mvURL){URL.revokeObjectURL(mvURL);mvURL=''}if($('sheet').hidden&&$('ib').hidden&&$('dsheet').hidden)document.body.style.overflow=''}
+function closeViewer(){$('mv').hidden=true;$('mv_box').innerHTML='';if(mvURL){URL.revokeObjectURL(mvURL);mvURL=''}if($('sheet').hidden&&$('ib').hidden&&$('dsheet').hidden&&$('kv').hidden&&$('sc').hidden)document.body.style.overflow=''}
 $('mv_close').addEventListener('click',closeViewer);
 $('mv_prev').addEventListener('click',()=>{mvI=(mvI-1+mvList.length)%mvList.length;mvShow()});$('mv_next').addEventListener('click',()=>{mvI=(mvI+1)%mvList.length;mvShow()});
 $('mv_share').addEventListener('click',async()=>{const m=mvList[mvI],o=pending(m.id)||await mget(m.id).catch(()=>null);if(!o)return;await give(o.blob instanceof File?o.blob:new Blob([o.blob],{type:o.type}),`foto_${m.id}.${extOf(o)}`,'Фото')});
@@ -1098,7 +1206,7 @@ const safeName=s=>String(s||'').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40);
 $('mzip').addEventListener('click',async()=>{const R=repData(),items=[];for(const r of R.rs)for(const m of r.media||[])items.push([r,m]);if(!items.length){msg('За этот период фото и видео нет');return}
  msg(`Собираю ${items.length} файлов…`);const files=[];for(const[r,m]of items){const o=await mget(m.id).catch(()=>null);if(!o)continue;const ext=extOf(o);files.push({name:`${r.date}_${(r.time||'').replace(':','-')}_${safeName(r.obj||r.act)}_${m.id}.${ext}`,data:new Uint8Array(await o.blob.arrayBuffer())})}
  await give(zip(files),`foto_${R.f||''}_${R.t||''}.zip`,'Фото и видео')});
-async function importZip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let p=0,n=0;const known=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])known.set(m.id,m);for(const e of diary)for(const m of e.media||[])known.set(m.id,m);
+async function importZip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let p=0,n=0;const known=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])known.set(m.id,m);for(const e of diary)for(const m of e.media||[])known.set(m.id,m);for(const d of docs)for(const m of d.pages||[])known.set(m.id,m);
  while(p+30<=buf.byteLength&&dv.getUint32(p,true)===0x04034b50){const sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),xl=dv.getUint16(p+28,true),name=dec.decode(u8.subarray(p+30,p+30+nl)),st=p+30+nl+xl,data=u8.slice(st,st+sz);p=st+sz;
   const id=(name.match(/_([a-z0-9]+)\.(jpg|jpeg|mp4|mov|m4v|webm)$/i)||[])[1],m=id&&known.get(id);if(!m)continue;if(await mget(id).catch(()=>null))continue;
   await storeMedia(id,m,data,name);n++}
@@ -1109,23 +1217,48 @@ async function storeMedia(id,m,data,name){const isV=m.t==='v',type=isV?(/\.mov$/
 async function storageNote(){try{const e=await navigator.storage.estimate();const mb=x=>Math.round(x/1048576);$('snote').textContent=`Занято ${mb(e.usage||0)} МБ${e.quota?` из ~${mb(e.quota)} МБ`:''}`;if(e.quota)$('smeter').style.width=Math.max(2,Math.min(100,(e.usage||0)/e.quota*100))+'%'}catch(e){}}
 
 /* ---------- личный дневник ---------- */
+var docs=[];try{docs=JSON.parse(localStorage.getItem('mk.docs')||'[]')}catch(e){docs=[]}
 const DK='mk.diary';let diary=[];try{diary=JSON.parse(localStorage.getItem(DK)||'[]')}catch(e){diary=[]}
 function saveDiary(){try{localStorage.setItem(DK,JSON.stringify(diary))}catch(e){msg('Память телефона заполнена')}dirty()}
 const MONS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const yearsAgo=n=>n===1?'Год назад':`${n} ${plural(n,'год','года','лет')} назад`;
 let dYear='all';
-function deCard(e,ago){const d=pd(e.date);return `<article class="de" data-de="${esc(e.id)}" tabindex="0"><div class="dd"><b>${d.getDate()}</b><span>${MONS[d.getMonth()]} ${d.getFullYear()}</span>${ago?`<em>${ago}</em>`:''}</div><div class="db">${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}${recMedia(e)}</div></article>`}
+const MONN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const MOODS=['😊','😄','🤩','😮','😌','🥹','😢','🔥','💪'];
+const SEAS=m=>m<2||m===11?'w':m<5?'sp':m<8?'su':'au';
+const dDate=d=>`${d.getDate()} ${MONS[d.getMonth()]} ${d.getFullYear()}`;
+const dCover=e=>{const M=e.media||[];return M.find(m=>m.t==='i')||M[0]||null};
+function deCard(e,ago){const d=pd(e.date),M=e.media||[],cov=dCover(e),tx=`${ago?`<em class="dago">${esc(ago)}</em>`:''}${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}`;
+ if(cov)return `<article class="de ph" data-de="${esc(e.id)}" tabindex="0"><div class="dimg"><img data-fu="${esc(cov.id)}" alt="">${cov.t==='v'?'<span class="dplay">▶</span>':''}${M.length>1?`<span class="dmore" data-rv="0">+${M.length-1}</span>`:''}<span class="ddate">${dDate(d)}</span>${e.mood?`<span class="dmood">${esc(e.mood)}</span>`:''}</div>${tx?`<div class="dtx">${tx}</div>`:''}</article>`;
+ return `<article class="de nt s-${SEAS(d.getMonth())}" data-de="${esc(e.id)}" tabindex="0"><div class="ntop"><span class="ddate2">${dDate(d)}</span>${e.mood?`<span class="dmood2">${esc(e.mood)}</span>`:''}</div><span class="dq">“</span>${tx||'<p>…</p>'}</article>`}
+function polaroid(e,ago){const cov=dCover(e);return `<button class="pc" data-de="${esc(e.id)}"><span class="pim">${cov?`<img data-fu="${esc(cov.id)}" alt="">`:`<span class="pnt">${esc((e.title||e.text||'').slice(0,90))}</span>`}</span><b>${esc(ago)}</b><small>${esc(e.title||dDate(pd(e.date)))}</small></button>`}
+let dView='feed';
 function renderDiary(){const td=ds(new Date()),md=td.slice(5),q=$('d_q').value.trim().toLowerCase();
  const otd=diary.filter(e=>e.date.slice(5)===md&&e.date<td.slice(0,4)).sort((a,b)=>b.date.localeCompare(a.date));
- $('d_otd').innerHTML=otd.length?`<h2 style="margin-top:18px">В этот день</h2>`+otd.map(e=>deCard(e,yearsAgo(+td.slice(0,4)-+e.date.slice(0,4)))).join(''):'';
+ $('d_otd').innerHTML=otd.length?`<div class="otdh"><span>В этот день</span><small>${otd.length} ${plural(otd.length,'воспоминание','воспоминания','воспоминаний')}</small></div><div class="pol">`+otd.map(e=>polaroid(e,yearsAgo(+td.slice(0,4)-+e.date.slice(0,4)))).join('')+'</div>':'';
  const ys=[...new Set(diary.map(e=>e.date.slice(0,4)))].sort().reverse();if(dYear!=='all'&&!ys.includes(dYear))dYear='all';
  $('d_years').innerHTML=ys.length>1?['all',...ys].map(y=>`<button class="chip" data-y="${y}" aria-pressed="${dYear===y}">${y==='all'?'Все годы':y}</button>`).join(''):'';
  const L=diary.filter(e=>(dYear==='all'||e.date.startsWith(dYear))&&(!q||(e.title+' '+e.text).toLowerCase().includes(q))).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
- const nM=diary.reduce((s,e)=>s+(e.media||[]).length,0);$('d_sum').textContent=diary.length?`${diary.length} ${plural(diary.length,'запись','записи','записей')} · ${nM} фото и видео`:'';
- let o='',last='';for(const e of L){const k=e.date.slice(0,7);if(k!==last){const d=pd(e.date);o+=`<div class="dmon">${MONN[d.getMonth()]} ${d.getFullYear()}</div>`;last=k}o+=deCard(e)}
- $('d_list').innerHTML=o||`<div class="empty">${diary.length?'Ничего не найдено.':'Здесь будут ваши интересные моменты: случаи на работе, люди, природа, взрывы, техника. Нажмите «+» внизу, добавьте текст, фото или видео — а через годы откроете и вспомните.'}</div>`;
+ const nM=diary.reduce((s,e)=>s+(e.media||[]).length,0),first=diary.reduce((m,e)=>!m||e.date<m?e.date:m,'');
+ $('d_sum').textContent=diary.length?`${diary.length} ${plural(diary.length,'момент','момента','моментов')} · ${nM} фото и видео${first?' · с '+first.slice(0,4)+' года':''}`:'Моменты, которые хочется помнить';
+ const cv=[...diary].sort((a,b)=>b.date.localeCompare(a.date)).map(dCover).find(m=>m&&m.t==='i');const ci=$('d_covimg');
+ if(cv){if(ci.dataset.fu!==cv.id){ci.removeAttribute('src');ci.dataset.fu=cv.id}ci.hidden=false;$('d_cov').classList.add('hasimg')}else{ci.hidden=true;$('d_cov').classList.remove('hasimg')}
+ for(const b of document.querySelectorAll('#d_vw [data-v]'))b.setAttribute('aria-pressed',String(b.dataset.v===dView));
+ let o='',last='';
+ if(dView==='grid'){dGrid=[];for(const e of L)for(const m of e.media||[]){const k=e.date.slice(0,7);if(k!==last){const d=pd(e.date);o+=(last?'</div>':'')+`<div class="dmon"><b>${MONN[d.getMonth()]}</b> ${d.getFullYear()}</div><div class="dgrid">`;last=k}o+=`<button class="gt${m.t==='v'?' vid':''}" data-gi="${dGrid.length}"><img data-th="${esc(m.id)}" alt="">${m.t==='v'?'<span>▶</span>':''}</button>`;dGrid.push(m)}if(last)o+='</div>';
+  if(!o&&diary.length)o='<div class="empty">Фото и видео пока нет.</div>'}
+ else for(const e of L){const k=e.date.slice(0,7);if(k!==last){const d=pd(e.date);o+=`<div class="dmon"><b>${MONN[d.getMonth()]}</b> ${d.getFullYear()}</div>`;last=k}o+=deCard(e)}
+ $('d_list').innerHTML=o||`<div class="dempty"><div class="dei">📖</div><b>${diary.length?'Ничего не найдено':'Здесь будет ваша история'}</b><p>${diary.length?'Попробуйте другое слово.':'Случаи на работе, люди, природа, взрывы, техника. Нажмите «+» внизу, добавьте текст, фото или видео — через годы откроете и вспомните.'}</p></div>`;
  $('d_rand').hidden=diary.length<3}
-const MONN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+let dGrid=[];
+$('d_vw').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){dView=b.dataset.v;renderDiary()}});
+$('d_sbtn').addEventListener('click',()=>{const q=$('d_q');q.hidden=!q.hidden;if(!q.hidden)q.focus();else if(q.value){q.value='';renderDiary()}});
+$('d_list').addEventListener('click',e=>{const g=e.target.closest('[data-gi]');if(g){e.stopPropagation();openViewer(dGrid,+g.dataset.gi)}},true);
+let dMood='';function renderMood(){$('d_mood').innerHTML=MOODS.map(m=>`<button type="button" class="chip" data-mo="${m}" aria-pressed="${dMood===m}">${m}</button>`).join('')}
+$('d_mood').addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(b){dMood=dMood===b.dataset.mo?'':b.dataset.mo;renderMood()}});
+/* full-size pictures for diary covers */
+const fullURL=new Map();
+async function fullOf(id){if(fullURL.has(id))return fullURL.get(id);const o=await mget(id).catch(()=>null);const u=o?URL.createObjectURL(o.t==='v'?o.thumb:o.blob):'';fullURL.set(id,u);return u}
 $('d_years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){dYear=b.dataset.y;renderDiary()}});
 $('d_q').addEventListener('input',renderDiary);
 const openDE=e=>{const c=e.target.closest('[data-de]');if(c&&!e.target.closest('[data-rv]'))openDSheet(c.dataset.de)};
@@ -1135,7 +1268,7 @@ $('d_rand').addEventListener('click',()=>{const e=diary[Math.floor(Math.random()
 const dEd=MediaEd({grid:'d_media',count:'d_mcount',file:'d_mfile',share:'d_mshare'});
 let dEdit=null;
 function openDSheet(id){dEdit=id||null;const e=id?diary.find(x=>x.id===id):null;
- $('d_date').value=e?e.date:ds(new Date());$('d_title').value=e?.title||'';$('d_text').value=e?.text||'';dEd.reset(e?.media);
+ dMood=e?.mood||'';renderMood();$('d_date').value=e?e.date:ds(new Date());$('d_title').value=e?.title||'';$('d_text').value=e?.text||'';dEd.reset(e?.media);
  $('d_stitle').textContent=e?'Воспоминание':'Новое воспоминание';$('d_del').hidden=!e;$('dsheet').hidden=false;document.body.style.overflow='hidden';
  if(!e)setTimeout(()=>$('d_title').focus({preventScroll:true}),30)}
 function closeDSheet(){$('dsheet').hidden=true;if($('sheet').hidden)document.body.style.overflow=''}
@@ -1143,7 +1276,7 @@ $('d_close').addEventListener('click',closeDSheet);$('dsheet').addEventListener(
 $('d_save').addEventListener('click',async()=>{const title=$('d_title').value.trim(),text=$('d_text').value.trim();
  if(!title&&!text&&!dEd.list.length){msg('Напишите что-нибудь или добавьте фото');return}
  let media;try{media=await dEd.commit()}catch(e){msg('Не удалось сохранить фото: память телефона заполнена?');return}
- const old=dEdit?diary.find(x=>x.id===dEdit):null,e={id:old?.id||uid(),date:$('d_date').value||ds(new Date()),time:old?.time||now(),title,text,media,upd:new Date().toISOString()};
+ const old=dEdit?diary.find(x=>x.id===dEdit):null,e={id:old?.id||uid(),date:$('d_date').value||ds(new Date()),time:old?.time||now(),title,text,media,mood:dMood,upd:new Date().toISOString()};
  if(old)diary[diary.indexOf(old)]=e;else diary.push(e);saveDiary();closeDSheet();renderDiary();msg(old?'Сохранено':'Момент сохранён')});
 $('d_del').addEventListener('click',()=>{const i=diary.findIndex(x=>x.id===dEdit);if(i<0)return;if(!confirm('Удалить это воспоминание вместе с фото и видео?'))return;const[e]=diary.splice(i,1);kill('d|'+e.id);saveDiary();closeDSheet();renderDiary();msg('Удалено',()=>{e.upd=new Date().toISOString();diary.splice(i,0,e);saveDiary();renderDiary()});setTimeout(mediaGC,9000)});
 /* zip of the whole diary: text + photos + videos */
@@ -1186,7 +1319,7 @@ async function gUp(fid,name,blob,type,id){const meta=id?{}:{name,parents:[fid]},
   return (await gf(`${u}?uploadType=multipart&fields=id`,{method,headers:{'Content-Type':'multipart/related; boundary='+b},body})).json()}
  const r=await gf(`${u}?uploadType=resumable&fields=id`,{method,headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':type,'X-Upload-Content-Length':String(blob.size)},body:JSON.stringify(meta)});
  const loc=r.headers.get('Location');if(!loc)throw new Error('no upload url');const r2=await fetch(loc,{method:'PUT',headers:{'Content-Type':type},body:blob});if(!r2.ok)throw new Error('upload '+r2.status);return r2.json()}
-function cloudDoc(){return{app:'mk-journal',v:3,saved:new Date().toISOString(),days,blocks,diary,prof:prof(),sig:localStorage.getItem(SIG)||'',tomb}}
+function cloudDoc(){return{app:'mk-journal',v:3,saved:new Date().toISOString(),days,blocks,diary,docs,prof:prof(),sig:localStorage.getItem(SIG)||'',tomb}}
 /* merge what is in the cloud with what is in this phone */
 function mergeAll(R){const T=Object.assign({},R.tomb||{});for(const[k,v]of Object.entries(tomb))if(!T[k]||v>T[k])T[k]=v;
  const live=(k,u)=>{if(!T[k])return true;if(T[k]>(u||''))return false;delete T[k];return true};
@@ -1198,12 +1331,13 @@ function mergeAll(R){const T=Object.assign({},R.tomb||{});for(const[k,v]of Objec
  const mergeList=(A,B,pre)=>{const m=new Map();for(const x of A||[])if(x&&x.id)m.set(x.id,x);for(const x of B||[]){if(!x||!x.id)continue;const o=m.get(x.id);if(!o||(x.upd||'')>(o.upd||''))m.set(x.id,x)}return[...m.values()].filter(x=>live(pre+x.id,x.upd))};
  blocks=mergeList(blocks,(R.blocks||[]).filter(b=>b&&Array.isArray(b.holes)),'b|').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  diary=mergeList(diary,R.diary,'d|');
+ docs=mergeList(docs,R.docs,'k|').sort((a,b)=>(b.upd||'').localeCompare(a.upd||''));
  const cut=new Date(Date.now()-400*864e5).toISOString();for(const k of Object.keys(T))if(T[k]<cut)delete T[k];tomb=T;
  if(R.prof&&Object.values(R.prof).some(Boolean)&&!Object.values(prof()).some(Boolean)){localStorage.setItem(PROF,JSON.stringify(R.prof))}
  if(R.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,R.sig);
- try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(BK,JSON.stringify(blocks));localStorage.setItem(DK,JSON.stringify(diary));localStorage.setItem(TB,JSON.stringify(tomb))}catch(e){msg('Память телефона заполнена')}
+ try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(BK,JSON.stringify(blocks));localStorage.setItem(DK,JSON.stringify(diary));localStorage.setItem('mk.docs',JSON.stringify(docs));localStorage.setItem(TB,JSON.stringify(tomb))}catch(e){msg('Память телефона заполнена')}
  fillProf()}
-function mediaInfo(){const m=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const x of r.media||[])m.set(x.id,x);for(const e of diary)for(const x of e.media||[])m.set(x.id,x);return m}
+function mediaInfo(){const m=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const x of r.media||[])m.set(x.id,x);for(const e of diary)for(const x of e.media||[])m.set(x.id,x);for(const d of docs)for(const x of d.pages||[])m.set(x.id,x);return m}
 async function gSync(manual){if(!G.on)return;if(gBusy){if(manual)msg('Синхронизация уже идёт');return}
  if(!navigator.onLine){G.err='net';gsave();gPill();if(manual)msg('Нет интернета — синхронизирую, когда появится');return}
  if(!gTok()){if(manual)gLogin(false);else gPill();return}
@@ -1248,9 +1382,130 @@ function setSum(){const P=prof(),sg_=localStorage.getItem(SIG)||'';const ini=(P.
  $('st_org').textContent=[P.org,P.site].filter(Boolean).join(', ')||'Предприятие, карьер';$('st_sig').textContent=sg_?'Сохранена':'Не сохранена';$('st_sigimg').src=sg_;$('st_sigimg').hidden=!sg_;
  $('pv_org').textContent=P.org||'Предприятие';$('pv_site').textContent=P.site||'Карьер / участок';$('pv_pos').textContent=P.pos||'Должность';$('pv_fio').textContent=P.fio||'Ф.И.О.';$('pv_sig').src=sg_;$('pv_sig').hidden=!sg_;$('pf_sign').textContent=sg_?'Расписаться заново':'Расписаться'}
 for(const k of['org','site','pos','fio'])$('pf_'+k).addEventListener('input',()=>{const P=prof();P[k]=$('pf_'+k).value.trim();localStorage.setItem(PROF,JSON.stringify(P));setSum()});
+/* ---------- сканер документов ---------- */
+function saveDocs(){try{localStorage.setItem('mk.docs',JSON.stringify(docs))}catch(e){msg('Память телефона заполнена')}dirty()}
+const SC={pend:null,done:false,queue:[],pages:[],src:null,q:null,mode:'doc',target:null,base:null,step:1};
+function scOpen(target){SC.pages=[];SC.queue=[];SC.done=false;SC.target=target||{kind:'docs'};$('sc_in').value='';$('sc_in').click()}
+$('sc_in').addEventListener('change',async()=>{const f=$('sc_in').files[0];$('sc_in').value='';if(!f){if(!SC.pages.length)scClose();return}
+ $('sc').hidden=false;document.body.style.overflow='hidden';$('sc_t').textContent='Обработка…';
+ try{if(SC.pend)await SC.pend;SC.pend=null;const im=await loadImage(f);SC.src=drawScaled(im,im.naturalWidth,im.naturalHeight,2400);SC.q=detectQuad(SC.src);SC.done=false;scStep(1)}catch(e){msg('Не удалось открыть фото');if(!SC.pages.length)scClose()}});
+for(const id of ['k_cam','k_gal'])$(id).addEventListener('change',async()=>{const fs_=[...$(id).files];$(id).value='';if(!fs_.length)return;SC.pages=[];SC.done=false;SC.target={kind:'docs'};SC.queue=fs_.slice(1);
+ $('sc').hidden=false;document.body.style.overflow='hidden';try{const im=await loadImage(fs_[0]);SC.src=drawScaled(im,im.naturalWidth,im.naturalHeight,2400);SC.q=detectQuad(SC.src);scStep(1)}catch(e){msg('Не удалось открыть фото');scClose()}});
+function scClose(){$('sc').hidden=true;SC.src=SC.base=null;SC.queue=[];if($('sheet').hidden&&$('dsheet').hidden&&$('kv').hidden)document.body.style.overflow=''}
+$('sc_x').addEventListener('click',()=>{if(SC.pages.length&&!confirm('Закрыть сканер? Отсканированные страницы не сохранятся.'))return;scClose()});
+/* find the sheet of paper: bright region, its extreme corners */
+function detectQuad(cv){const W=cv.width,H=cv.height,k=Math.min(1,260/Math.max(W,H)),w=Math.max(8,Math.round(W*k)),h=Math.max(8,Math.round(H*k));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(cv,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h),hist=new Array(256).fill(0);
+ for(let i=0;i<w*h;i++){const v=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)|0;g[i]=v;hist[v]++}
+ let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,best=0,T=128;for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=w*h-wB;if(!wF)break;sB+=t*hist[t];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;T=t}}
+ const lab=new Int32Array(w*h).fill(-1);let bestN=0,bestL=-1,L=0;const st=new Int32Array(w*h);
+ for(let i=0;i<w*h;i++){if(g[i]<=T||lab[i]>=0)continue;let n=0,sp=0;st[sp++]=i;lab[i]=L;while(sp){const p=st[--sp];n++;const px=p%w,py=(p/w)|0;
+  if(px>0&&g[p-1]>T&&lab[p-1]<0){lab[p-1]=L;st[sp++]=p-1}if(px<w-1&&g[p+1]>T&&lab[p+1]<0){lab[p+1]=L;st[sp++]=p+1}if(py>0&&g[p-w]>T&&lab[p-w]<0){lab[p-w]=L;st[sp++]=p-w}if(py<h-1&&g[p+w]>T&&lab[p+w]<0){lab[p+w]=L;st[sp++]=p+w}}
+  if(n>bestN){bestN=n;bestL=L}L++}
+ const fb=()=>{const m=.05;return[[W*m,H*m],[W*(1-m),H*m],[W*(1-m),H*(1-m)],[W*m,H*(1-m)]]};
+ if(bestL<0||bestN<.12*w*h||bestN>.985*w*h)return fb();
+ let tl=null,tr=null,br=null,bl=null,a=1e9,b=-1e9,c2=-1e9,d2=1e9;
+ for(let i=0;i<w*h;i++){if(lab[i]!==bestL)continue;const px=i%w,py=(i/w)|0,s1=px+py,s2=px-py;if(s1<a){a=s1;tl=[px,py]}if(s1>b){b=s1;br=[px,py]}if(s2>c2){c2=s2;tr=[px,py]}if(s2<d2){d2=s2;bl=[px,py]}}
+ const q=[tl,tr,br,bl].map(([px,py])=>[(px+.5)/k,(py+.5)/k]);
+ const area=Math.abs((q[0][0]*q[1][1]-q[1][0]*q[0][1])+(q[1][0]*q[2][1]-q[2][0]*q[1][1])+(q[2][0]*q[3][1]-q[3][0]*q[2][1])+(q[3][0]*q[0][1]-q[0][0]*q[3][1]))/2;
+ return area<.1*W*H?fb():q}
+/* perspective: solve homography that maps the output rectangle into the photo */
+function homog(src,dst){const A=[],B=[];for(let i=0;i<4;i++){const[x,y]=dst[i],[u,v]=src[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);B.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);B.push(v)}
+ for(let i=0;i<8;i++){let m=i;for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[B[i],B[m]]=[B[m],B[i]];
+  for(let r=0;r<8;r++){if(r===i)continue;const f=A[r][i]/A[i][i];for(let c=i;c<8;c++)A[r][c]-=f*A[i][c];B[r]-=f*B[i]}}return B.map((b,i)=>b/A[i][i])}
+function warp(cv,q){const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let W=Math.max(dist(q[0],q[1]),dist(q[3],q[2])),H=Math.max(dist(q[0],q[3]),dist(q[1],q[2]));
+ const k=Math.min(1,2000/Math.max(W,H));W=Math.max(10,Math.round(W*k));H=Math.max(10,Math.round(H*k));
+ const h=homog(q,[[0,0],[W,0],[W,H],[0,H]]),S=cv.getContext('2d',{willReadFrequently:true}).getImageData(0,0,cv.width,cv.height),sd=S.data,sw=cv.width,sh=cv.height;
+ const out=document.createElement('canvas');out.width=W;out.height=H;const oc=out.getContext('2d'),O=oc.createImageData(W,H),od=O.data;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const z=h[6]*x+h[7]*y+1,u=(h[0]*x+h[1]*y+h[2])/z,v=(h[3]*x+h[4]*y+h[5])/z;
+  const x0=Math.max(0,Math.min(sw-2,Math.floor(u))),y0=Math.max(0,Math.min(sh-2,Math.floor(v))),fx=Math.max(0,Math.min(1,u-x0)),fy=Math.max(0,Math.min(1,v-y0)),i0=(y0*sw+x0)*4,i1=i0+sw*4,o=(y*W+x)*4;
+  for(let c=0;c<3;c++)od[o+c]=(sd[i0+c]*(1-fx)+sd[i0+4+c]*fx)*(1-fy)+(sd[i1+c]*(1-fx)+sd[i1+4+c]*fx)*fy;od[o+3]=255}
+ oc.putImageData(O,0,0);return out}
+/* make paper white and text crisp */
+function enhance(cv,mode){const W=cv.width,H=cv.height,out=document.createElement('canvas');out.width=W;out.height=H;const oc=out.getContext('2d',{willReadFrequently:true});oc.drawImage(cv,0,0);if(mode==='orig')return out;
+ const I=oc.getImageData(0,0,W,H),d=I.data;
+ if(mode==='color'){const lo=[255,255,255],hi=[0,0,0],hs=[0,1,2].map(()=>new Uint32Array(256));for(let i=0;i<d.length;i+=16)for(let c=0;c<3;c++)hs[c][d[i+c]]++;const n=d.length/16;
+  for(let c=0;c<3;c++){let a=0;for(let v=0;v<256;v++){a+=hs[c][v];if(a>n*.01){lo[c]=v;break}}a=0;for(let v=255;v>=0;v--){a+=hs[c][v];if(a>n*.01){hi[c]=v;break}}}
+  for(let i=0;i<d.length;i+=4)for(let c=0;c<3;c++)d[i+c]=(d[i+c]-lo[c])*255/Math.max(1,hi[c]-lo[c]);oc.putImageData(I,0,0);return out}
+ const sw=Math.max(6,Math.round(W/24)),sh=Math.max(6,Math.round(H/24)),sm=document.createElement('canvas');sm.width=sw;sm.height=sh;const sx=sm.getContext('2d',{willReadFrequently:true});sx.drawImage(cv,0,0,sw,sh);
+ let S=sx.getImageData(0,0,sw,sh);for(let pass=0;pass<2;pass++){const a=S.data,b=new Uint8ClampedArray(a);for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)for(let c=0;c<3;c++){let m=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=Math.max(0,Math.min(sh-1,y+dy)),xx=Math.max(0,Math.min(sw-1,x+dx));m=Math.max(m,a[(yy*sw+xx)*4+c])}b[(y*sw+x)*4+c]=m}S=new ImageData(b,sw,sh)}
+ for(let pass=0;pass<2;pass++){const a=S.data,b=new Uint8ClampedArray(a);for(let y=0;y<sh;y++)for(let x=0;x<sw;x++)for(let c=0;c<3;c++){let m=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,xx=x+dx;if(yy<0||xx<0||yy>=sh||xx>=sw)continue;m+=a[(yy*sw+xx)*4+c];n++}b[(y*sw+x)*4+c]=m/n}S=new ImageData(b,sw,sh)}
+ sx.putImageData(S,0,0);const bg=document.createElement('canvas');bg.width=W;bg.height=H;const bx=bg.getContext('2d',{willReadFrequently:true});bx.imageSmoothingEnabled=true;bx.drawImage(sm,0,0,W,H);const bd=bx.getImageData(0,0,W,H).data;
+ for(let i=0;i<d.length;i+=4){let r=d[i]/Math.max(1,bd[i])*255,g=d[i+1]/Math.max(1,bd[i+1])*255,b=d[i+2]/Math.max(1,bd[i+2])*255;
+  if(mode==='bw'){let v=r*.299+g*.587+b*.114;v=v>=215?255:v<=95?0:(v-95)*255/120;d[i]=d[i+1]=d[i+2]=v}
+  else{const f=t=>t>=242?255:t<=40?t*.6:(t-40)*255/202;d[i]=f(r);d[i+1]=f(g);d[i+2]=f(b)}}
+ oc.putImageData(I,0,0);return out}
+/* editor */
+let scFit=null;
+function scStep(n){SC.step=n;$('sc_c1').hidden=n!==1;$('sc_c2').hidden=n!==2;$('sc_t').textContent=n===1?'Границы листа':'Улучшение';$('sc_n').textContent=SC.pages.length?`Стр. ${SC.pages.length+1}`:'';
+ if(n===1)scDraw();else scShow()}
+function scDraw(){const st=$('sc_stage'),cv=$('sc_cv'),src=SC.src,k=Math.min(st.clientWidth/src.width,st.clientHeight/src.height);cv.width=Math.round(src.width*k);cv.height=Math.round(src.height*k);
+ cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);scFit=k;scOv()}
+function scOv(){const ov=$('sc_ov'),cv=$('sc_cv');if(SC.step!==1){ov.innerHTML='';return}ov.setAttribute('width',cv.width);ov.setAttribute('height',cv.height);ov.style.width=cv.width+'px';ov.style.height=cv.height+'px';ov.style.left=cv.offsetLeft+'px';ov.style.top=cv.offsetTop+'px';
+ const P=SC.q.map(([x,y])=>[x*scFit,y*scFit]);ov.innerHTML=`<path d="M0 0H${cv.width}V${cv.height}H0Z M${P.map(p=>p.join(' ')).join(' L')}Z" fill="rgba(0,0,0,.45)" fill-rule="evenodd"/><polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="rgba(239,106,18,.12)" stroke="#ff8a2b" stroke-width="2.5"/>`+P.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="13" fill="rgba(255,255,255,.9)" stroke="#ef6a12" stroke-width="3"/><circle cx="${x}" cy="${y}" r="30" fill="transparent" data-ci="${i}"/>`).join('')}
+{let drag=-1;const ov=$('sc_ov');
+ ov.addEventListener('pointerdown',e=>{const r=ov.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let bi=-1,bd=50;SC.q.forEach(([qx,qy],i)=>{const dd=Math.hypot(qx*scFit-x,qy*scFit-y);if(dd<bd){bd=dd;bi=i}});if(bi<0)return;drag=bi;ov.setPointerCapture(e.pointerId);e.preventDefault()});
+ ov.addEventListener('pointermove',e=>{if(drag<0)return;const r=ov.getBoundingClientRect();SC.q[drag]=[Math.max(0,Math.min(SC.src.width,(e.clientX-r.left)/scFit)),Math.max(0,Math.min(SC.src.height,(e.clientY-r.top)/scFit))];scOv()});
+ const up=()=>{drag=-1};ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up)}
+addEventListener('resize',()=>{if(!$('sc').hidden&&SC.src){if(SC.step===1)scDraw();else scShow()}});
+$('sc_rot').addEventListener('click',()=>{const s=SC.src,c=document.createElement('canvas');c.width=s.height;c.height=s.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(s,0,0);
+ SC.q=SC.q.map(([px,py])=>[s.height-py,px]);SC.q=[SC.q[3],SC.q[0],SC.q[1],SC.q[2]];SC.src=c;scDraw()});
+$('sc_all').addEventListener('click',()=>{const W=SC.src.width,H=SC.src.height;SC.q=[[0,0],[W,0],[W,H],[0,H]];scOv()});
+$('sc_auto').addEventListener('click',()=>{SC.q=detectQuad(SC.src);scOv()});
+$('sc_next').addEventListener('click',async()=>{$('sc_t').textContent='Обработка…';await new Promise(r=>setTimeout(r,30));SC.base=warp(SC.src,SC.q);scStep(2)});
+function scShow(){const st=$('sc_stage'),cv=$('sc_cv');$('sc_ov').innerHTML='';SC.out=enhance(SC.base,SC.mode);const k=Math.min(st.clientWidth/SC.out.width,st.clientHeight/SC.out.height);cv.width=Math.round(SC.out.width*k);cv.height=Math.round(SC.out.height*k);cv.getContext('2d').drawImage(SC.out,0,0,cv.width,cv.height);
+ for(const b of document.querySelectorAll('#sc_f [data-sf]'))b.setAttribute('aria-pressed',String(b.dataset.sf===SC.mode))}
+$('sc_f').addEventListener('click',async e=>{const b=e.target.closest('[data-sf]');if(!b)return;SC.mode=b.dataset.sf;await new Promise(r=>setTimeout(r,10));scShow()});
+$('sc_back').addEventListener('click',()=>scStep(1));
+async function scPage(){const cv=SC.out,blob=await canvasBlob(cv,0.85),th=await canvasBlob(drawScaled(cv,cv.width,cv.height,360),0.7);SC.pages.push({id:uid(),t:'i',blob,type:'image/jpeg',thumb:th,size:blob.size,w:cv.width,h:cv.height,name:'scan.jpg'})}
+async function scNextQ(){const f=SC.queue.shift();const im=await loadImage(f);SC.src=drawScaled(im,im.naturalWidth,im.naturalHeight,2400);SC.q=detectQuad(SC.src);SC.done=false;scStep(1)}
+$('sc_more').addEventListener('click',()=>{if(!SC.done){SC.done=true;SC.pend=scPage()}
+ if(SC.queue&&SC.queue.length){SC.pend.then(scNextQ);return}
+ $('sc_in').value='';$('sc_in').click()});
+$('sc_done').addEventListener('click',async()=>{$('sc_t').textContent='Сохраняю…';if(SC.pend)await SC.pend;SC.pend=null;if(!SC.done){SC.done=true;await scPage()}const P=SC.pages,T=SC.target;
+ if(SC.queue&&SC.queue.length){await scNextQ();return}
+ scClose();
+ if(T.kind==='rec'){for(const m of P)recEd.addPrepared(m);msg(P.length>1?`Добавлено страниц: ${P.length}`:'Скан добавлен в запись');return}
+ try{for(const m of P){await mput({id:m.id,t:'i',blob:m.blob,type:m.type,thumb:m.thumb,size:m.size,w:m.w,h:m.h,name:m.name,at:new Date().toISOString()})}}catch(e){msg('Не удалось сохранить: память телефона заполнена?');return}
+ const pg=P.map(m=>({id:m.id,t:'i',w:m.w,h:m.h}));
+ if(T.kind==='doc'){const d=docs.find(x=>x.id===T.id);if(d){d.pages.push(...pg);d.upd=new Date().toISOString();saveDocs();openDoc(d.id);msg(`Добавлено страниц: ${P.length}`)}return}
+ const now_=new Date(),d={id:uid(),date:ds(now_),time:now(),title:`Документ ${hum(ds(now_))} ${now()}`,pages:pg,upd:now_.toISOString()};docs.unshift(d);saveDocs();if(tab==='scan')renderScan();openDoc(d.id,true);msg('Документ сохранён')});
+/* list */
+function renderScan(){const q=$('k_q').value.trim().toLowerCase(),L=docs.filter(d=>!q||(d.title||'').toLowerCase().includes(q));$('k_q').hidden=docs.length<4;
+ $('k_list').innerHTML=L.length?`<div class="klist">`+L.map(d=>`<button class="kd" data-kd="${esc(d.id)}"><span class="kth">${d.pages[0]?`<img data-th="${esc(d.pages[0].id)}" alt="">`:''}</span><span class="rb"><b>${esc(d.title||'Документ')}</b><small>${esc(hum(d.date))} · ${d.pages.length} ${plural(d.pages.length,'страница','страницы','страниц')}</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>`).join('')+'</div>':`<div class="empty">${docs.length?'Ничего не найдено.':'Здесь будут ваши сканы. Нажмите «Сканировать» и сфотографируйте лист — края найдутся сами.'}</div>`}
+$('k_q').addEventListener('input',renderScan);
+$('k_list').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b)openDoc(b.dataset.kd)});
+/* one document */
+let kvId=null;
+function openDoc(id,fresh){const d=docs.find(x=>x.id===id);if(!d)return;kvId=id;$('kv_name').value=d.title||'';$('kv').hidden=false;document.body.style.overflow='hidden';kvRender();if(fresh)setTimeout(()=>{$('kv_name').select()},50)}
+function kvRender(){const d=docs.find(x=>x.id===kvId);if(!d)return;$('kv_n').textContent=`${d.pages.length} ${plural(d.pages.length,'страница','страницы','страниц')} · ${hum(d.date)}`;
+ $('kv_pages').innerHTML=d.pages.map((p,i)=>`<div class="kvp"><button class="kvo" data-pi="${i}"><img data-th="${esc(p.id)}" alt=""></button><span class="kvn">${i+1}</span>${d.pages.length>1?`<button class="kvx" data-px="${i}" aria-label="Удалить страницу">×</button>`:''}</div>`).join('')}
+function closeDoc(){$('kv').hidden=true;kvId=null;if($('sheet').hidden&&$('dsheet').hidden)document.body.style.overflow='';if(tab==='scan')renderScan()}
+$('kv_x').addEventListener('click',closeDoc);
+$('kv_name').addEventListener('change',()=>{const d=docs.find(x=>x.id===kvId);if(!d)return;d.title=$('kv_name').value.trim()||d.title;d.upd=new Date().toISOString();saveDocs()});
+$('kv_pages').addEventListener('click',e=>{const d=docs.find(x=>x.id===kvId);if(!d)return;const x=e.target.closest('[data-px]');if(x){const i=+x.dataset.px;if(!confirm(`Удалить страницу ${i+1}?`))return;d.pages.splice(i,1);d.upd=new Date().toISOString();saveDocs();kvRender();setTimeout(mediaGC,3000);return}
+ const o=e.target.closest('[data-pi]');if(o)openViewer(d.pages,+o.dataset.pi)});
+$('kv_add').addEventListener('click',()=>scOpen({kind:'doc',id:kvId}));
+$('kv_del').addEventListener('click',()=>{const i=docs.findIndex(x=>x.id===kvId);if(i<0||!confirm('Удалить документ со всеми страницами?'))return;const[d]=docs.splice(i,1);kill('k|'+d.id);saveDocs();closeDoc();msg('Документ удалён',()=>{d.upd=new Date().toISOString();docs.splice(i,0,d);saveDocs();renderScan()});setTimeout(mediaGC,9000)});
+$('kv_pdf').addEventListener('click',async()=>{const d=docs.find(x=>x.id===kvId);if(!d)return;msg('Собираю PDF…');const pages=[];
+ for(const p of d.pages){const o=await mget(p.id).catch(()=>null);if(!o)continue;let w=p.w||o.w,h=p.h||o.h;if(!w||!h){const im=await loadImage(o.blob);w=im.naturalWidth;h=im.naturalHeight}pages.push({jpg:new Uint8Array(await o.blob.arrayBuffer()),w,h})}
+ if(!pages.length){msg('Страницы не найдены в телефоне');return}await give(new Blob([pdfPages(pages)],{type:'application/pdf'}),`${safeName(d.title||'Документ')}.pdf`,d.title||'Документ')});
+$('kv_jpg').addEventListener('click',async()=>{const d=docs.find(x=>x.id===kvId);if(d)shareMedia(d.pages)});
+/* PDF with several pages, each picture fitted on A4 */
+function pdfPages(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=b=>{if(typeof b==='string')b=enc.encode(b);parts.push(b);len+=b.length};
+ const n=pages.length,obj=(k,s)=>{offs[k]=len;add(`${k} 0 obj\n${s}\nendobj\n`)};
+ add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Kids[${pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}]/Count ${n}>>`);
+ pages.forEach((p,i)=>{const P=3+i*3,land=p.w>p.h,PW=land?841.89:595.28,PH=land?595.28:841.89,k=Math.min(PW/p.w,PH/p.h),iw=p.w*k,ih=p.h*k,ox=(PW-iw)/2,oy=(PH-ih)/2;
+  obj(P,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]/Resources<</XObject<</Im0 ${P+1} 0 R>>>>/Contents ${P+2} 0 R>>`);
+  offs[P+1]=len;add(`${P+1} 0 obj\n<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.jpg.length}>>\nstream\n`);add(p.jpg);add('\nendstream\nendobj\n');
+  const cs=`q ${iw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${ox.toFixed(2)} ${oy.toFixed(2)} cm /Im0 Do Q`;obj(P+2,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`)});
+ const N=3+n*3,x=len;let xr=`xref\n0 ${N}\n0000000000 65535 f \n`;for(let i=1;i<N;i++)xr+=String(offs[i]).padStart(10,'0')+' 00000 n \n';add(xr+`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF\n`);
+ const out=new Uint8Array(len);let o=0;for(const q of parts){out.set(q,o);o+=q.length}return out}
+$('s_scan').addEventListener('click',()=>scOpen({kind:'rec'}));
+
 /* ---------- routing ---------- */
-function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else renderRep();if(!$('sheet').hidden)recent()}
-let sub='';function route(){let h=location.hash.slice(1);sub='';if(/^set(-|$)/.test(h)){sub=h.slice(4);h='set'}tab=['day','obj','blk','rep','diary','set'].includes(h)?h:'day';$('setlink').toggleAttribute('aria-current',tab==='set');$('dlink').toggleAttribute('aria-current',tab==='diary');document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
+function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else if(tab==='scan')renderScan();else renderRep();if(!$('sheet').hidden)recent()}
+let sub='';function route(){let h=location.hash.slice(1);sub='';if(/^set(-|$)/.test(h)){sub=h.slice(4);h='set'}tab=['day','obj','blk','rep','diary','set','scan'].includes(h)?h:'day';$('setlink').toggleAttribute('aria-current',tab==='set');$('dlink').toggleAttribute('aria-current',tab==='diary');$('scanlink').toggleAttribute('aria-current',tab==='scan');document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
 addEventListener('hashchange',route);
 route();syncNote();gBoot();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
