@@ -23,9 +23,6 @@ button{font:inherit;color:inherit}
 .top{display:flex;align-items:center;gap:10px;padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:4px}
 .top h1 span{display:block;font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0}.top img{width:34px;height:34px;border-radius:9px;flex:none}
 .top h1{margin:0;font:700 21px/1.1 var(--f);letter-spacing:-.01em;flex:1}
-#sync{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--mut);background:var(--card);padding:6px 10px;border-radius:99px}
-#sync i{width:8px;height:8px;border-radius:50%;background:var(--mut);flex:none}
-#sync{cursor:pointer}#sync.ok i{background:var(--grn)}#sync.wait i{background:var(--acc,#ef6a12)}#sync.busy i{background:var(--acc,#ef6a12);animation:gpl 1s infinite alternate}@keyframes gpl{to{opacity:.25}}#sync.warn{color:var(--red)}#sync.warn i{background:var(--red)}
 .date{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;margin:12px 0 0;padding:16px;border-radius:20px;background:var(--dk);color:#fff;box-shadow:0 6px 20px rgba(29,35,43,.18)}
 .date b{font:700 58px/.9 var(--f);letter-spacing:-.03em;color:#ff8a2b;font-variant-numeric:tabular-nums}
 .date div{font:600 19px/1.2 var(--f)}.date div span{display:block;color:#aeb4bd;font-weight:400;font-size:15px}
@@ -183,10 +180,47 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
 #mv_box{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-bottom:env(safe-area-inset-bottom,0px)}
 .mvb{min-width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
 .mvn{position:absolute;top:50%;left:10px;transform:translateY(-50%)}
-.dlink{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:99px;background:var(--dk);color:#ffd9b8;text-decoration:none;font-size:13px;font-weight:600;flex:none}
-.dlink svg{width:18px;height:18px}
-@media(max-width:400px){#sync.ok:not(.busy) span{display:none}#sync.ok{padding:8px}}@media(max-width:340px){.dlink span{display:none}.dlink{width:34px;padding:0;justify-content:center}}
 body.diary .tabs a[aria-current]{color:var(--mut)}
+/* header buttons */
+.top h1{min-width:0}
+.hb{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);flex:none;text-decoration:none;box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.hb svg{width:21px;height:21px}.hb.dia{background:var(--dk);color:#ffc48f}.hb.dia svg{width:20px;height:20px}
+.hb[aria-current]{background:var(--acc);color:#fff}
+#sync{position:absolute;top:0;right:0;width:13px;height:13px;border-radius:50%;border:2.5px solid var(--bg);background:var(--grn)}
+#sync>*{display:none}#sync.local{display:none}#sync.warn{display:block;background:var(--red)}#sync.wait,#sync.busy{background:var(--acc)}#sync.busy{animation:gpl .8s infinite alternate}@keyframes gpl{to{opacity:.3}}
+/* settings */
+.sth{display:block;font:800 32px/1.1 var(--f);letter-spacing:-.02em;margin:16px 4px 16px}.sth.sm{font-size:28px;margin-top:6px}
+.me{display:flex;align-items:center;gap:14px;padding:18px 16px;border-radius:22px;background:linear-gradient(135deg,#1d232b,#303a46);color:#fff;text-decoration:none;position:relative;overflow:hidden}
+.me::after{content:'';position:absolute;right:-36px;top:-50px;width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 16px rgb(239 106 18/.22),0 0 0 34px rgb(239 106 18/.12),0 0 0 54px rgb(239 106 18/.06);pointer-events:none}
+.me .rt b{display:block;font-size:20px;font-weight:700}.me .rt small{color:#c4cad3;font-size:14.5px}.me .chev{color:#fff}
+.ava{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ffa149,#ef6a12);display:grid;place-items:center;font:700 22px var(--f);color:#fff;flex:none;box-shadow:0 0 0 3px rgb(255 255 255/.12)}
+.glab{font-size:13px;text-transform:uppercase;color:var(--mut);margin:26px 18px 8px;font-weight:600;letter-spacing:.05em}
+.grp{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:13px;width:100%;min-height:60px;padding:10px 14px;color:var(--ink);text-decoration:none;position:relative;background:none;border:0;font:inherit;text-align:left;cursor:pointer}
+a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94)}
+.row+.row::before,.row+input+.row::before{content:'';position:absolute;top:0;left:61px;right:0;border-top:1px solid var(--line)}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2));flex:none}.ico svg{width:20px;height:20px}
+.rt{flex:1;min-width:0;font-size:17px;line-height:1.25}.rt small{display:block;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.rt small.wr{white-space:normal}
+.chev{width:16px;height:16px;color:var(--mut);opacity:.55;flex:none}
+.tag{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--fill);color:var(--mut);flex:none}.tag.on{background:rgb(32 163 90/.15);color:var(--grn)}.tag.wait{background:var(--accs);color:var(--acc)}.tag.warn{background:rgb(229 55 43/.13);color:var(--red)}
+.sigmini{height:28px;max-width:70px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.row.dang{justify-content:center;color:var(--red);font-weight:600;min-height:54px}
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--acc);font-size:17px;font-weight:500;text-decoration:none;margin:10px 0 4px -6px;min-height:44px}.back svg{width:22px;height:22px}
+.hero{border-radius:24px;padding:22px 20px 20px;color:#fff;position:relative;overflow:hidden;margin-top:8px}
+.hero.cl{background:radial-gradient(circle at 85% 10%,rgb(255 255 255/.28),transparent 45%),linear-gradient(145deg,#1d4ed8,#0ea5e9 65%,#22d3ee)}
+.hbig{width:58px;height:58px;border-radius:18px;background:rgb(255 255 255/.2);display:grid;place-items:center}.hbig svg{width:34px;height:34px}
+.hk{margin:14px 0 0;font-size:14px;font-weight:600;opacity:.85;text-transform:uppercase;letter-spacing:.05em}.ht{margin:2px 0 0;font:700 24px/1.2 var(--f)}.hs{margin:4px 0 0;font-size:15px;opacity:.9;min-height:1px}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn.wh{background:#fff;color:#1d4ed8}.btn.wh svg{width:19px;height:19px}
+.paper{background:#fff;color:#1c1c1e;border-radius:6px;padding:18px 18px 16px;box-shadow:0 10px 30px rgb(0 0 0/.10),0 1px 3px rgb(0 0 0/.08);font-family:Georgia,"Times New Roman",serif;transform:rotate(-.6deg);margin:6px 4px 0}
+.paper p{margin:0;text-align:center}.pp-org{font-weight:700;font-size:16px}.pp-site{font-size:14px;color:#555;margin-top:2px!important}.pp-t{font-weight:700;font-size:13px;letter-spacing:.04em;margin-top:14px!important;padding-top:12px;border-top:1px solid #ddd}
+.pp-sig{display:flex;align-items:flex-end;gap:8px;margin-top:18px;font-size:13px}.pp-line{flex:1;border-bottom:1px solid #333;height:30px;display:flex;justify-content:center}.pp-line img{height:34px;margin-bottom:-6px}
+.frm{background:var(--card);border-radius:16px;overflow:hidden}.frm label{display:block;padding:10px 16px 10px;position:relative}.frm label+label::before{content:'';position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.frm label span{display:block;font-size:13px;color:var(--mut);font-weight:500}.frm input{border:0;background:none;padding:2px 0;min-height:32px;border-radius:0;box-shadow:none!important}
+.sigp{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:150px;transform:none;font-family:var(--f)}.sigp img{max-height:90px;max-width:100%}.sigp #pf_signo{color:#999;margin:auto}.sigl{display:block;width:100%;border-top:1px solid #333;text-align:center;font-size:12px;color:#777;padding-top:4px;margin-top:6px}
+.mcard{background:var(--card);border-radius:16px;padding:14px}.mtop{display:flex;align-items:center;gap:13px}.meter{height:10px;border-radius:99px;background:var(--fill);overflow:hidden;margin-top:14px}.meter i{display:block;height:100%;width:2%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#86efac);transition:width .6s}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--accs);border-radius:16px;padding:14px;margin-top:16px}.note p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.about{text-align:center;padding:10px 0 20px}.about img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px rgb(0 0 0/.2)}.about h2{display:block;margin:14px 0 2px;font-size:22px}.about p{margin:0;color:var(--mut)}
+
 .dhero{margin-top:12px;padding:16px 18px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#3b2a1f,#1d232b 70%);box-shadow:0 6px 20px rgba(29,35,43,.18)}
 .dhero h2{margin:6px 0 4px;color:#fff;font-size:26px}.dhero p{margin:0;color:#d5c7bb;font-size:15px}
 .dmon{font-weight:700;font-size:15px;color:var(--mut);margin:20px 4px 8px;text-transform:uppercase;letter-spacing:.04em}
@@ -202,7 +236,7 @@ body.diary .tabs a[aria-current]{color:var(--mut)}
 </head>
 <body>
 <div class="wrap">
- <div class="top"><img src="icon-192.png" alt=""><h1>Журнал<span>маркшейдера</span></h1><a href="#diary" class="dlink" id="dlink" aria-label="Дневник"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M12 7.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 9.6l2-.3z" fill="currentColor" stroke="none"/></svg><span>Дневник</span></a><div id="sync"><i></i><span>Загрузка…</span></div></div>
+ <div class="top"><img src="icon-192.png" alt=""><h1>Журнал<span>маркшейдера</span></h1><a href="#diary" class="hb dia" id="dlink" aria-label="Дневник" title="Дневник"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M12 7.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 9.6l2-.3z" fill="currentColor" stroke="none"/></svg></a><a href="#set" class="hb" id="setlink" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="sync" class="ok local"><i></i><span></span></span></a></div>
 
  <div id="inst" hidden>Чтобы установить на iPhone: нажмите <b>«Поделиться»</b> внизу Safari, затем <b>«На экран „Домой“»</b>. После этого журнал работает без интернета. <button class="lnk" id="instx" style="display:block">Понятно</button></div>
  <section data-tab="day">
@@ -302,25 +336,71 @@ body.diary .tabs a[aria-current]{color:var(--mut)}
   <pre id="rtext"></pre>
   <h2>Записи за период</h2>
   <div class="scroll"><table class="stack" id="rtab"></table></div>
-  <h2>Бланк указания</h2>
-  <div class="panel">
-   <p style="margin:0;color:var(--mut);font-size:15px">Эти данные печатаются в шапке и подписи каждого бланка.</p>
-   <div class="g2"><div><label class="lb" for="pf_org">Предприятие</label><input id="pf_org" placeholder="напр. ТОО «…»"></div><div><label class="lb" for="pf_site">Карьер / участок</label><input id="pf_site" placeholder="напр. Карьер Северный"></div>
-   <div><label class="lb" for="pf_pos">Ваша должность</label><input id="pf_pos" placeholder="Участковый маркшейдер"></div><div><label class="lb" for="pf_fio">Ваши Ф.И.О.</label><input id="pf_fio" placeholder="Фамилия И.О."></div></div>
-   <span class="lb">Ваша подпись</span>
-   <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img id="pf_sigimg" alt="Подпись" style="max-height:70px;max-width:220px;background:#fff;border-radius:8px;padding:4px" hidden><span id="pf_signo" style="color:var(--mut)">Подпись не сохранена</span><button class="btn line" id="pf_sign">Расписаться</button></div>
-   <div id="pf_padw" hidden style="margin-top:12px"><canvas id="pf_pad" class="sigpad"></canvas><div style="display:flex;gap:10px;margin-top:10px"><button class="btn line" id="pf_clr">Стереть</button><button class="btn red" id="pf_ok" style="flex:1">Сохранить подпись</button></div></div>
+ </section>
+ <section data-tab="set" hidden>
+  <div class="sv" data-sv="">
+   <h2 class="sth">Настройки</h2>
+   <a href="#set-prof" class="me"><span class="ava" id="st_ava">М</span><span class="rt"><b id="st_name">Ваше имя</b><small id="st_pos">Заполните — попадёт в бланки</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+   <p class="glab">Облако</p>
+   <div class="grp"><a href="#set-cloud" class="row"><span class="ico" style="--c1:#3b82f6;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/></svg></span><span class="rt">Google Диск<small id="st_cloud">Выключено</small></span><span class="tag" id="st_ctag">Выкл</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+   <p class="glab">Бланк указания</p>
+   <div class="grp"><a href="#set-prof" class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></span><span class="rt">Шапка бланка<small id="st_org">Предприятие, карьер</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a href="#set-sig" class="row"><span class="ico" style="--c1:#a855f7;--c2:#6366f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-1 4-4 6-4s1.5 3 4 3 3-3 6-3"/><path d="M14.5 4.5l3 3L9 16l-4 1 1-4z"/></svg></span><span class="rt">Подпись маркшейдера<small id="st_sig">Не сохранена</small></span><img id="st_sigimg" class="sigmini" alt="" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+   <p class="glab">Телефон</p>
+   <div class="grp"><a href="#set-data" class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="rt">Копия и память<small id="st_data">…</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 9 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
   </div>
-  <h2>Облако — Google Диск</h2>
-  <div class="panel" id="gpan"><p id="g_st" style="margin:0 0 2px;font-weight:600"></p><p id="g_acc" style="margin:0 0 6px;color:var(--mut);font-size:15px"></p>
-  <p style="margin:0;color:var(--mut);font-size:15px">Журнал, блоки, указания, дневник, фото и видео копируются в ваш Google Диск (папка «Журнал маркшейдера») сами, когда есть интернет. Если телефон потеряется или сломается — установите журнал на новый телефон, войдите тем же аккаунтом, и всё вернётся. Можно пользоваться на двух телефонах сразу.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="btn" id="g_in">Войти через Google</button><button class="btn" id="g_now" hidden>Синхронизировать сейчас</button><button class="btn line" id="g_out" hidden>Отключить</button></div></div>
-  <h2>Данные</h2>
-  <div class="panel"><p style="margin:0 0 4px;color:var(--mut)" id="bnote"></p><p style="margin:0 0 4px;color:var(--mut);font-size:15px" id="snote"></p>
-  <p style="margin:0;color:var(--mut);font-size:15px">Без облака все записи, фото и видео хранятся только в этом телефоне. Копия журнала — это записи без фото; фото и видео сохраняйте отдельно кнопкой «Фото и видео (ZIP)» в отчёте (их тоже можно восстановить отсюда). Раз в неделю сохраняйте копию в «Файлы» или отправляйте себе в Telegram: если телефон потеряется или сломается, журнал восстановится из копии.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="btn" id="bk">Сохранить копию</button><label class="btn line" for="rs">Восстановить из копии</label><input type="file" id="rs" accept=".json,.zip,application/json,application/zip" hidden></div></div>
+
+  <div class="sv" data-sv="cloud" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
+   <div class="hero cl"><div class="hbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/></svg></div><p class="hk">Google Диск</p><p class="ht" id="g_st"></p><p class="hs" id="g_acc"></p>
+    <div class="hbtn"><button class="btn wh" id="g_in">Войти через Google</button><button class="btn wh" id="g_now" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>Синхронизировать</button></div></div>
+   <p class="glab">Как это работает</p>
+   <div class="grp">
+    <div class="row"><span class="ico" style="--c1:#3b82f6;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Само, когда есть интернет<small class="wr">Журнал, блоки, указания, дневник, фото и видео — в папку «Журнал маркшейдера».</small></span></div>
+    <div class="row"><span class="ico" style="--c1:#f97316;--c2:#ef4444"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Новый телефон<small class="wr">Установите журнал, войдите тем же аккаунтом — всё вернётся.</small></span></div>
+    <div class="row"><span class="ico" style="--c1:#14b8a6;--c2:#0891b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/><path d="M9 12h6"/></svg></span><span class="rt">Два телефона сразу<small class="wr">Что добавили или удалили на одном — меняется на другом.</small></span></div>
+   </div>
+   <div class="grp" style="margin-top:22px"><button class="row dang" id="g_out" hidden>Отключить облако на этом телефоне</button></div>
+  </div>
+
+  <div class="sv" data-sv="prof" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
+   <h2 class="sth sm">Шапка бланка</h2>
+   <div class="paper"><p class="pp-org" id="pv_org">Предприятие</p><p class="pp-site" id="pv_site">Карьер / участок</p><p class="pp-t">МАРКШЕЙДЕРСКОЕ УКАЗАНИЕ № …</p><div class="pp-sig"><span id="pv_pos">Должность</span><span class="pp-line"><img id="pv_sig" alt="" hidden></span><span id="pv_fio">Ф.И.О.</span></div></div>
+   <p class="glab">Так будет напечатано в каждом бланке</p>
+   <div class="frm">
+    <label><span>Предприятие</span><input id="pf_org" placeholder="напр. ТОО «…»"></label>
+    <label><span>Карьер / участок</span><input id="pf_site" placeholder="напр. Карьер Северный"></label>
+    <label><span>Ваша должность</span><input id="pf_pos" placeholder="Участковый маркшейдер"></label>
+    <label><span>Ваши Ф.И.О.</span><input id="pf_fio" placeholder="Фамилия И.О."></label>
+   </div>
+  </div>
+
+  <div class="sv" data-sv="sig" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
+   <h2 class="sth sm">Подпись</h2>
+   <div class="paper sigp"><img id="pf_sigimg" alt="Подпись" hidden><span id="pf_signo">Подпись не сохранена</span><span class="sigl">подпись маркшейдера</span></div>
+   <button class="btn red" id="pf_sign" style="width:100%;margin-top:14px">Расписаться</button>
+   <div id="pf_padw" hidden style="margin-top:14px"><p class="glab" style="margin:0 6px 8px">Распишитесь пальцем в рамке</p><canvas id="pf_pad" class="sigpad"></canvas><div style="display:flex;gap:10px;margin-top:10px"><button class="btn line" id="pf_clr">Стереть</button><button class="btn red" id="pf_ok" style="flex:1">Сохранить подпись</button></div></div>
+  </div>
+
+  <div class="sv" data-sv="data" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
+   <h2 class="sth sm">Копия и память</h2>
+   <div class="mcard"><div class="mtop"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="rt">Память телефона<small id="snote">…</small></span></div><div class="meter"><i id="smeter"></i></div></div>
+   <div class="grp" style="margin-top:16px">
+    <button class="row" id="bk"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Сохранить копию журнала<small id="bnote"></small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <label class="row" for="rs"><span class="ico" style="--c1:#f59e0b;--c2:#d97706"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M7 14l5-5 5 5"/><path d="M5 4h14"/></svg></span><span class="rt">Восстановить из копии<small>Файл .json (журнал) или .zip (фото)</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></label><input type="file" id="rs" accept=".json,.zip,application/json,application/zip" hidden>
+   </div>
+   <div class="note"><span class="ico" style="--c1:#a855f7;--c2:#7c3aed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span><p>Копия журнала — это записи без фото. Фото и видео сохраняются отдельно кнопкой «Фото и видео (ZIP)» в отчёте. Без облака сохраняйте копию раз в неделю в «Файлы» или себе в Telegram.</p></div>
+  </div>
+
+  <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
+   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 9</p></div>
+   <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
+    <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
+    <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
+  </div>
  </section>
 </div>
+
 
 <nav class="tabs"><div class="in">
  <a href="#day" data-t="day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>День</a>
@@ -429,8 +509,8 @@ try{days=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){days={}}
 const D=date=>days[date]||(days[date]={date,tasks:[],recs:[]});
 function put(date){D(date).upd=new Date().toISOString();try{localStorage.setItem(LS,JSON.stringify(days))}catch(e){msg('Память телефона заполнена')}render();syncNote();dirty()}
 function syncNote(){if(G&&gPill())return;const s=$('sync'),t=s.querySelector('span'),lb=localStorage.getItem(LB),n=Object.values(days).reduce((a,d)=>a+(d.recs||[]).length,0);let age=lb?Math.floor((Date.now()-new Date(lb))/864e5):null;
- s.className=n&&(age===null||age>=7)?'warn':'ok';t.textContent=n&&(age===null||age>=7)?'Сохраните копию':'В телефоне';
- const bn=$('bnote');if(bn)bn.textContent=lb?`Последняя копия: ${hum(ds(new Date(lb)))}${age>=7?' — пора сделать новую':''}`:'Копия ещё не сохранялась.'}
+ s.className=n&&(age===null||age>=7)?'warn':'ok local';t.textContent=n&&(age===null||age>=7)?'Сохраните копию':'В телефоне';
+ const bn=$('bnote');if(bn)bn.textContent=lb?`Последняя: ${hum(ds(new Date(lb)))}${age>=7?' — пора сделать новую':''}`:'Ещё не сохранялась';const sd=$('st_data');if(sd)sd.textContent=lb?`Копия: ${hum(ds(new Date(lb)))}`:'Копия ещё не сохранялась'}
 navigator.storage?.persist?.();
 const normK=k=>KMAP[k]||k||'Другое',normA=a=>AMAP[a]||a||'Другое';
 function allRecs(){const out=[];for(const d of Object.values(days))for(const r of d.recs||[])out.push(Object.assign({},r,{date:d.date,kind:normK(r.kind),act:normA(r.act)}));return out.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))}
@@ -855,10 +935,10 @@ async function blankOut(kind){const r=ensureNum(ibD,ibR);if(!r)return;const cv=a
  const jb=await toBlob(cv,'image/jpeg',0.9),pdf=pdfFromJpeg(new Uint8Array(await jb.arrayBuffer()),cv.width,cv.height);await give(new Blob([pdf],{type:'application/pdf'}),nm+'.pdf','Маркшейдерское указание')}
 $('ib_pdf').addEventListener('click',()=>blankOut('pdf'));$('ib_jpg').addEventListener('click',()=>blankOut('img'));
 /* settings */
-function fillProf(){const P=prof();$('pf_org').value=P.org||'';$('pf_site').value=P.site||'';$('pf_pos').value=P.pos||'';$('pf_fio').value=P.fio||'';const sg_=localStorage.getItem(SIG);$('pf_sigimg').src=sg_||'';$('pf_sigimg').hidden=!sg_;$('pf_signo').hidden=!!sg_}
+function fillProf(){const P=prof();$('pf_org').value=P.org||'';$('pf_site').value=P.site||'';$('pf_pos').value=P.pos||'';$('pf_fio').value=P.fio||'';const sg_=localStorage.getItem(SIG);$('pf_sigimg').src=sg_||'';$('pf_sigimg').hidden=!sg_;$('pf_signo').hidden=!!sg_;setSum()}
 for(const k of['org','site','pos','fio'])$('pf_'+k).addEventListener('change',()=>{const P=prof();P[k]=$('pf_'+k).value.trim();localStorage.setItem(PROF,JSON.stringify(P));dirty();msg('Сохранено')});
 let pfPad=null;
-$('pf_sign').addEventListener('click',()=>{$('pf_padw').hidden=false;if(!pfPad)pfPad=sigPad($('pf_pad'));pfPad.fit()});
+$('pf_sign').addEventListener('click',()=>{$('pf_padw').hidden=false;if(!pfPad)pfPad=sigPad($('pf_pad'));pfPad.fit();setTimeout(()=>$('pf_padw').scrollIntoView({behavior:'smooth',block:'center'}),50)});
 $('pf_clr').addEventListener('click',()=>pfPad&&pfPad.clear());
 $('pf_ok').addEventListener('click',()=>{const s=pfPad&&pfPad.data();if(!s){msg('Распишитесь в рамке пальцем');return}localStorage.setItem(SIG,s);dirty();$('pf_padw').hidden=true;fillProf();msg('Подпись маркшейдера сохранена')});
 fillProf();
@@ -939,7 +1019,7 @@ async function importZip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),
 async function storeMedia(id,m,data,name){const isV=m.t==='v',type=isV?(/\.mov$/i.test(name)?'video/quicktime':/\.webm$/i.test(name)?'video/webm':'video/mp4'):'image/jpeg',file=new File([data],name,{type});let thumb;
  try{if(isV){const f=await videoFrame(file);thumb=await canvasBlob(f.cv||playIcon(),0.7)}else{const im=await loadImage(file);thumb=await canvasBlob(drawScaled(im,im.naturalWidth,im.naturalHeight,360),0.7)}}catch(e){thumb=await canvasBlob(playIcon(),0.7)}
  await mput({id,t:m.t,blob:file,type,thumb,size:file.size,dur:m.dur});thumbURL.delete(id)}
-async function storageNote(){try{const e=await navigator.storage.estimate();const mb=x=>Math.round(x/1048576);$('snote').textContent=`Занято в телефоне: ${mb(e.usage||0)} МБ${e.quota?` из ~${mb(e.quota)} МБ`:''}`}catch(e){}}
+async function storageNote(){try{const e=await navigator.storage.estimate();const mb=x=>Math.round(x/1048576);$('snote').textContent=`Занято ${mb(e.usage||0)} МБ${e.quota?` из ~${mb(e.quota)} МБ`:''}`;if(e.quota)$('smeter').style.width=Math.max(2,Math.min(100,(e.usage||0)/e.quota*100))+'%'}catch(e){}}
 
 /* ---------- личный дневник ---------- */
 const DK='mk.diary';let diary=[];try{diary=JSON.parse(localStorage.getItem(DK)||'[]')}catch(e){diary=[]}
@@ -1054,7 +1134,7 @@ async function gSync(manual){if(!G.on)return;if(gBusy){if(manual)msg('Синхр
   if(manual||gJust==='first')msg(got?`Синхронизировано. Загружено фото и видео: ${got}`:'Синхронизировано с Google Диском');gJust=false}
  catch(e){console.warn('sync',e);G.err=e.message==='auth'?'auth':e.quota?'quota':navigator.onLine?'fail':'net';if(manual)msg(G.err==='auth'?'Нужно войти в Google ещё раз':G.err==='quota'?'Google Диск заполнен':'Не удалось синхронизировать, попробую позже')}
  finally{gBusy=false;gsave();gPill();if(got)render()}}
-function gPill(busy){if(!G||!G.on)return false;const s=$('sync'),t=s.querySelector('span');
+let gBusyT='';function gPill(busy){if(!G||!G.on)return false;const s=$('sync'),t=s.querySelector('span');gBusyT=busy||'';
  if(busy){s.className='ok busy';t.textContent='☁ '+busy}
  else if(G.err==='auth'||G.err==='denied'||G.err==='scope'||(!gTok()&&G.dirty)){s.className='warn';t.textContent='☁ Войти'}
  else if(G.err==='quota'){s.className='warn';t.textContent='☁ Диск полон'}
@@ -1065,8 +1145,7 @@ function gPill(busy){if(!G||!G.on)return false;const s=$('sync'),t=s.querySelect
 function gWhen(iso){const d=new Date(iso),td=ds(new Date());return ds(d)===td?pad(d.getHours())+':'+pad(d.getMinutes()):hum(ds(d))}
 function gPanel(){const st=$('g_st');if(!st)return;const on=G&&G.on;$('g_in').hidden=on&&gTok()&&G.err!=='auth';$('g_in').textContent=on?'Войти ещё раз':'Войти через Google';$('g_now').hidden=$('g_out').hidden=!on;
  st.textContent=!on?'Облако выключено':gBusy?'Идёт синхронизация…':G.err==='quota'?'Google Диск заполнен — освободите место':G.err==='auth'||G.err==='scope'?'Нужно войти ещё раз':G.err==='denied'?'Вход отменён':G.dirty?'Есть изменения, ещё не отправленные в облако':G.last?`Синхронизировано: ${gWhen(G.last)}`:'Подключено';
- $('g_acc').textContent=on&&G.email?'Аккаунт: '+G.email:''}
-$('sync').addEventListener('click',()=>{if(G.on)gSync(true);else{location.hash='#rep';setTimeout(()=>$('gpan').scrollIntoView({block:'center'}),60)}});
+ if(gBusy&&gBusyT)st.textContent=gBusyT;$('g_acc').textContent=on&&G.email?G.email:on?'':'Журнал не пропадёт, даже если потеряете телефон';const pill=$('sync');const sc=$('st_cloud'),tg=$('st_ctag');if(sc){sc.textContent=on?(G.email||st.textContent):'Копии в ваш Google Диск';tg.textContent=!on?'Выкл':gBusy?'…':/warn/.test(pill.className)?'!':G.dirty?'Ждёт':'Вкл';tg.className='tag'+(!on?'':gBusy||G.dirty?' wait':/warn/.test(pill.className)?' warn':' on')}}
 $('g_in').addEventListener('click',()=>gLogin(false));
 $('g_now').addEventListener('click',()=>gSync(true));
 $('g_out').addEventListener('click',()=>{if(!confirm('Отключить облако на этом телефоне? Данные в телефоне и в Google Диске останутся.'))return;const t=G.tok;if(t)fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t),{method:'POST'}).catch(()=>{});G={fid:G.fid};gsave();syncNote();gPanel();msg('Облако отключено')});
@@ -1075,9 +1154,16 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function gBoot(){gPanel();if(!G.on)return;gPill();
  if(gTok()){setTimeout(()=>gSync(),gJust?300:1500);return}
  if(GCID&&navigator.onLine&&G.err!=='denied'&&Date.now()-(G.sil||0)>30*60e3){G.sil=Date.now();gsave();gLogin(true)}}
+/* ---------- settings screen ---------- */
+function renderSet(){for(const v of document.querySelectorAll('[data-sv]'))v.hidden=v.dataset.sv!==(['cloud','prof','sig','data','about'].includes(sub)?sub:'');setSum();if(sub==='data')storageNote();gPanel()}
+function setSum(){const P=prof(),sg_=localStorage.getItem(SIG)||'';const ini=(P.fio||'').split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+ $('st_ava').textContent=ini||'М';$('st_name').textContent=P.fio||'Ваше имя';$('st_pos').textContent=[P.pos,P.org].filter(Boolean).join(' · ')||'Заполните — попадёт в бланки';
+ $('st_org').textContent=[P.org,P.site].filter(Boolean).join(', ')||'Предприятие, карьер';$('st_sig').textContent=sg_?'Сохранена':'Не сохранена';$('st_sigimg').src=sg_;$('st_sigimg').hidden=!sg_;
+ $('pv_org').textContent=P.org||'Предприятие';$('pv_site').textContent=P.site||'Карьер / участок';$('pv_pos').textContent=P.pos||'Должность';$('pv_fio').textContent=P.fio||'Ф.И.О.';$('pv_sig').src=sg_;$('pv_sig').hidden=!sg_;$('pf_sign').textContent=sg_?'Расписаться заново':'Расписаться'}
+for(const k of['org','site','pos','fio'])$('pf_'+k).addEventListener('input',()=>{const P=prof();P[k]=$('pf_'+k).value.trim();localStorage.setItem(PROF,JSON.stringify(P));setSum()});
 /* ---------- routing ---------- */
-function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else renderRep();if(!$('sheet').hidden)recent()}
-function route(){const h=location.hash.slice(1);tab=['day','obj','blk','rep','diary'].includes(h)?h:'day';document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
+function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else renderRep();if(!$('sheet').hidden)recent()}
+let sub='';function route(){let h=location.hash.slice(1);sub='';if(/^set(-|$)/.test(h)){sub=h.slice(4);h='set'}tab=['day','obj','blk','rep','diary','set'].includes(h)?h:'day';$('setlink').toggleAttribute('aria-current',tab==='set');$('dlink').toggleAttribute('aria-current',tab==='diary');document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
 addEventListener('hashchange',route);
 route();syncNote();gBoot();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
