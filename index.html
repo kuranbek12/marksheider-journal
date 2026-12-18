@@ -367,6 +367,34 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 .kvn{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px}
 .kvx{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#1f2937;color:#fff;font-size:16px;line-height:1}
 .kvact{display:flex;gap:8px;flex-wrap:wrap}.kvact .btn{flex:1;min-width:120px}
+/* докладная */
+.rseg.r4{grid-template-columns:repeat(4,1fr)}.rseg.r4 button{font-size:13px;padding:0 2px}
+.zmode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.zmode button{min-height:48px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:600 15px var(--f);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer}
+.zmode button[aria-checked=true]{background:var(--dk,#1f2937);color:#fff;box-shadow:none}
+#dok textarea{width:100%}
+.zh{margin:20px 4px 8px;font-size:17px}
+.zt{background:var(--card);border-radius:16px;padding:6px}
+.zr{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr 1fr 34px 44px;gap:4px;align-items:center;padding:2px 0}
+.zr input{min-height:40px;padding:2px 1px;font-size:14px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;border-radius:9px;text-align:center}
+#dok input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto;width:22px;height:22px;min-height:0;padding:0;margin:0;border-radius:4px;box-shadow:none;accent-color:var(--acc);flex:none}
+.zr input::placeholder{color:var(--mut);opacity:.75}
+.zr input.dup{box-shadow:inset 0 0 0 2px #dc2626;color:#dc2626;font-weight:700}
+.zhead{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.02em;text-align:center;padding:2px 0 4px}
+.zdev{text-align:center;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}.zdev.pb::before{content:"↓";font-weight:400;opacity:.6}.zdev.nb::before{content:"↑";font-weight:400;opacity:.6}.zdev.hi{color:#dc2626}
+.zbt{display:flex}.zx{width:22px;height:40px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;padding:0}.zx.ins{color:var(--acc);font-weight:700}
+.zdup{color:#dc2626;font-weight:600;font-size:14px;margin:6px 4px 0;min-height:0}.zdup:empty{display:none}
+.zbar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.zbar select{flex:1;min-width:120px;min-height:48px}
+.zchk{display:flex;gap:10px;align-items:center;margin:14px 4px 4px;font-size:15px}.zchk input{width:22px;height:22px;flex:none}
+.zmsg{color:var(--acc);font-size:14px;margin:4px}
+.zstats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.zstats span{background:var(--card);border-radius:9px;padding:6px 10px;font-size:14px}.zstats .hot{color:#dc2626}.zstats .warn{color:#b45309}
+.zpl{background:var(--card);border-radius:16px;overflow:hidden;margin-top:8px}
+.zp{display:grid;grid-template-columns:28px 52px 1fr 84px;gap:8px;align-items:center;padding:8px 10px}.zp+.zp{border-top:1px solid var(--line)}
+.zp.bad .zno,.zp.bad .zd b{color:#dc2626}.zc input{width:22px;height:22px}.zd{display:flex;flex-direction:column}.zd small{color:var(--mut);font-size:12px}
+.zp .stan{min-height:36px;padding:4px 6px;font-size:14px}
+.znote{border-left:4px solid #d9a400;background:var(--card);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0 0;font-size:14px}.znote.mu{border-color:var(--line)}
+.zpv{background:var(--fill);border-radius:14px;overflow:hidden;position:relative}
+.zpage{width:794px;min-height:1000px;background:#fff;color:#000;padding:38px 57px 76px 113px;transform-origin:0 0;position:absolute;left:0;top:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -464,7 +492,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
    <div><label class="lb" for="rk">Тип объекта</label><select id="rk"></select></div>
    <div><label class="lb" for="ro">Объект содержит</label><input id="ro" placeholder="напр. Забой 3"></div>
   </div>
-  <div class="rseg" id="rseg" role="tablist"><button data-rs="sum" aria-pressed="true">Сводка</button><button data-rs="ind">Указания <i id="icount"></i></button><button data-rs="tab">Записи</button></div>
+  <div class="rseg r4" id="rseg" role="tablist"><button data-rs="sum" aria-pressed="true">Сводка</button><button data-rs="ind">Указания <i id="icount"></i></button><button data-rs="tab">Записи</button><button data-rs="dok">Докладная</button></div>
   <div data-rp="sum">
    <div class="kp" id="rkp"></div>
    <div class="send"><button class="btn red wide" id="xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Отправить Excel</button>
@@ -478,6 +506,49 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   </div>
   <div data-rp="tab" hidden>
    <div class="scroll"><table class="stack" id="rtab"></table></div>
+  </div>
+  <div data-rp="dok" hidden id="dok">
+   <div class="zmode" role="radiogroup" aria-label="Вид записки"><button data-zm="depth" role="radio">По глубине</button><button data-zm="plan" role="radio">Отклонение в плане</button></div>
+   <div class="panel">
+    <label class="lb" for="z_head" style="margin-top:0">Шапка — справа вверху (каждая строка с новой строки)</label><textarea id="z_head" rows="4"></textarea>
+    <label class="lb" for="z_title">Название</label><input id="z_title">
+    <label class="lb" for="z_subj">Тема</label><input id="z_subj">
+    <label class="lb" for="z_body">Текст (каждый абзац с новой строки)</label><textarea id="z_body" rows="6"></textarea>
+    <div class="g2"><div><label class="lb" for="z_date">Дата</label><input id="z_date" type="date"></div><div id="z_thrBox"><label class="lb" for="z_thr">Допуск, м (больше — красным)</label><input id="z_thr" inputmode="decimal"></div></div>
+    <label class="lb" for="z_sign">Ф.И.О. у подписи (не обязательно)</label><input id="z_sign">
+   </div>
+   <div id="z_cardDepth">
+    <h3 class="zh">Скважины</h3>
+    <div class="zt"><div class="zr zhead" aria-hidden="true"><span>Блок</span><span>Станок</span><span>Скв.</span><span>Проект</span><span>Факт</span><span>Откл.</span><span></span></div><div id="z_rows"></div></div>
+    <p class="zdup" id="z_dup" role="status"></p>
+    <div class="zbar"><button class="btn line" id="z_add">+ Строка</button><select id="z_fromb" hidden aria-label="Взять скважины из блока"></select><button class="lnk" id="z_clear">Очистить</button></div>
+    <p class="hint">Блок и станок пишите один раз — пустые ячейки ниже берут значение сверху (серым). Глубину с двумя знаками (11,30) — курсор сам перейдёт дальше. «+» в строке добавляет новую строку под ней. Повтор номера скважины в блоке — красным.</p>
+    <details class="rtx"><summary>Вставить много строк из Excel</summary><p class="hint">Выделите в Excel 5 столбцов (блок, станок, скв., проект, факт), скопируйте и вставьте сюда.</p><textarea id="z_paste" rows="4" placeholder="620-032	122	1	11,30	10,10"></textarea><button class="btn line" id="z_doPaste" style="margin-top:8px">Добавить в таблицу</button></details>
+   </div>
+   <div id="z_cardPlan" hidden>
+    <label class="btn red" for="z_dxfIn" style="width:100%;margin-top:14px">Открыть DXF (проект + факт. съёмка)</label><input type="file" id="z_dxfIn" accept=".dxf" hidden>
+    <p class="hint" id="z_dxfName"></p><p class="zmsg" id="z_pMsg" role="status"></p>
+    <div class="panel" id="z_lyBox" hidden>
+     <label class="lb" for="z_lyP" style="margin-top:0">Слой проекта</label><select id="z_lyP"></select>
+     <label class="lb" for="z_lyF">Слой факт. съёмки</label><select id="z_lyF"></select>
+     <label class="lb" for="z_lyN">Слой номеров скважин</label><select id="z_lyN"></select>
+    </div>
+    <div class="panel" style="margin-top:12px">
+     <div class="g2"><div><label class="lb" for="z_pBlock" style="margin-top:0">№ блока</label><input id="z_pBlock"></div><div><label class="lb" for="z_pTol" style="margin-top:0">Допуск в плане, м</label><input id="z_pTol" inputmode="decimal"></div>
+     <div><label class="lb" for="z_pTolZ">Допуск ΔZ, м</label><input id="z_pTolZ" inputmode="decimal" placeholder="не проверять"></div><div><label class="lb" for="z_pRad">Радиус поиска, м</label><input id="z_pRad" inputmode="decimal"></div></div>
+     <label class="lb" for="z_stanMap">Станки: какие скважины бурил (каждый с новой строки)</label><textarea id="z_stanMap" rows="3" placeholder="SWDE: 1-60, 75&#10;122: 61-133"></textarea>
+    </div>
+    <div class="zstats" id="z_pStats"></div>
+    <label class="zchk"><input type="checkbox" id="z_pOnlyBad"> Показывать только превышения допуска</label>
+    <div id="z_pRows"></div>
+    <div id="z_pExtra"></div>
+    <label class="zchk"><input type="checkbox" id="z_pInclNo"> Упомянуть в записке скважины вне проекта</label>
+    <p class="hint">ΔX — на север, ΔY — на восток, факт минус проект. В записку идут только превышения допуска; снимите галочку, чтобы исключить скважину. Радиус поиска — не больше половины шага сетки.</p>
+   </div>
+   <label class="zchk"><input type="checkbox" id="z_sum"> Итоговая строка под таблицей</label>
+   <div class="send"><button class="btn red wide" id="z_docx">Отправить Word (.docx)</button><button class="btn line wide" id="z_wa" style="margin-top:8px">Отправить текстом (WhatsApp)</button></div>
+   <h3 class="zh">Как выглядит</h3>
+   <div class="zpv" id="z_pv"><div class="zpage" id="z_sheet"></div></div>
   </div>
  </section>
  <section data-tab="scan" hidden>
@@ -502,7 +573,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
     <a href="#set-sig" class="row"><span class="ico" style="--c1:#a855f7;--c2:#6366f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-1 4-4 6-4s1.5 3 4 3 3-3 6-3"/><path d="M14.5 4.5l3 3L9 16l-4 1 1-4z"/></svg></span><span class="rt">Подпись маркшейдера<small id="st_sig">Не сохранена</small></span><img id="st_sigimg" class="sigmini" alt="" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
    <p class="glab">Телефон</p>
    <div class="grp"><a href="#set-data" class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="rt">Копия и память<small id="st_data">…</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
-    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 13 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 14 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
   </div>
 
   <div class="sv" data-sv="cloud" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
@@ -547,7 +618,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 13</p></div>
+   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 14</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -829,7 +900,7 @@ let rsub='sum';
 $('rseg').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;rsub=b.dataset.rs;renderRep()});
 $('rfbtn').addEventListener('click',()=>{const h=!$('rflt').hidden;$('rflt').hidden=h;$('rfbtn').setAttribute('aria-expanded',String(!h));$('rfbtn').querySelector('b').textContent=h?'Изменить':'Скрыть'});
 function renderRep(){preChips();storageNote();const R=repData();renderInd(R);
- for(const b of document.querySelectorAll('#rseg [data-rs]'))b.setAttribute('aria-pressed',String(b.dataset.rs===rsub));for(const d of document.querySelectorAll('[data-rp]'))d.hidden=d.dataset.rp!==rsub;
+ for(const b of document.querySelectorAll('#rseg [data-rs]'))b.setAttribute('aria-pressed',String(b.dataset.rs===rsub));for(const d of document.querySelectorAll('[data-rp]'))d.hidden=d.dataset.rp!==rsub;if(rsub==='dok'&&window.mkDokRender)mkDokRender();
  {const k=$('rk').value,q=$('ro').value.trim();$('rfsum').textContent=`${R.f?hum(R.f):'…'} — ${R.t?hum(R.t):'…'}${k&&k!=='Все'?' · '+k:''}${q?' · «'+q+'»':''}`}
  $('rkp').innerHTML=[[R.work.size,'рабочих дней'],[R.tasks.length?R.tasks.filter(x=>x.done).length+'/'+R.tasks.length:'—','план'],[R.rs.length,'записей'],[R.rs.filter(r=>Number.isFinite(r.hf)).length,'отметок'],[R.ind.length,'указаний'],[R.objs.length,'объектов']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('');
  $('rtext').textContent=repText(R);
@@ -1502,6 +1573,179 @@ function pdfPages(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;
  const N=3+n*3,x=len;let xr=`xref\n0 ${N}\n0000000000 65535 f \n`;for(let i=1;i<N;i++)xr+=String(offs[i]).padStart(10,'0')+' 00000 n \n';add(xr+`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF\n`);
  const out=new Uint8Array(len);let o=0;for(const q of parts){out.set(q,o);o+=q.length}return out}
 $('s_scan').addEventListener('click',()=>scOpen({kind:'rec'}));
+
+/* ---------- докладная записка (по глубине / отклонение в плане) ---------- */
+{
+const zn=v=>{const s=String(v??'').trim().replace(/\s/g,'').replace(',','.');if(s==='')return null;const n=Number(s);return isFinite(n)?n:null};
+const f2=n=>(Math.abs(n)<0.005?0:n).toFixed(2).replace('.',','),f1=n=>{const r=Math.round(n*10)/10;return(Number.isInteger(r)?String(r):r.toFixed(1)).replace('.',',')};
+const today=()=>ds(new Date());
+const dev=r=>{const p=zn(r[3]),f=zn(r[4]);return p==null||f==null?null:Math.round(Math.abs(p-f)*100)/100};
+const def={head:"ТОО «КАРГСП»\nНачальнику участка\nУвалиев А.\nОт маркшейдерской службы участка",title:"ДОКЛАДНАЯ ЗАПИСКА",subj:"О превышении проектной глубины бурения",
+ body:"Довожу до Вашего сведения, что при выполнении буровых работ было допущено превышение установленной проектной глубины бурения, а также отклонения от проектного положения.\nПрошу провести проверку по данному факту, установить причины и обстоятельства допущенного нарушения, определить степень ответственности и принять соответствующие меры.",
+ sign:"",date:today(),thr:"1",sum:false,rows:[['','','','','']]};
+const ZK='mk.zap';let st;try{st=JSON.parse(localStorage.getItem(ZK))}catch(e){}
+if(!st||!Array.isArray(st.rows))st=JSON.parse(JSON.stringify(def));
+if(!st.rows.length)st.rows=[['','','','','']];
+const save=()=>{try{localStorage.setItem(ZK,JSON.stringify(st))}catch(e){}};
+const fields=['head','title','subj','body','sign','date','thr'];
+fields.forEach(k=>{$('z_'+k).value=st[k]??'';$('z_'+k).addEventListener('input',()=>{st[k]=$('z_'+k).value;save();zrender(false)})});
+$('z_sum').checked=!!st.sum;$('z_sum').addEventListener('change',()=>{st.sum=$('z_sum').checked;save();zrender(false)});
+const effRows=()=>{let b='',k='';return st.rows.map(r=>{b=String(r[0]??'').trim()||b;k=String(r[1]??'').trim()||k;return[b,k,r[2],r[3],r[4]]})};
+const filled=()=>{const e=effRows();return e.filter((r,i)=>st.rows[i].some(v=>String(v).trim()))};
+const LBL=['Блок','Станок','Скважина','Проект','Факт'];
+function drawRows(){$('z_rows').innerHTML=st.rows.map((r,i)=>`<div class="zr" data-i="${i}">${[0,1,2,3,4].map(j=>`<input data-j="${j}" ${j>2?'inputmode="decimal" class="n"':j===2?'inputmode="numeric"':''} value="${esc(r[j]??'')}" aria-label="${LBL[j]} ${i+1}" autocomplete="off">`).join('')}<b class="zdev"></b><span class="zbt"><button class="zx ins" aria-label="Добавить строку ниже">+</button><button class="zx del" aria-label="Удалить строку">×</button></span></div>`).join('')}
+function updDev(){const t=zn(st.thr),e=effRows(),R=[...$('z_rows').children];
+ const cnt={},key=i=>{const v=String(st.rows[i][2]??'').trim();return v?e[i][0]+'|'+v:''};st.rows.forEach((r,i)=>{const k=key(i);if(k)cnt[k]=(cnt[k]||0)+1});const dups=new Set();
+ R.forEach((row,i)=>{const ins=row.querySelectorAll('input'),k=key(i),d=k&&cnt[k]>1;ins[2].classList.toggle('dup',!!d);if(d)dups.add(String(st.rows[i][2]).trim());
+  [0,1].forEach(j=>{ins[j].placeholder=i&&e[i-1][j]?e[i-1][j]:''});
+  const p=zn(st.rows[i][3]),f=zn(st.rows[i][4]),dv=dev(st.rows[i]),el=row.querySelector('.zdev');el.textContent=dv==null?'':f1(dv);el.className='zdev'+(dv==null?'':(t!=null&&dv>t?' hi':'')+(f>p?' pb':f<p?' nb':''));el.title=dv==null?'':f>p?'перебур':f<p?'недобур':''});
+ $('z_dup').textContent=dups.size?'Повторяется номер скважины: '+[...dups].join(', '):''}
+$('z_rows').addEventListener('input',e=>{const row=e.target.closest('.zr');if(!row)return;const j=+e.target.dataset.j;st.rows[+row.dataset.i][j]=e.target.value;save();zrender(false);
+ if(j>=3&&/^\d+[.,]\d{2}$/.test(e.target.value.trim()))setTimeout(()=>znext(row,j),0)});
+const znext=(row,j)=>{if(j<4){row.querySelectorAll('input')[j+1].focus();return}if(!row.nextElementSibling)$('z_add').click();else row.nextElementSibling.querySelectorAll('input')[2].focus()};
+$('z_rows').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const row=e.target.closest('.zr');if(!row)return;e.preventDefault();znext(row,+e.target.dataset.j)});
+$('z_rows').addEventListener('click',e=>{const bt=e.target.closest('.zx');if(!bt)return;const i=+bt.closest('.zr').dataset.i;
+ if(bt.classList.contains('ins')){st.rows.splice(i+1,0,['','','','','']);save();zrender(true);$('z_rows').children[i+1].querySelectorAll('input')[2].focus();return}
+ const old=st.rows.slice();st.rows.splice(i,1);if(!st.rows.length)st.rows=[['','','','','']];save();zrender(true);msg('Строка удалена',()=>{st.rows=old;save();zrender(true)})});
+$('z_add').addEventListener('click',()=>{st.rows.push(['','','','','']);save();zrender(true);$('z_rows').lastElementChild.querySelectorAll('input')[2].focus()});
+$('z_clear').addEventListener('click',()=>{const old=st.rows;st.rows=[['','','','','']];save();zrender(true);msg('Таблица очищена',()=>{st.rows=old;save();zrender(true)})});
+$('z_doPaste').addEventListener('click',()=>{const L=$('z_paste').value.split(/\r?\n/).map(l=>l.split('\t')).filter(c=>c.join('').trim());let n=0;L.forEach(c=>{if(c.length>=5){st.rows.push(c.slice(0,5).map(s=>s.trim()));n++}});
+ st.rows=st.rows.filter(r=>r.join('').trim());if(!st.rows.length)st.rows=[['','','','','']];$('z_paste').value='';save();zrender(true);msg(n?`Добавлено строк: ${n}`:'Строк с 5 столбцами не найдено')});
+/* скважины из блока приложения (проверенные глубины вне допуска) */
+function fillFromB(){const L=blocks.filter(b=>b.holes.some(h=>Number.isFinite((b.f[h.n]||{}).fd)));$('z_fromb').hidden=!L.length;
+ $('z_fromb').innerHTML='<option value="">Из блока…</option>'+L.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('')}
+$('z_fromb').addEventListener('change',()=>{const b=blocks.find(x=>x.id===$('z_fromb').value);$('z_fromb').value='';if(!b)return;const t=zn(st.thr)??0;
+ const H=b.holes.filter(h=>{const f=b.f[h.n]||{};return Number.isFinite(f.fd)&&Number.isFinite(h.d)&&Math.abs(f.fd-h.d)>t+1e-9}).sort((a,c)=>ncmp(a.n,c.n));
+ if(!H.length){msg(`В блоке «${b.name}» нет скважин с отклонением больше ${f1(t)} м`);return}
+ st.rows=st.rows.filter(r=>r.join('').trim());H.forEach((h,i)=>st.rows.push([i?'':b.name,'',String(h.n),f2(h.d),f2(b.f[h.n].fd)]));save();zrender(true);msg(`Добавлено скважин: ${H.length}`)});
+function spans(rows,col){const s=Array(rows.length).fill(0);for(let i=0;i<rows.length;){let k=i+1;while(k<rows.length&&rows[k][col]===rows[i][col]&&(col===0||rows[k][0]===rows[i][0]))k++;s[i]=k-i;i=k}return s}
+const dateRu=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return `${dd}.${m}.${y}`};
+function summary(rows){const D=rows.map(dev).filter(d=>d!=null);if(!D.length)return null;const t=zn(st.thr);return{n:D.length,max:Math.max(...D),avg:D.reduce((a,b)=>a+b,0)/D.length,over:t==null?0:D.filter(d=>d>t).length,t}}
+/* ===== отклонение в плане по DXF ===== */
+const PDEF={stanMap:'',stan:{},file:'',block:'',tol:'0,5',tolZ:'',rad:'2',P:[],F:[],excl:[],inclNo:false,onlyBad:false,ly:{}};
+if(!st.mode)st.mode='depth';if(!st.plan)st.plan=JSON.parse(JSON.stringify(PDEF));for(const k in PDEF)if(st.plan[k]===undefined)st.plan[k]=JSON.parse(JSON.stringify(PDEF[k]));
+const TXT={depth:{subj:def.subj,body:def.body},plan:{subj:'Об отклонении устьев скважин от проектного положения',body:''}};
+if(!st.texts)st.texts={depth:{subj:st.subj,body:st.body},plan:{subj:TXT.plan.subj,body:''}};
+const planBody=()=>{const p=st.plan,t=zn(p.tol),tz=zn(p.tolZ);return `Довожу до Вашего сведения, что при бурении блока № ${p.block||'___'} допущено отклонение устьев скважин от проектного положения сверх допустимого значения (допуск в плане ${t==null?'___':f2(t)} м${tz!=null?`, по высоте ${f2(tz)} м`:''}). Перечень скважин с превышением допуска приведён в таблице.\nПрошу провести проверку по данному факту, установить причины и обстоятельства допущенного нарушения, определить степень ответственности и принять соответствующие меры.`};
+let dxfData=null;
+function zdecode(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('windows-1251').decode(buf)}}
+function zparse(text){const L=text.split(/\r?\n/),pts={},txt={};let sec=null,cur=null;
+ const push=()=>{if(!cur||cur.x==null||cur.y==null)return;const l=cur.l||'0';
+  if(cur.t==='TEXT'||cur.t==='MTEXT'){const s=String(cur.s||'').replace(/\\U\+([0-9A-Fa-f]{4})/g,(m,h)=>String.fromCharCode(parseInt(h,16))).replace(/\\[A-Za-z][^;\\]*;/g,'').replace(/\\P/g,' ').replace(/[{}]/g,'').trim();if(s)(txt[l]=txt[l]||[]).push([cur.x,cur.y,s])}
+  else(pts[l]=pts[l]||[]).push([cur.x,cur.y,cur.z||0])};
+ for(let i=0;i+1<L.length;i+=2){const c=L[i].trim(),v=L[i+1];
+  if(c==='0'){push();cur=null;const t=v.trim();if(t==='SECTION'){sec='?';continue}if(t==='ENDSEC'){sec=null;continue}if(sec==='ENTITIES'&&['POINT','CIRCLE','INSERT','TEXT','MTEXT'].includes(t))cur={t};continue}
+  if(sec==='?'&&c==='2'){sec=v.trim();continue}if(!cur)continue;
+  if(c==='8')cur.l=v.trim();else if(c==='10')cur.x=parseFloat(v);else if(c==='20')cur.y=parseFloat(v);else if(c==='30')cur.z=parseFloat(v);else if(c==='1'||c==='3')cur.s=(cur.s||'')+v}
+ push();return{pts,txt}}
+function grid(arr,R){const g=new Map();arr.forEach((p,i)=>{const k=Math.floor(p[0]/R)+','+Math.floor(p[1]/R);(g.get(k)||g.set(k,[]).get(k)).push(i)});return g}
+function near(g,arr,x,y,R){const gx=Math.floor(x/R),gy=Math.floor(y/R),out=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const i of g.get((gx+a)+','+(gy+b))||[]){const d=Math.hypot(arr[i][0]-x,arr[i][1]-y);if(d<=R)out.push([d,i])}return out}
+function guessLayers(d){const isN=t=>/^\d+[A-Za-zА-Яа-я]?$/.test(t[2]);const tl=Object.keys(d.txt).sort((a,b)=>d.txt[b].filter(isN).length-d.txt[a].filter(isN).length);
+ const N=tl[0]||'',pl=Object.keys(d.pts).filter(l=>d.pts[l].length>=3);let F='',best=Infinity;
+ if(N){const T=d.txt[N],g=grid(T,3);for(const l of pl){const off=[];for(const p of d.pts[l]){const c=near(g,T,p[0],p[1],3).sort((a,b)=>a[0]-b[0])[0];if(c)off.push([T[c[1]][0]-p[0],T[c[1]][1]-p[1]])}
+  if(off.length<d.pts[l].length*0.5)continue;const mx=off.reduce((a,o)=>a+o[0],0)/off.length,my=off.reduce((a,o)=>a+o[1],0)/off.length;
+  const med=off.map(o=>Math.hypot(o[0]-mx,o[1]-my)).sort((a,b)=>a-b)[Math.floor(off.length/2)];if(med<best){best=med;F=l}}}
+ if(!F)F=pl[0]||'';const P=pl.filter(l=>l!==F).sort((a,b)=>d.pts[b].length-d.pts[a].length)[0]||'';return{P,F,N}}
+function buildPF(){const d=dxfData,ly=st.plan.ly;if(!d)return;const P=[];for(const p of d.pts[ly.P]||[])if(!P.some(q=>Math.abs(q[0]-p[0])<0.01&&Math.abs(q[1]-p[1])<0.01))P.push(p.map(v=>Math.round(v*1000)/1000));
+ const T=d.txt[ly.N]||[],g=grid(T,3);st.plan.P=P;st.plan.F=(d.pts[ly.F]||[]).map(p=>{const c=near(g,T,p[0],p[1],3).sort((a,b)=>a[0]-b[0])[0];return[Math.round(p[0]*1000)/1000,Math.round(p[1]*1000)/1000,Math.round(p[2]*1000)/1000,c?T[c[1]][2]:'']})}
+function analyze(){const{P,F}=st.plan,R=Math.max(0.05,zn(st.plan.rad)||2);if(!P.length||!F.length)return null;
+ const g=grid(P,R),pairs=[];F.forEach((f,i)=>near(g,P,f[0],f[1],R).forEach(([d,j])=>pairs.push([d,i,j])));pairs.sort((a,b)=>a[0]-b[0]);
+ const uf=new Set(),up=new Set(),m=[];for(const[d,i,j]of pairs){if(uf.has(i)||up.has(j))continue;uf.add(i);up.add(j);const f=F[i],p=P[j];m.push({n:f[3],dX:f[1]-p[1],dY:f[0]-p[0],dl:d,dz:f[2]-p[2],px:p[0],py:p[1],fx:f[0],fy:f[1]})}
+ const noProj=[],far=[],farI=new Set();F.forEach((f,i)=>{if(uf.has(i))return;let dm=Infinity;for(const p of P)dm=Math.min(dm,Math.hypot(p[0]-f[0],p[1]-f[1]));if(dm>50){far.push({n:f[3],d:dm});farI.add(i)}else noProj.push({n:f[3],d:dm})});
+ const cnt={};F.forEach((f,i)=>{if(!farI.has(i)&&f[3])cnt[f[3]]=(cnt[f[3]]||0)+1});const t=zn(st.plan.tol),tz=zn(st.plan.tolZ);
+ m.forEach(r=>{r.bad=(t!=null&&Math.round(r.dl*100)/100>t)||(tz!=null&&Math.round(Math.abs(r.dz)*100)/100>tz)});
+ const byN=(a,b)=>(parseFloat(a.n)||0)-(parseFloat(b.n)||0)||String(a.n).localeCompare(String(b.n));m.sort(byN);noProj.sort(byN);far.sort(byN);
+ return{m,noProj,far,projLeft:P.length-up.size,dups:Object.keys(cnt).filter(k=>cnt[k]>1)}}
+const nlist=a=>a.map(x=>x.n||'?').join(', ');
+function stanTable(){const out=[];String(st.plan.stanMap||'').split(/\n/).forEach(l=>{const i=l.indexOf(':');if(i<1)return;const name=l.slice(0,i).trim();l.slice(i+1).split(/[,;\s]+/).filter(Boolean).forEach(t=>{const m=t.match(/^(\d+)\s*-\s*(\d+)$/);if(m)out.push([name,+m[1],+m[2],null]);else out.push([name,null,null,t])})});return out}
+function mapStan(n,T){const v=parseFloat(n);for(const[name,a,b,t]of T)if(t!=null?t===String(n):(isFinite(v)&&v>=a&&v<=b))return name;return''}
+const stanOf=(n,T)=>(st.plan.stan[n]!=null&&st.plan.stan[n]!=='')?st.plan.stan[n]:mapStan(n,T||stanTable());
+function planRows(A){const p=st.plan,tz=zn(p.tolZ);if(!A)return[];const T=stanTable(),order=[...new Set(T.map(t=>t[0]))];
+ const rows=A.m.filter(r=>r.bad&&!p.excl.includes(r.n)).map(r=>{const row=[p.block,stanOf(r.n,T),r.n,f2(r.py),f2(r.px),f2(r.fy),f2(r.fx),f2(r.dl)];if(tz!=null)row.push(f2(r.dz));return row});
+ const oi=x=>{const k=order.indexOf(x);return k<0?(x?order.length:order.length+1):k};
+ return rows.map((r,i)=>[r,i]).sort((a,b)=>oi(a[0][1])-oi(b[0][1])||String(a[0][1]).localeCompare(String(b[0][1]))||a[1]-b[1]).map(x=>x[0])}
+function tableSpec(){
+ if(st.mode==='plan'){const A=analyze(),rows=planRows(A),tz=zn(st.plan.tolZ)!=null;
+  const heads=['№ блока','№ станка','№ скв.','X проект','Y проект','X факт','Y факт','Отклонение в плане, м'];if(tz)heads.push('Отклонение по высоте, м');
+  const wt=tz?[8,8,6,11,11,11,11,12,12]:[9,9,7,12,12,12,12,13],sw=wt.reduce((a,b)=>a+b,0);let W=wt.map(w=>Math.floor(9215*w/sw));W[W.length-1]+=9215-W.reduce((a,b)=>a+b,0);
+  return{heads,W,rows:rows.map(r=>r.slice(0,heads.length)),merge:{0:spans(rows,0),1:spans(rows,1)},A}}
+ const rows=filled();
+ return{heads:['№ блока','№ станка','№ скв.','Глубина по проекту, м','Фактическая глубина, м','Отклонение, м'],W:[1161,1292,902,1562,2163,2135],
+  rows:rows.map(r=>{const d=dev(r),p=zn(r[3]),f=zn(r[4]);return[r[0],r[1],r[2],p==null?r[3]:f2(p),f==null?r[4]:f2(f),d==null?'':f1(d)]}),merge:{0:spans(rows,0),1:spans(rows,1)}}}
+function afterParas(sp){const out=[];
+ if(st.mode==='plan'){const A=sp.A,t=zn(st.plan.tol);
+  if(st.sum&&A&&A.m.length){const bad=A.m.filter(r=>r.bad);out.push(`Всего проверено скважин: ${A.m.length}, из них с отклонением от проектного положения более ${t==null?'—':f2(t)} м: ${bad.length}. Максимальное отклонение в плане: ${f2(Math.max(...A.m.map(r=>r.dl)))} м.`)}
+  if(st.plan.inclNo&&A&&A.noProj.length)out.push(`Скважины № ${nlist(A.noProj)} пробурены вне проектной сетки (в проекте отсутствуют).`)}
+ else{const sm=st.sum&&summary(filled());if(sm)out.push(`Всего проверено скважин: ${sm.n}${sm.t!=null?`, из них с отклонением более ${f1(sm.t)} м: ${sm.over}`:''}. Максимальное отклонение: ${f1(sm.max)} м, среднее: ${f1(sm.avg)} м.`)}
+ return out}
+function drawPlan(){const p=st.plan,A=analyze();$('z_dxfName').textContent=p.file?'Файл: '+p.file:'';
+ if(!A){$('z_pStats').innerHTML=p.file?'':'<span>Откройте DXF, где есть слой проекта, слой факт. съёмки и номера скважин.</span>';$('z_pRows').innerHTML='';$('z_pExtra').innerHTML='';return}
+ const bad=A.m.filter(r=>r.bad),mx=A.m.length?Math.max(...A.m.map(r=>r.dl)):0;
+ $('z_pStats').innerHTML=`<span><b>${A.m.length}</b> сопоставлено с проектом</span><span class="hot"><b>${bad.length}</b> сверх допуска</span><span>Макс.: <b>${f2(mx)} м</b></span>`+(A.noProj.length?`<span class="warn"><b>${A.noProj.length}</b> вне проекта</span>`:'')+(A.projLeft?`<span><b>${A.projLeft}</b> проектных не пробурено</span>`:'');
+ const list=p.onlyBad?bad:A.m,T=stanTable();
+ $('z_pRows').innerHTML=list.length?`<div class="zpl">`+list.map(r=>`<div class="zp ${r.bad?'bad':''}"><span class="zc">${r.bad?`<input type="checkbox" class="inc" data-n="${esc(r.n)}" ${p.excl.includes(r.n)?'':'checked'} aria-label="В записку скв. ${esc(r.n)}">`:''}</span><b class="zno">${esc(r.n||'?')}</b><span class="zd"><b>${f2(r.dl)} м</b><small>ΔX ${f2(r.dX)} · ΔY ${f2(r.dY)} · ΔZ ${f2(r.dz)}</small></span><input class="stan" data-n="${esc(r.n)}" value="${esc(p.stan[r.n]??'')}" placeholder="${esc(mapStan(r.n,T)||'станок')}" aria-label="Станок скв. ${esc(r.n)}"></div>`).join('')+'</div>':'<div class="empty">Превышений допуска нет.</div>';
+ let ex='';if(A.noProj.length)ex+=`<div class="znote"><b>Вне проекта (${A.noProj.length}):</b> ${esc(nlist(A.noProj))}. В радиусе поиска нет проектной точки — возможно, пробурены вне сетки. Попробуйте изменить радиус.</div>`;
+ if(A.far.length)ex+=`<div class="znote mu"><b>Вне блока (${A.far.length}):</b> ${esc(nlist(A.far))}. Дальше 50 м от проекта, не учитываются.</div>`;
+ if(A.dups.length)ex+=`<div class="znote"><b>Повторяются номера:</b> ${esc(A.dups.join(', '))}.</div>`;$('z_pExtra').innerHTML=ex}
+function setMode(m){if(m===st.mode)return;st.texts[st.mode]={subj:st.subj,body:st.body};st.mode=m;const t=st.texts[m]||{};st.subj=t.subj||TXT[m].subj;st.body=t.body||(m==='plan'?planBody():TXT.depth.body);$('z_subj').value=st.subj;$('z_body').value=st.body;save();applyMode();zrender(true)}
+function applyMode(){for(const b of document.querySelectorAll('[data-zm]'))b.setAttribute('aria-checked',String(b.dataset.zm===st.mode));$('z_cardDepth').hidden=st.mode!=='depth';$('z_cardPlan').hidden=st.mode!=='plan';$('z_thrBox').hidden=st.mode!=='depth'}
+document.querySelector('.zmode').addEventListener('click',e=>{const b=e.target.closest('[data-zm]');if(b)setMode(b.dataset.zm)});
+const pf={z_pBlock:'block',z_pTol:'tol',z_pTolZ:'tolZ',z_pRad:'rad'};
+for(const[id,k]of Object.entries(pf)){$(id).value=st.plan[k]??'';$(id).addEventListener('input',()=>{const old=planBody();st.plan[k]=$(id).value;if(st.mode==='plan'&&(st.body===old||!st.body.trim())&&k!=='rad'){st.body=planBody();$('z_body').value=st.body}save();zrender(false)})}
+$('z_pOnlyBad').checked=!!st.plan.onlyBad;$('z_pOnlyBad').addEventListener('change',()=>{st.plan.onlyBad=$('z_pOnlyBad').checked;save();drawPlan()});
+$('z_pInclNo').checked=!!st.plan.inclNo;$('z_pInclNo').addEventListener('change',()=>{st.plan.inclNo=$('z_pInclNo').checked;save();zrender(false)});
+$('z_stanMap').value=st.plan.stanMap||'';$('z_stanMap').addEventListener('input',()=>{st.plan.stanMap=$('z_stanMap').value;save();zrender(false)});
+$('z_pRows').addEventListener('input',e=>{const c=e.target.closest('.stan');if(!c)return;const n=c.dataset.n;if(c.value.trim())st.plan.stan[n]=c.value.trim();else delete st.plan.stan[n];save();zsheet()});
+$('z_pRows').addEventListener('change',e=>{const c=e.target.closest('.inc');if(!c)return;const n=c.dataset.n;st.plan.excl=st.plan.excl.filter(x=>x!==n);if(!c.checked)st.plan.excl.push(n);save();zsheet()});
+function fillLayers(){const d=dxfData;if(!d)return;const ly=st.plan.ly,opt=(o,sel)=>Object.keys(o).map(l=>`<option ${l===sel?'selected':''} value="${esc(l)}">${esc(l)} (${o[l].length})</option>`).join('');
+ $('z_lyP').innerHTML=opt(d.pts,ly.P);$('z_lyF').innerHTML=opt(d.pts,ly.F);$('z_lyN').innerHTML='<option value="">— без номеров —</option>'+opt(d.txt,ly.N);$('z_lyBox').hidden=false}
+['z_lyP','z_lyF','z_lyN'].forEach(id=>$(id).addEventListener('change',()=>{st.plan.ly={P:$('z_lyP').value,F:$('z_lyF').value,N:$('z_lyN').value};st.plan.excl=[];buildPF();save();zrender(false)}));
+$('z_dxfIn').addEventListener('change',async()=>{const f=$('z_dxfIn').files[0];$('z_dxfIn').value='';if(!f)return;
+ try{if(!/\.dxf$/i.test(f.name))throw new Error(/\.dwg$/i.test(f.name)?'dwg':'ext');const d=zparse(zdecode(await f.arrayBuffer()));if(!Object.keys(d.pts).length)throw new Error('empty');
+  dxfData=d;st.plan.ly=guessLayers(d);st.plan.file=f.name;st.plan.excl=[];
+  if(!st.plan.block){const mm=f.name.match(/(\d[\d-]*)\.dxf$/i);if(mm)st.plan.block=mm[1];$('z_pBlock').value=st.plan.block}
+  buildPF();if(!st.body.trim()||/^Довожу до Вашего сведения, что при бурении блока/.test(st.body)){st.body=planBody();$('z_body').value=st.body}
+  fillLayers();save();zrender(false);$('z_pMsg').textContent='Слои определены сами. Если неверно — выберите нужный слой в списке.'}
+ catch(e){$('z_pMsg').textContent=e.message==='dwg'?'Это DWG. В AutoCAD «Сохранить как → DXF» и откройте его.':e.message==='ext'?'Выберите файл .dxf':'В файле не найдено точек.'}});
+/* лист записки */
+function sheetHTML(){const sp=tableSpec(),rows=sp.rows,B='border:1px solid #000;padding:1px 3px;text-align:center;vertical-align:middle;font-weight:normal;';
+ const head=sp.heads.map((h,i)=>`<th style="${B}width:${(sp.W[i]/9215*100).toFixed(2)}%;height:71px">${h}</th>`).join('');
+ const body=rows.map((r,i)=>'<tr style="height:20px">'+r.map((c,k)=>{const m=sp.merge[k];if(m){if(!m[i])return'';return `<td rowspan="${m[i]}" style="${B}">${esc(c)}</td>`}return `<td style="${B}">${esc(c)}</td>`}).join('')+'</tr>').join('')||`<tr><td colspan="${sp.heads.length}" style="${B}color:#888">—</td></tr>`;
+ const J='text-align:justify;text-indent:0.7cm;margin:0;line-height:1.15',E='<p style="margin:0 0 8pt;line-height:1.08">&nbsp;</p>';
+ const after=afterParas(sp).map(x=>`<p style="${J}">${esc(x)}</p>`).join(''),paras=String(st.body||'').split(/\n+/).filter(x=>x.trim()).map(x=>`<p style="${J}">${esc(x)}</p>`).join('');
+ const hd=String(st.head||'').split(/\n/).map(l=>`<p style="text-align:right;margin:0;line-height:1.15">${esc(l)||'&nbsp;'}</p>`).join('');
+ return `<div style="font-family:'Times New Roman',serif;font-size:12pt;color:#000">${hd}<p style="text-align:center;margin:0 0 8pt;line-height:1.08">${esc(st.title)}</p><p style="${J}">${esc(st.subj)}</p>${paras}<p style="${J}">&nbsp;</p><table style="border-collapse:collapse;width:100%;table-layout:fixed;font-size:10pt;line-height:1.15"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>${after}${E}${E}${E}<p style="text-align:right;margin:0 0 8pt;line-height:1.08">Дата: ${esc(dateRu(st.date))} г.</p><p style="text-align:right;margin:0 0 8pt;line-height:1.08">Подпись: __________${st.sign?' '+esc(st.sign):''}</p></div>`}
+function waText(){const sp=tableSpec(),L=[st.title,st.subj,''];String(st.body||'').split(/\n+/).filter(x=>x.trim()).forEach(x=>L.push(x));L.push('',sp.heads.join(' | '));sp.rows.forEach(r=>L.push(r.join(' | ')));afterParas(sp).forEach(x=>L.push('',x));L.push('',`Дата: ${dateRu(st.date)} г.`);return L.join('\n')}
+function zfit(){const pv=$('z_pv'),pg=$('z_sheet');if(!pv.offsetWidth)return;const k=Math.min(1,pv.clientWidth/794);pg.style.transform=`scale(${k})`;pv.style.height=Math.ceil(pg.offsetHeight*k)+'px'}
+function zsheet(){$('z_sheet').innerHTML=sheetHTML();zfit()}
+addEventListener('resize',()=>{if(tab==='rep'&&rsub==='dok')zfit()});
+function zrender(rows){if(st.mode==='depth'){if(rows)drawRows();updDev()}else drawPlan();zsheet()}
+window.mkDokRender=()=>{fillFromB();if(st.mode==='depth'&&!$('z_rows').children.length)drawRows();zrender(false)};
+applyMode();drawRows();
+/* Word (.docx) — тот же вид, что в Word: Times New Roman, объединённые ячейки */
+$('z_docx').addEventListener('click',async()=>{
+ const X=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const RPR=sz=>`<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+ const P=(t,o={})=>{const sz=o.sz||24;let pp='';if(o.after!=null||o.line)pp+=`<w:spacing w:after="${o.after??160}"${o.line?` w:line="${o.line}" w:lineRule="auto"`:''}/>`;if(o.ind)pp+='<w:ind w:firstLine="397"/>';if(o.jc)pp+=`<w:jc w:val="${o.jc}"/>`;return `<w:p><w:pPr>${pp}${RPR(sz)}</w:pPr>${t?`<w:r>${RPR(sz)}<w:t xml:space="preserve">${X(t)}</w:t></w:r>`:''}</w:p>`};
+ const sp=tableSpec(),W=sp.W;if(!sp.rows.length&&!confirm('В таблице нет строк. Всё равно отправить?'))return;
+ const TC=(i,t,vm)=>`<w:tc><w:tcPr><w:tcW w:w="${W[i]}" w:type="dxa"/>${vm?`<w:vMerge${vm==='r'?' w:val="restart"':''}/>`:''}<w:vAlign w:val="center"/></w:tcPr>${P(vm==='c'?'':t,{sz:20,after:0,line:240,jc:'center'})}</w:tc>`;
+ let tb=`<w:tbl><w:tblPr><w:tblW w:w="9215" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(b=>`<w:${b} w:val="single" w:sz="8" w:space="0" w:color="000000"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="57" w:type="dxa"/><w:right w:w="57" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="04A0"/></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`;
+ tb+=`<w:tr><w:trPr><w:tblHeader/><w:trHeight w:val="1072"/></w:trPr>${sp.heads.map((h,i)=>TC(i,h)).join('')}</w:tr>`;
+ const vm=(s,i)=>s[i]>1?'r':s[i]===1?'':'c';sp.rows.forEach((r,i)=>{tb+=`<w:tr><w:trPr><w:trHeight w:val="304"/></w:trPr>${r.map((c,k)=>TC(k,c,sp.merge[k]?vm(sp.merge[k],i):'')).join('')}</w:tr>`});tb+='</w:tbl>';
+ const J={after:0,line:240,ind:1,jc:'both'};let b=String(st.head||'').split(/\n/).map(l=>P(l,{after:0,jc:'right'})).join('');
+ b+=P(st.title,{jc:'center'})+P(st.subj,J);String(st.body||'').split(/\n+/).filter(x=>x.trim()).forEach(x=>b+=P(x,J));b+=P('',J)+tb;
+ afterParas(sp).forEach(x=>b+=P(x,J));b+=P('',{jc:'center'})+P('')+P('')+P('Дата: '+dateRu(st.date)+' г.',{jc:'right'})+P('Подпись: __________'+(st.sign?' '+st.sign:''),{jc:'right'});
+ const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="567" w:right="850" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/><w:cols w:space="708"/></w:sectPr></w:body></w:document>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="ru-RU" w:eastAsia="en-US" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="a"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="a1"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
+ const z=zip([{name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},
+  {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+  {name:'word/_rels/document.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles}]);
+ const blk=st.mode==='plan'?st.plan.block:(filled()[0]||[])[0];
+ await give(new Blob([z],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),`Dokladnaya${blk?'_blok_'+safeName(blk):''}_${st.date||today()}.docx`,'Докладная записка')});
+$('z_wa').addEventListener('click',async()=>{const t=waText();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Текст скопирован')}catch(e){msg('Не удалось отправить')}});
+}
 
 /* ---------- routing ---------- */
 function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else if(tab==='scan')renderScan();else renderRep();if(!$('sheet').hidden)recent()}
