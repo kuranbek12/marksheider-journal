@@ -25,7 +25,7 @@ button{font:inherit;color:inherit}
 .top h1{margin:0;font:700 21px/1.1 var(--f);letter-spacing:-.01em;flex:1}
 #sync{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--mut);background:var(--card);padding:6px 10px;border-radius:99px}
 #sync i{width:8px;height:8px;border-radius:50%;background:var(--mut);flex:none}
-#sync.ok i{background:var(--grn)}#sync.warn{color:var(--red)}#sync.warn i{background:var(--red)}
+#sync{cursor:pointer}#sync.ok i{background:var(--grn)}#sync.wait i{background:var(--acc,#ef6a12)}#sync.busy i{background:var(--acc,#ef6a12);animation:gpl 1s infinite alternate}@keyframes gpl{to{opacity:.25}}#sync.warn{color:var(--red)}#sync.warn i{background:var(--red)}
 .date{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;margin:12px 0 0;padding:16px;border-radius:20px;background:var(--dk);color:#fff;box-shadow:0 6px 20px rgba(29,35,43,.18)}
 .date b{font:700 58px/.9 var(--f);letter-spacing:-.03em;color:#ff8a2b;font-variant-numeric:tabular-nums}
 .date div{font:600 19px/1.2 var(--f)}.date div span{display:block;color:#aeb4bd;font-weight:400;font-size:15px}
@@ -185,7 +185,7 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
 .mvn{position:absolute;top:50%;left:10px;transform:translateY(-50%)}
 .dlink{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:99px;background:var(--dk);color:#ffd9b8;text-decoration:none;font-size:13px;font-weight:600;flex:none}
 .dlink svg{width:18px;height:18px}
-@media(max-width:400px){#sync.ok span{display:none}#sync.ok{padding:8px}}@media(max-width:340px){.dlink span{display:none}.dlink{width:34px;padding:0;justify-content:center}}
+@media(max-width:400px){#sync.ok:not(.busy) span{display:none}#sync.ok{padding:8px}}@media(max-width:340px){.dlink span{display:none}.dlink{width:34px;padding:0;justify-content:center}}
 body.diary .tabs a[aria-current]{color:var(--mut)}
 .dhero{margin-top:12px;padding:16px 18px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#3b2a1f,#1d232b 70%);box-shadow:0 6px 20px rgba(29,35,43,.18)}
 .dhero h2{margin:6px 0 4px;color:#fff;font-size:26px}.dhero p{margin:0;color:#d5c7bb;font-size:15px}
@@ -311,9 +311,13 @@ body.diary .tabs a[aria-current]{color:var(--mut)}
    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><img id="pf_sigimg" alt="Подпись" style="max-height:70px;max-width:220px;background:#fff;border-radius:8px;padding:4px" hidden><span id="pf_signo" style="color:var(--mut)">Подпись не сохранена</span><button class="btn line" id="pf_sign">Расписаться</button></div>
    <div id="pf_padw" hidden style="margin-top:12px"><canvas id="pf_pad" class="sigpad"></canvas><div style="display:flex;gap:10px;margin-top:10px"><button class="btn line" id="pf_clr">Стереть</button><button class="btn red" id="pf_ok" style="flex:1">Сохранить подпись</button></div></div>
   </div>
+  <h2>Облако — Google Диск</h2>
+  <div class="panel" id="gpan"><p id="g_st" style="margin:0 0 2px;font-weight:600"></p><p id="g_acc" style="margin:0 0 6px;color:var(--mut);font-size:15px"></p>
+  <p style="margin:0;color:var(--mut);font-size:15px">Журнал, блоки, указания, дневник, фото и видео копируются в ваш Google Диск (папка «Журнал маркшейдера») сами, когда есть интернет. Если телефон потеряется или сломается — установите журнал на новый телефон, войдите тем же аккаунтом, и всё вернётся. Можно пользоваться на двух телефонах сразу.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="btn" id="g_in">Войти через Google</button><button class="btn" id="g_now" hidden>Синхронизировать сейчас</button><button class="btn line" id="g_out" hidden>Отключить</button></div></div>
   <h2>Данные</h2>
   <div class="panel"><p style="margin:0 0 4px;color:var(--mut)" id="bnote"></p><p style="margin:0 0 4px;color:var(--mut);font-size:15px" id="snote"></p>
-  <p style="margin:0;color:var(--mut);font-size:15px">Все записи, фото и видео хранятся только в этом телефоне. Копия журнала — это записи без фото; фото и видео сохраняйте отдельно кнопкой «Фото и видео (ZIP)» в отчёте (их тоже можно восстановить отсюда). Раз в неделю сохраняйте копию в «Файлы» или отправляйте себе в Telegram: если телефон потеряется или сломается, журнал восстановится из копии.</p>
+  <p style="margin:0;color:var(--mut);font-size:15px">Без облака все записи, фото и видео хранятся только в этом телефоне. Копия журнала — это записи без фото; фото и видео сохраняйте отдельно кнопкой «Фото и видео (ZIP)» в отчёте (их тоже можно восстановить отсюда). Раз в неделю сохраняйте копию в «Файлы» или отправляйте себе в Telegram: если телефон потеряется или сломается, журнал восстановится из копии.</p>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="btn" id="bk">Сохранить копию</button><label class="btn line" for="rs">Восстановить из копии</label><input type="file" id="rs" accept=".json,.zip,application/json,application/zip" hidden></div></div>
  </section>
 </div>
@@ -423,8 +427,8 @@ let days={};
 const LS='mk.days',LB='mk.backup';
 try{days=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){days={}}
 const D=date=>days[date]||(days[date]={date,tasks:[],recs:[]});
-function put(date){D(date).upd=new Date().toISOString();try{localStorage.setItem(LS,JSON.stringify(days))}catch(e){msg('Память телефона заполнена')}render();syncNote()}
-function syncNote(){const s=$('sync'),t=s.querySelector('span'),lb=localStorage.getItem(LB),n=Object.values(days).reduce((a,d)=>a+(d.recs||[]).length,0);let age=lb?Math.floor((Date.now()-new Date(lb))/864e5):null;
+function put(date){D(date).upd=new Date().toISOString();try{localStorage.setItem(LS,JSON.stringify(days))}catch(e){msg('Память телефона заполнена')}render();syncNote();dirty()}
+function syncNote(){if(G&&gPill())return;const s=$('sync'),t=s.querySelector('span'),lb=localStorage.getItem(LB),n=Object.values(days).reduce((a,d)=>a+(d.recs||[]).length,0);let age=lb?Math.floor((Date.now()-new Date(lb))/864e5):null;
  s.className=n&&(age===null||age>=7)?'warn':'ok';t.textContent=n&&(age===null||age>=7)?'Сохраните копию':'В телефоне';
  const bn=$('bnote');if(bn)bn.textContent=lb?`Последняя копия: ${hum(ds(new Date(lb)))}${age>=7?' — пора сделать новую':''}`:'Копия ещё не сохранялась.'}
 navigator.storage?.persist?.();
@@ -451,7 +455,7 @@ function go(d){cur=d;render()}
 $('prev').addEventListener('click',()=>go(addD(cur,-1)));$('next').addEventListener('click',()=>go(addD(cur,1)));$('tod').addEventListener('click',()=>go(ds(new Date())));
 $('tform').addEventListener('submit',e=>{e.preventDefault();const t=$('tnew').value.trim();if(!t)return;D(cur).tasks.push({id:uid(),t,done:false});$('tnew').value='';put(cur);$('tnew').focus()});
 $('plan').addEventListener('change',e=>{const c=e.target.closest('[data-tk]');if(!c)return;const t=D(cur).tasks.find(x=>x.id===c.dataset.tk);if(t){t.done=c.checked;t.at=c.checked?now():'';put(cur)}});
-$('plan').addEventListener('click',e=>{const b=e.target.closest('[data-tdel]');if(!b)return;const d=D(cur),i=d.tasks.findIndex(x=>x.id===b.dataset.tdel);if(i<0)return;const[t]=d.tasks.splice(i,1),day=cur;put(day);msg('Работа удалена',()=>{D(day).tasks.splice(i,0,t);put(day)})});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('[data-tdel]');if(!b)return;const d=D(cur),i=d.tasks.findIndex(x=>x.id===b.dataset.tdel);if(i<0)return;const[t]=d.tasks.splice(i,1),day=cur;kill(day+'|'+t.id);put(day);msg('Работа удалена',()=>{D(day).tasks.splice(i,0,t);put(day)})});
 $('carry').addEventListener('click',()=>{const p=Object.keys(days).filter(k=>k<cur&&(days[k].tasks||[]).length).sort().pop();if(!p){msg('В прошлых днях нет плана');return}const have=new Set(D(cur).tasks.map(t=>t.t)),nw=days[p].tasks.filter(t=>!t.done&&!have.has(t.t));if(!nw.length){msg('Нечего переносить');return}nw.forEach(t=>D(cur).tasks.push({id:uid(),t:t.t,done:false}));put(cur);msg(`Перенесено ${nw.length} с ${hum(p)}`)});
 $('feed').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)openSheet({id:b.dataset.ed,date:b.dataset.d})});
 
@@ -506,7 +510,7 @@ $('s_save').addEventListener('click',async()=>{const obj=$('s_obj').value.trim()
  if(old)d.recs[d.recs.indexOf(old)]=rec;else d.recs.push(rec);
  const ed=!!sEdit;closeSheet();put(sDate);msg(isI?(ed?'Указание изменено':'Указание сохранено'):ed?'Запись изменена':'Запись сохранена')});
 $('s_blank').addEventListener('click',()=>{const id=sEdit,d=sDate;$('s_save').click();setTimeout(()=>openBlank(d,id),50)});
-$('s_del').addEventListener('click',()=>{const d=D(sDate),i=d.recs.findIndex(r=>r.id===sEdit);if(i<0)return;const[r]=d.recs.splice(i,1),day=sDate;closeSheet();put(day);msg('Запись удалена',()=>{D(day).recs.splice(i,0,r);put(day)});setTimeout(mediaGC,9000)});
+$('s_del').addEventListener('click',()=>{const d=D(sDate),i=d.recs.findIndex(r=>r.id===sEdit);if(i<0)return;const[r]=d.recs.splice(i,1),day=sDate;kill(day+'|'+r.id);closeSheet();put(day);msg('Запись удалена',()=>{D(day).recs.splice(i,0,r);put(day)});setTimeout(mediaGC,9000)});
 
 /* ---------- objects ---------- */
 let fk='Все';
@@ -601,7 +605,7 @@ $('rs').addEventListener('change',async()=>{const fl=$('rs').files[0];if(!fl)ret
  if(/\.zip$/i.test(fl.name)||fl.type.includes('zip')){$('rs').value='';msg('Восстанавливаю фото…');try{const n=await importZip(await fl.arrayBuffer());msg(n?`Восстановлено фото и видео: ${n}`:'Новых фото не найдено. Сначала восстановите копию журнала, потом ZIP');render()}catch(e){msg('Не удалось прочитать ZIP')}return}const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),src=j.days||j;let nr=0,nt=0;for(const[k,v]of Object.entries(src)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!v)continue;const d=D(k);for(const r of v.recs||[])if(r&&r.id&&!d.recs.some(x=>x.id===r.id)){d.recs.push(r);nr++}for(const t of v.tasks||[])if(t&&t.id&&!d.tasks.some(x=>x.id===t.id)){d.tasks.push(t);nt++}}if(j.prof&&!localStorage.getItem(PROF))localStorage.setItem(PROF,JSON.stringify(j.prof));if(j.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,j.sig);fillProf();let nd=0;for(const e of j.diary||[])if(e&&e.id&&!diary.some(x=>x.id===e.id)){diary.push(e);nd++}if(nd)saveDiary();let nb=0;for(const b of j.blocks||[]){if(!b||!b.id||!Array.isArray(b.holes))continue;const ex=blocks.find(x=>x.id===b.id);if(!ex){blocks.push(b);nb++}else for(const[k,v]of Object.entries(b.f||{}))if(!ex.f[k])ex.f[k]=v}if(nb||(j.blocks||[]).length)saveB();put(ds(new Date()));msg(`Восстановлено: ${nr} записей, ${nt} работ`+(nb?`, ${nb} блоков`:'')+(nd?`, ${nd} в дневнике`:''))}catch(e){msg('Файл не похож на копию журнала')}};rd.readAsText(fl);$('rs').value=''});
 /* ---------- blocks: drilling project from DXF/DWG ---------- */
 const BK='mk.blocks';let blocks=[];try{blocks=JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){blocks=[]}
-function saveB(){try{localStorage.setItem(BK,JSON.stringify(blocks))}catch(e){msg('Память телефона заполнена')}}
+function saveB(){try{localStorage.setItem(BK,JSON.stringify(blocks))}catch(e){msg('Память телефона заполнена')}dirty()}
 let dtol=num(localStorage.getItem('mk.dtol'));if(!Number.isFinite(dtol))dtol=0.3;
 const ncmp=(a,b)=>String(a).localeCompare(String(b),'ru',{numeric:true});
 function bst(b){const S={N:b.holes.length,s:0,left:0,c:0,pb:0,nb:0,ok:0,mx:0,mn:0};
@@ -611,9 +615,9 @@ function hcls(b,h){const f=b.f[h.n]||{};if(Number.isFinite(f.fd)){if(!Number.isF
 function dWord(dd){return dd>dtol+1e-9?'перебур':dd<-dtol-1e-9?'недобур':'в допуске'}
 function blkRep(f,t){const inR=d=>d&&(!f||d>=f)&&(!t||d<=t);return blocks.map(b=>{let sp=0,cp=0;for(const v of Object.values(b.f)){if(inR(v.s))sp++;if(inR(v.fdt))cp++}return{b,S:bst(b),sp,cp}}).filter(x=>x.sp||x.cp||inR(x.b.date))}
 /* day record for block work */
-function syncDay(b){const td=ds(new Date()),d=D(td),S=bst(b);
+function syncDay(b){const td=ds(new Date()),d=D(td),S=bst(b);b.upd=new Date().toISOString();
  const st=b.holes.filter(h=>b.f[h.n]?.s===td).length,ch=b.holes.filter(h=>b.f[h.n]?.fdt===td&&Number.isFinite(b.f[h.n].fd));
- const up=(id,rec)=>{const i=d.recs.findIndex(r=>r.id===id);if(!rec){if(i>=0)d.recs.splice(i,1);return}rec.id=id;rec.time=i>=0?d.recs[i].time:now();if(i>=0&&d.recs[i].media)rec.media=d.recs[i].media;if(i>=0)d.recs[i]=rec;else d.recs.push(rec)};
+ const up=(id,rec)=>{const i=d.recs.findIndex(r=>r.id===id);if(!rec){if(i>=0){d.recs.splice(i,1);kill(td+'|'+id)}return}rec.id=id;rec.time=i>=0?d.recs[i].time:now();if(i>=0&&d.recs[i].media)rec.media=d.recs[i].media;if(i>=0)d.recs[i]=rec;else d.recs.push(rec)};
  up(`b:${b.id}:r`,st?{kind:'Блок',obj:b.name,act:'Разбивка',hf:null,hp:null,vol:null,tot:S.N,cnt:st,left:S.left,note:'по проекту из файла'}:null);
  if(ch.length){let ok=0,pb=0,nb=0,mx=0,mn=0;for(const h of ch){const dd=Number.isFinite(h.d)?b.f[h.n].fd-h.d:0;if(dd>dtol+1e-9){pb++;mx=Math.max(mx,dd)}else if(dd<-dtol-1e-9){nb++;mn=Math.min(mn,dd)}else ok++}
   up(`b:${b.id}:g`,{kind:'Блок',obj:b.name,act:'Глубины',hf:null,hp:null,vol:null,note:`Проверено ${ch.length} скв.: в допуске ${ok}, перебур ${pb}${pb?` (до ${sg(mx)} м)`:''}, недобур ${nb}${nb?` (до ${sg(mn)} м)`:''}`})}
@@ -706,7 +710,7 @@ function startImport(ents,fname){if(!ents.length){msg('В файле не най
 for(const i of['im_no','im_dp','im_in'])$(i).addEventListener('change',impPreview);$('im_pt').addEventListener('change',()=>{fillIn();impPreview()});$('im_ct').addEventListener('change',()=>{fillIn();impPreview()});
 $('im_cancel').addEventListener('click',()=>{IMP=null;bview='list';renderBlk()});
 $('im_save').addEventListener('click',()=>{const B=IMP?.B;if(!B||!B.holes.length)return;const name=$('im_name').value.trim()||'Блок';
- const b={id:uid(),name,date:ds(new Date()),sp:+B.sp.toFixed(3),holes:B.holes,poly:B.poly,f:{}};blocks.unshift(b);saveB();IMP=null;curB=b.id;bview='view';bmode='r';zoom=1;renderBlk();scrollTo(0,0);msg(`Блок сохранён: ${b.holes.length} скважин`)});
+ const b={id:uid(),name,date:ds(new Date()),sp:+B.sp.toFixed(3),holes:B.holes,poly:B.poly,f:{},upd:new Date().toISOString()};blocks.unshift(b);saveB();IMP=null;curB=b.id;bview='view';bmode='r';zoom=1;renderBlk();scrollTo(0,0);msg(`Блок сохранён: ${b.holes.length} скважин`)});
 async function readDWG(buf){throw new Error('dwg')}
 $('bl_file').addEventListener('change',async()=>{const fl=$('bl_file').files[0];$('bl_file').value='';if(!fl)return;
  const buf=await fl.arrayBuffer(),u8=new Uint8Array(buf,0,6),sig=String.fromCharCode(...u8);
@@ -774,7 +778,7 @@ $('bv_bulk').addEventListener('click',e=>{const b=cb();if(!b)return;
 $('bv_tf').addEventListener('click',e=>{const x=e.target.closest('[data-tf]');if(x){tfil=x.dataset.tf;renderBlk()}});
 $('bv_tab').addEventListener('click',e=>{const r=e.target.closest('[data-row]');if(r){selHole(r.dataset.row,false);$('bv_svg').scrollIntoView({block:'center'})}});
 $('bv_tol').addEventListener('change',()=>{const v=num($('bv_tol').value);if(Number.isFinite(v)&&v>=0&&v<10){dtol=v;localStorage.setItem('mk.dtol',String(v));for(const b of blocks)if(Object.values(b.f).some(f=>f.fdt===ds(new Date())))syncDay(b);renderBlk()}else{msg('Допуск — число, напр. 0,3');$('bv_tol').value=fm(dtol,2)}});
-$('bv_del').addEventListener('click',()=>{const b=cb();if(!b||!confirm(`Удалить блок «${b.name}» со всеми отметками?`))return;blocks=blocks.filter(x=>x!==b);saveB();bview='list';renderBlk();msg('Блок удалён')});
+$('bv_del').addEventListener('click',()=>{const b=cb();if(!b||!confirm(`Удалить блок «${b.name}» со всеми отметками?`))return;blocks=blocks.filter(x=>x!==b);kill('b|'+b.id);saveB();bview='list';renderBlk();msg('Блок удалён')});
 function blkText(b){const S=bst(b),L=[`Блок ${b.name}`,`Скважин по проекту: ${S.N}`,`Разбито: ${S.s}, осталось: ${S.left}`,`Проверено глубин: ${S.c} из ${S.N}`];
  if(S.c){L.push(`  в допуске (±${fm(dtol,2)} м): ${S.ok}`,`  перебур: ${S.pb}${S.pb?` (макс. ${sg(S.mx)} м)`:''}`,`  недобур: ${S.nb}${S.nb?` (макс. ${sg(S.mn)} м)`:''}`)}
  const dev=c=>b.holes.filter(h=>hcls(b,h)===c).map(h=>`№${h.n} ${sg(b.f[h.n].fd-h.d)}`);
@@ -852,11 +856,11 @@ async function blankOut(kind){const r=ensureNum(ibD,ibR);if(!r)return;const cv=a
 $('ib_pdf').addEventListener('click',()=>blankOut('pdf'));$('ib_jpg').addEventListener('click',()=>blankOut('img'));
 /* settings */
 function fillProf(){const P=prof();$('pf_org').value=P.org||'';$('pf_site').value=P.site||'';$('pf_pos').value=P.pos||'';$('pf_fio').value=P.fio||'';const sg_=localStorage.getItem(SIG);$('pf_sigimg').src=sg_||'';$('pf_sigimg').hidden=!sg_;$('pf_signo').hidden=!!sg_}
-for(const k of['org','site','pos','fio'])$('pf_'+k).addEventListener('change',()=>{const P=prof();P[k]=$('pf_'+k).value.trim();localStorage.setItem(PROF,JSON.stringify(P));msg('Сохранено')});
+for(const k of['org','site','pos','fio'])$('pf_'+k).addEventListener('change',()=>{const P=prof();P[k]=$('pf_'+k).value.trim();localStorage.setItem(PROF,JSON.stringify(P));dirty();msg('Сохранено')});
 let pfPad=null;
 $('pf_sign').addEventListener('click',()=>{$('pf_padw').hidden=false;if(!pfPad)pfPad=sigPad($('pf_pad'));pfPad.fit()});
 $('pf_clr').addEventListener('click',()=>pfPad&&pfPad.clear());
-$('pf_ok').addEventListener('click',()=>{const s=pfPad&&pfPad.data();if(!s){msg('Распишитесь в рамке пальцем');return}localStorage.setItem(SIG,s);$('pf_padw').hidden=true;fillProf();msg('Подпись маркшейдера сохранена')});
+$('pf_ok').addEventListener('click',()=>{const s=pfPad&&pfPad.data();if(!s){msg('Распишитесь в рамке пальцем');return}localStorage.setItem(SIG,s);dirty();$('pf_padw').hidden=true;fillProf();msg('Подпись маркшейдера сохранена')});
 fillProf();
 
 /* ---------- photo & video (IndexedDB) ---------- */
@@ -930,15 +934,16 @@ $('mzip').addEventListener('click',async()=>{const R=repData(),items=[];for(cons
 async function importZip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let p=0,n=0;const known=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])known.set(m.id,m);for(const e of diary)for(const m of e.media||[])known.set(m.id,m);
  while(p+30<=buf.byteLength&&dv.getUint32(p,true)===0x04034b50){const sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),xl=dv.getUint16(p+28,true),name=dec.decode(u8.subarray(p+30,p+30+nl)),st=p+30+nl+xl,data=u8.slice(st,st+sz);p=st+sz;
   const id=(name.match(/_([a-z0-9]+)\.(jpg|jpeg|mp4|mov|m4v|webm)$/i)||[])[1],m=id&&known.get(id);if(!m)continue;if(await mget(id).catch(()=>null))continue;
-  const isV=m.t==='v',type=isV?(/\.mov$/i.test(name)?'video/quicktime':/\.webm$/i.test(name)?'video/webm':'video/mp4'):'image/jpeg',file=new File([data],name,{type});let thumb;
-  try{if(isV){const f=await videoFrame(file);thumb=await canvasBlob(f.cv||playIcon(),0.7)}else{const im=await loadImage(file);thumb=await canvasBlob(drawScaled(im,im.naturalWidth,im.naturalHeight,360),0.7)}}catch(e){thumb=await canvasBlob(playIcon(),0.7)}
-  await mput({id,t:m.t,blob:file,type,thumb,size:data.length,dur:m.dur});thumbURL.delete(id);n++}
+  await storeMedia(id,m,data,name);n++}
  return n}
+async function storeMedia(id,m,data,name){const isV=m.t==='v',type=isV?(/\.mov$/i.test(name)?'video/quicktime':/\.webm$/i.test(name)?'video/webm':'video/mp4'):'image/jpeg',file=new File([data],name,{type});let thumb;
+ try{if(isV){const f=await videoFrame(file);thumb=await canvasBlob(f.cv||playIcon(),0.7)}else{const im=await loadImage(file);thumb=await canvasBlob(drawScaled(im,im.naturalWidth,im.naturalHeight,360),0.7)}}catch(e){thumb=await canvasBlob(playIcon(),0.7)}
+ await mput({id,t:m.t,blob:file,type,thumb,size:file.size,dur:m.dur});thumbURL.delete(id)}
 async function storageNote(){try{const e=await navigator.storage.estimate();const mb=x=>Math.round(x/1048576);$('snote').textContent=`Занято в телефоне: ${mb(e.usage||0)} МБ${e.quota?` из ~${mb(e.quota)} МБ`:''}`}catch(e){}}
 
 /* ---------- личный дневник ---------- */
 const DK='mk.diary';let diary=[];try{diary=JSON.parse(localStorage.getItem(DK)||'[]')}catch(e){diary=[]}
-function saveDiary(){try{localStorage.setItem(DK,JSON.stringify(diary))}catch(e){msg('Память телефона заполнена')}}
+function saveDiary(){try{localStorage.setItem(DK,JSON.stringify(diary))}catch(e){msg('Память телефона заполнена')}dirty()}
 const MONS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const yearsAgo=n=>n===1?'Год назад':`${n} ${plural(n,'год','года','лет')} назад`;
 let dYear='all';
@@ -973,7 +978,7 @@ $('d_save').addEventListener('click',async()=>{const title=$('d_title').value.tr
  let media;try{media=await dEd.commit()}catch(e){msg('Не удалось сохранить фото: память телефона заполнена?');return}
  const old=dEdit?diary.find(x=>x.id===dEdit):null,e={id:old?.id||uid(),date:$('d_date').value||ds(new Date()),time:old?.time||now(),title,text,media,upd:new Date().toISOString()};
  if(old)diary[diary.indexOf(old)]=e;else diary.push(e);saveDiary();closeDSheet();renderDiary();msg(old?'Сохранено':'Момент сохранён')});
-$('d_del').addEventListener('click',()=>{const i=diary.findIndex(x=>x.id===dEdit);if(i<0)return;if(!confirm('Удалить это воспоминание вместе с фото и видео?'))return;const[e]=diary.splice(i,1);saveDiary();closeDSheet();renderDiary();msg('Удалено',()=>{diary.splice(i,0,e);saveDiary();renderDiary()});setTimeout(mediaGC,9000)});
+$('d_del').addEventListener('click',()=>{const i=diary.findIndex(x=>x.id===dEdit);if(i<0)return;if(!confirm('Удалить это воспоминание вместе с фото и видео?'))return;const[e]=diary.splice(i,1);kill('d|'+e.id);saveDiary();closeDSheet();renderDiary();msg('Удалено',()=>{e.upd=new Date().toISOString();diary.splice(i,0,e);saveDiary();renderDiary()});setTimeout(mediaGC,9000)});
 /* zip of the whole diary: text + photos + videos */
 $('d_zip').addEventListener('click',async()=>{if(!diary.length){msg('Дневник пока пуст');return}msg('Собираю дневник…');
  const L=diary.slice().sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))),files=[],txt=['ДНЕВНИК',''];
@@ -982,11 +987,99 @@ $('d_zip').addEventListener('click',async()=>{if(!diary.length){msg('Дневн�
  files.unshift({name:'dnevnik/dnevnik.txt',data:txt.join('\r\n')});
  await give(zip(files),`dnevnik_${ds(new Date())}.zip`,'Дневник')});
 
+/* ---------- облако: Google Drive ---------- */
+const GCID='';
+const GK='mk.g',TB='mk.tomb',FOLD='Журнал маркшейдера',DAPI='https://www.googleapis.com/drive/v3/files',UAPI='https://www.googleapis.com/upload/drive/v3/files';
+var G;try{G=JSON.parse(localStorage.getItem(GK)||'{}')}catch(e){G={}}
+let tomb={};try{tomb=JSON.parse(localStorage.getItem(TB)||'{}')}catch(e){tomb={}}
+let gBusy=false,gTimer=0,gVer=0,gJust=false;
+const gsave=()=>localStorage.setItem(GK,JSON.stringify(G));
+const gTok=()=>!!(G.tok&&G.exp>Date.now()+60e3);
+function kill(key){tomb[key]=new Date().toISOString();localStorage.setItem(TB,JSON.stringify(tomb))}
+function dirty(){if(!G||!G.on)return;gVer++;G.dirty=1;gsave();gPill();clearTimeout(gTimer);if(gTok())gTimer=setTimeout(()=>gSync(),15000)}
+function gLogin(silent){if(!GCID){msg('Вход через Google ещё не настроен');return}if(!navigator.onLine){msg('Нет интернета');return}
+ const st=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mk.gst',st+'|'+(location.hash.slice(1)||'day'));
+ const p=new URLSearchParams({client_id:GCID,redirect_uri:location.origin+location.pathname,response_type:'token',scope:'https://www.googleapis.com/auth/drive.file',include_granted_scopes:'true',state:st});
+ if(silent)p.set('prompt','none');if(G.email)p.set('login_hint',G.email);
+ location.href='https://accounts.google.com/o/oauth2/v2/auth?'+p}
+/* answer from Google comes back in the address: #access_token=… */
+(function(){const h=location.hash.slice(1);if(!/(^|&)(access_token|error)=/.test(h))return;const p=new URLSearchParams(h),[st,tb]=(localStorage.getItem('mk.gst')||'').split('|');localStorage.removeItem('mk.gst');
+ history.replaceState(null,'',location.pathname+location.search+'#'+(tb||'rep'));if(!st||p.get('state')!==st)return;
+ if(p.get('access_token')){if(!/drive\.file/.test(p.get('scope')||'drive.file')){G.err='scope';gsave();setTimeout(()=>msg('Нужно разрешить доступ к Google Диску — войдите ещё раз и поставьте галочку'),500);return}
+  const first=!G.on;G.tok=p.get('access_token');G.exp=Date.now()+(+p.get('expires_in')||3600)*1000;G.on=true;G.err='';if(first)G.dirty=1;gsave();gJust=first?'first':'again'}
+ else{G.err=p.get('error')==='access_denied'?'denied':'auth';gsave()}})();
+async function gf(url,o={}){if(!gTok())throw new Error('auth');o.headers=Object.assign({Authorization:'Bearer '+G.tok},o.headers||{});const r=await fetch(url,o);
+ if(r.status===401){G.tok='';gsave();throw new Error('auth')}if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error('http '+r.status+' '+t.slice(0,300));e.status=r.status;if(r.status===403&&/storageQuota|quotaExceeded/i.test(t))e.quota=1;throw e}return r}
+async function gFolder(){if(G.fid){try{const r=await (await gf(`${DAPI}/${G.fid}?fields=id,trashed`)).json();if(!r.trashed)return G.fid}catch(e){if(e.message==='auth')throw e}}
+ const q=encodeURIComponent(`name='${FOLD}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);const r=await (await gf(`${DAPI}?q=${q}&fields=files(id)&orderBy=createdTime`)).json();
+ if(r.files&&r.files[0])G.fid=r.files[0].id;else G.fid=(await (await gf(DAPI+'?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FOLD,mimeType:'application/vnd.google-apps.folder'})})).json()).id;gsave();return G.fid}
+async function gList(fid){const out=[];let pt='';do{const q=encodeURIComponent(`'${fid}' in parents and trashed=false`);const r=await (await gf(`${DAPI}?q=${q}&fields=nextPageToken,files(id,name,size,createdTime)&pageSize=1000${pt?'&pageToken='+pt:''}`)).json();out.push(...(r.files||[]));pt=r.nextPageToken||''}while(pt);return out}
+async function gUp(fid,name,blob,type,id){const meta=id?{}:{name,parents:[fid]},u=`${UAPI}${id?'/'+id:''}`,method=id?'PATCH':'POST';
+ if(blob.size<=5*1024*1024){const b='mk'+uid()+uid();const body=new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${type}\r\n\r\n`,blob,`\r\n--${b}--`]);
+  return (await gf(`${u}?uploadType=multipart&fields=id`,{method,headers:{'Content-Type':'multipart/related; boundary='+b},body})).json()}
+ const r=await gf(`${u}?uploadType=resumable&fields=id`,{method,headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':type,'X-Upload-Content-Length':String(blob.size)},body:JSON.stringify(meta)});
+ const loc=r.headers.get('Location');if(!loc)throw new Error('no upload url');const r2=await fetch(loc,{method:'PUT',headers:{'Content-Type':type},body:blob});if(!r2.ok)throw new Error('upload '+r2.status);return r2.json()}
+function cloudDoc(){return{app:'mk-journal',v:3,saved:new Date().toISOString(),days,blocks,diary,prof:prof(),sig:localStorage.getItem(SIG)||'',tomb}}
+/* merge what is in the cloud with what is in this phone */
+function mergeAll(R){const T=Object.assign({},R.tomb||{});for(const[k,v]of Object.entries(tomb))if(!T[k]||v>T[k])T[k]=v;
+ const live=(k,u)=>{if(!T[k])return true;if(T[k]>(u||''))return false;delete T[k];return true};
+ for(const[date,rd]of Object.entries(R.days||{})){if(!/^\d{4}-\d\d-\d\d$/.test(date)||!rd)continue;const ld=days[date];if(!ld){days[date]=rd;continue}
+  const lw=(ld.upd||'')>=(rd.upd||''),W=lw?ld:rd,L=lw?rd:ld,nd=Object.assign({},W);
+  for(const key of['recs','tasks']){const out=[],ids=new Set();for(const x of W[key]||[])if(x&&x.id&&live(`${date}|${x.id}`,W.upd)){out.push(x);ids.add(x.id)}for(const x of L[key]||[])if(x&&x.id&&!ids.has(x.id)&&live(`${date}|${x.id}`,L.upd)){out.push(x);ids.add(x.id)}nd[key]=out}
+  nd.recs.sort((a,b)=>(a.time||'').localeCompare(b.time||''));days[date]=nd}
+ for(const[date,d]of Object.entries(days))for(const key of['recs','tasks'])if(d[key])d[key]=d[key].filter(x=>live(`${date}|${x.id}`,d.upd));
+ const mergeList=(A,B,pre)=>{const m=new Map();for(const x of A||[])if(x&&x.id)m.set(x.id,x);for(const x of B||[]){if(!x||!x.id)continue;const o=m.get(x.id);if(!o||(x.upd||'')>(o.upd||''))m.set(x.id,x)}return[...m.values()].filter(x=>live(pre+x.id,x.upd))};
+ blocks=mergeList(blocks,(R.blocks||[]).filter(b=>b&&Array.isArray(b.holes)),'b|').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ diary=mergeList(diary,R.diary,'d|');
+ const cut=new Date(Date.now()-400*864e5).toISOString();for(const k of Object.keys(T))if(T[k]<cut)delete T[k];tomb=T;
+ if(R.prof&&Object.values(R.prof).some(Boolean)&&!Object.values(prof()).some(Boolean)){localStorage.setItem(PROF,JSON.stringify(R.prof))}
+ if(R.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,R.sig);
+ try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(BK,JSON.stringify(blocks));localStorage.setItem(DK,JSON.stringify(diary));localStorage.setItem(TB,JSON.stringify(tomb))}catch(e){msg('Память телефона заполнена')}
+ fillProf()}
+function mediaInfo(){const m=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const x of r.media||[])m.set(x.id,x);for(const e of diary)for(const x of e.media||[])m.set(x.id,x);return m}
+async function gSync(manual){if(!G.on)return;if(gBusy){if(manual)msg('Синхронизация уже идёт');return}
+ if(!navigator.onLine){G.err='net';gsave();gPill();if(manual)msg('Нет интернета — синхронизирую, когда появится');return}
+ if(!gTok()){if(manual)gLogin(false);else gPill();return}
+ gBusy=true;clearTimeout(gTimer);G.err='';gPill('Синхронизация…');let got=0,sent=0;
+ try{const fid=await gFolder(),files=await gList(fid),jf=files.find(f=>f.name==='journal.json');
+  if(jf){const R=await (await gf(`${DAPI}/${jf.id}?alt=media`)).json().catch(()=>null);if(R&&R.app==='mk-journal'){mergeAll(R);render()}}
+  const used=usedMedia(),rm=new Map();for(const f of files){const m=f.name.match(/^([a-z0-9]+)\.(jpg|jpeg|mp4|mov|m4v|webm)$/i);if(m)rm.set(m[1],f)}
+  const loc=new Set(await mkeys().catch(()=>[])),up=[...used].filter(id=>loc.has(id)&&!rm.has(id)),down=[...used].filter(id=>!loc.has(id)&&rm.has(id)),info=mediaInfo();
+  for(const id of up){gPill(`Выгрузка ${sent+1}/${up.length}`);const o=await mget(id).catch(()=>null);if(!o)continue;const f=await gUp(fid,`${id}.${extOf(o)}`,o.blob,o.type||'application/octet-stream');rm.set(id,{id:f.id,name:`${id}.${extOf(o)}`});sent++}
+  for(const id of down){gPill(`Загрузка ${got+1}/${down.length}`);const f=rm.get(id),blob=await (await gf(`${DAPI}/${f.id}?alt=media`)).blob();await storeMedia(id,info.get(id)||{t:/\.(mp4|mov|m4v|webm)$/i.test(f.name)?'v':'i'},blob,f.name);got++}
+  const v=gVer;await gUp(fid,'journal.json',new Blob([JSON.stringify(cloudDoc())],{type:'application/json'}),'application/json',jf&&jf.id);
+  const old=Date.now()-864e5;for(const[id,f]of rm)if(!used.has(id)&&f.createdTime&&new Date(f.createdTime).getTime()<old)await gf(`${DAPI}/${f.id}`,{method:'DELETE'}).catch(()=>{});
+  if(!G.email){try{G.email=(await (await gf('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).json()).user.emailAddress||''}catch(e){}}
+  if(gVer===v)G.dirty=0;else gTimer=setTimeout(()=>gSync(),15000);G.last=new Date().toISOString();G.err='';
+  if(manual||gJust==='first')msg(got?`Синхронизировано. Загружено фото и видео: ${got}`:'Синхронизировано с Google Диском');gJust=false}
+ catch(e){console.warn('sync',e);G.err=e.message==='auth'?'auth':e.quota?'quota':navigator.onLine?'fail':'net';if(manual)msg(G.err==='auth'?'Нужно войти в Google ещё раз':G.err==='quota'?'Google Диск заполнен':'Не удалось синхронизировать, попробую позже')}
+ finally{gBusy=false;gsave();gPill();if(got)render()}}
+function gPill(busy){if(!G||!G.on)return false;const s=$('sync'),t=s.querySelector('span');
+ if(busy){s.className='ok busy';t.textContent='☁ '+busy}
+ else if(G.err==='auth'||G.err==='denied'||G.err==='scope'||(!gTok()&&G.dirty)){s.className='warn';t.textContent='☁ Войти'}
+ else if(G.err==='quota'){s.className='warn';t.textContent='☁ Диск полон'}
+ else if(G.err&&G.dirty){s.className='warn';t.textContent='☁ Не отправлено'}
+ else if(G.dirty){s.className='ok wait';t.textContent='☁ Ожидает'}
+ else{s.className='ok';t.textContent='☁ '+(G.last?gWhen(G.last):'Облако')}
+ gPanel();return true}
+function gWhen(iso){const d=new Date(iso),td=ds(new Date());return ds(d)===td?pad(d.getHours())+':'+pad(d.getMinutes()):hum(ds(d))}
+function gPanel(){const st=$('g_st');if(!st)return;const on=G&&G.on;$('g_in').hidden=on&&gTok()&&G.err!=='auth';$('g_in').textContent=on?'Войти ещё раз':'Войти через Google';$('g_now').hidden=$('g_out').hidden=!on;
+ st.textContent=!on?'Облако выключено':gBusy?'Идёт синхронизация…':G.err==='quota'?'Google Диск заполнен — освободите место':G.err==='auth'||G.err==='scope'?'Нужно войти ещё раз':G.err==='denied'?'Вход отменён':G.dirty?'Есть изменения, ещё не отправленные в облако':G.last?`Синхронизировано: ${gWhen(G.last)}`:'Подключено';
+ $('g_acc').textContent=on&&G.email?'Аккаунт: '+G.email:''}
+$('sync').addEventListener('click',()=>{if(G.on)gSync(true);else{location.hash='#rep';setTimeout(()=>$('gpan').scrollIntoView({block:'center'}),60)}});
+$('g_in').addEventListener('click',()=>gLogin(false));
+$('g_now').addEventListener('click',()=>gSync(true));
+$('g_out').addEventListener('click',()=>{if(!confirm('Отключить облако на этом телефоне? Данные в телефоне и в Google Диске останутся.'))return;const t=G.tok;if(t)fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t),{method:'POST'}).catch(()=>{});G={fid:G.fid};gsave();syncNote();gPanel();msg('Облако отключено')});
+addEventListener('online',()=>{if(G.on&&(G.dirty||G.err))gSync()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G.on&&gTok()&&(G.dirty||!G.last||Date.now()-new Date(G.last)>5*60e3))gSync()});
+function gBoot(){gPanel();if(!G.on)return;gPill();
+ if(gTok()){setTimeout(()=>gSync(),gJust?300:1500);return}
+ if(GCID&&navigator.onLine&&G.err!=='denied'&&Date.now()-(G.sil||0)>30*60e3){G.sil=Date.now();gsave();gLogin(true)}}
 /* ---------- routing ---------- */
 function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else renderRep();if(!$('sheet').hidden)recent()}
 function route(){const h=location.hash.slice(1);tab=['day','obj','blk','rep','diary'].includes(h)?h:'day';document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
 addEventListener('hashchange',route);
-route();syncNote();
+route();syncNote();gBoot();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(!standalone&&/iPhone|iPad/.test(navigator.userAgent)&&!localStorage.getItem('mk.inst'))$('inst').hidden=false;
 $('instx').addEventListener('click',()=>{$('inst').hidden=true;localStorage.setItem('mk.inst','1')});
