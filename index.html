@@ -1068,7 +1068,7 @@ $('d_zip').addEventListener('click',async()=>{if(!diary.length){msg('Дневн�
  await give(zip(files),`dnevnik_${ds(new Date())}.zip`,'Дневник')});
 
 /* ---------- облако: Google Drive ---------- */
-const GCID='';
+const GCID='995512899136-id28eclohb52l1ghrsndp6rrs2h1jl18.apps.googleusercontent.com';
 const GK='mk.g',TB='mk.tomb',FOLD='Журнал маркшейдера',DAPI='https://www.googleapis.com/drive/v3/files',UAPI='https://www.googleapis.com/upload/drive/v3/files';
 var G;try{G=JSON.parse(localStorage.getItem(GK)||'{}')}catch(e){G={}}
 let tomb={};try{tomb=JSON.parse(localStorage.getItem(TB)||'{}')}catch(e){tomb={}}
