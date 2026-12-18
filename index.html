@@ -395,6 +395,10 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 .znote{border-left:4px solid #d9a400;background:var(--card);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0 0;font-size:14px}.znote.mu{border-color:var(--line)}
 .zpv{background:var(--fill);border-radius:14px;overflow:hidden;position:relative}
 .zpage{width:794px;min-height:1000px;background:#fff;color:#000;padding:38px 57px 76px 113px;transform-origin:0 0;position:absolute;left:0;top:0}
+.auto{background:linear-gradient(135deg,rgba(239,106,18,.10),rgba(139,92,246,.10));border-radius:14px;padding:10px 10px 8px;margin:0 0 8px}
+.auto>span{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 2px 8px}
+.auto .chip{background:var(--card)!important;font-size:14px;min-height:36px;white-space:nowrap}.auto .chip.best{box-shadow:inset 0 0 0 2px var(--acc)!important;color:var(--acc);font-weight:600}
+.toind{margin-left:8px;border:0;border-radius:99px;background:var(--acc);color:#fff;font:600 13px var(--f);padding:6px 12px;cursor:pointer;vertical-align:middle}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -461,6 +465,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
    <button class="lnk" id="bv_back" style="margin-top:8px">‹ Все блоки</button>
    <h2 style="margin-top:0" id="bv_name"></h2>
    <div class="kp" id="bv_kp" style="margin-top:0"></div>
+   <button class="btn line" id="bv_ind" style="width:100%;margin-top:10px">📝 Выдать указание по блоку</button>
    <div class="seg" id="bv_mode" style="margin-top:14px"><button data-m="r">Разбивка</button><button data-m="d">Глубина</button></div>
    <div class="rzq" id="rzq"><label for="rz_n">Разбито всего</label><div class="rzr"><button type="button" class="rzb" id="rz_m" aria-label="Минус">−</button><input id="rz_n" inputmode="numeric" autocomplete="off"><button type="button" class="rzb" id="rz_p" aria-label="Плюс">+</button><span class="rzof" id="rz_of"></span></div><button class="btn red" id="rz_ok">Сохранить</button><p id="rz_hint">Впишите общее число разбитых скважин — отмечать каждую не нужно.</p></div>
    <div class="mapw"><div class="svgw" id="bv_svg"></div><div class="zoom"><button id="bv_zm" aria-label="Уменьшить">−</button><button id="bv_zp" aria-label="Увеличить">+</button></div></div>
@@ -573,7 +578,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
     <a href="#set-sig" class="row"><span class="ico" style="--c1:#a855f7;--c2:#6366f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-1 4-4 6-4s1.5 3 4 3 3-3 6-3"/><path d="M14.5 4.5l3 3L9 16l-4 1 1-4z"/></svg></span><span class="rt">Подпись маркшейдера<small id="st_sig">Не сохранена</small></span><img id="st_sigimg" class="sigmini" alt="" hidden><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
    <p class="glab">Телефон</p>
    <div class="grp"><a href="#set-data" class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span class="rt">Копия и память<small id="st_data">…</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a>
-    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 14 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <a href="#set-about" class="row"><span class="ico" style="--c1:#8e8e93;--c2:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="rt">О журнале<small>Версия 15 · установка на iPhone</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></a></div>
   </div>
 
   <div class="sv" data-sv="cloud" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
@@ -618,7 +623,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 14</p></div>
+   <div class="about"><img src="icon-512.png" alt=""><h2>Журнал маркшейдера</h2><p>Версия 15</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -661,6 +666,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   </div>
   <div id="s_dlt"></div>
   <label class="lb" for="s_note" id="s_notel">Примечание</label>
+  <div class="auto" id="s_auto" hidden><span>✨ Готовые тексты — нажмите, чтобы вставить</span><div class="chips sx" id="s_autoc"></div></div>
   <textarea id="s_note" rows="2" placeholder="напр. подошва ровная"></textarea>
   <span class="lb">Фото и видео <span id="s_mcount"></span></span>
   <div class="mgrid" id="s_media"></div>
@@ -794,7 +800,7 @@ let sSt='',sK=KINDS[0],sA=ACTS[0],sEdit=null,sDate=null,hpAuto=false,lastFocus=n
 $('s_kinds').innerHTML=KINDS.map(k=>`<button type="button" class="chip kd" data-k="${k}" style="--k:${kc(k)[0]}">${k}</button>`).join('');
 $('s_acts').innerHTML=ACTS.map(a=>`<button type="button" class="chip" data-a="${a}">${a}</button>`).join('');
 function pressK(){document.querySelectorAll('#s_kinds .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sK));recent()}
-function pressA(){document.querySelectorAll('#s_acts .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===sA));const i=sA===IND,z=sA==='Разбивка';$('s_rz').hidden=!z;$('s_marks').hidden=z;$('s_dlt').hidden=z;if(z)fillRz();$('s_ind').hidden=!i;$('s_hf').closest('div').hidden=i;$('s_notel').textContent=i?'Текст указания':'Примечание';$('s_note').placeholder=i?'напр. Отработать забой до отм. 540,00, не допускать перебора':'напр. подошва ровная';$('s_note').rows=i?4:2;if(i)tos()}
+function pressA(){document.querySelectorAll('#s_acts .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===sA));const i=sA===IND,z=sA==='Разбивка';$('s_rz').hidden=!z;$('s_marks').hidden=z;$('s_dlt').hidden=z;if(z)fillRz();$('s_ind').hidden=!i;$('s_hf').closest('div').hidden=i;$('s_notel').textContent=i?'Текст указания':'Примечание';$('s_note').placeholder=i?'напр. Отработать забой до отм. 540,00, не допускать перебора':'напр. подошва ровная';$('s_note').rows=i?6:2;if(i)tos();renderAuto()}
 function pressS(){$('s_st').innerHTML=STS.map(([v,n])=>`<button type="button" class="chip" data-s="${v}" aria-pressed="${sSt===v}">${n}</button>`).join('')}
 function tos(){const seen=new Set(),out=[];for(const r of allRecs().reverse())if(r.act===IND&&r.to&&!seen.has(r.to.toLowerCase())){seen.add(r.to.toLowerCase());out.push(r.to)}for(const t of TO_DEF)if(!seen.has(t.toLowerCase()))out.push(t);$('s_tos').innerHTML=out.slice(0,10).map(t=>`<button type="button" class="chip obj" data-to="${esc(t)}">${esc(t)}</button>`).join('')}
 let leftMan=false,totAuto=false;
@@ -812,17 +818,17 @@ $('s_kinds').addEventListener('click',e=>{const b=e.target.closest('[data-k]');i
 $('s_acts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){sA=b.dataset.a;pressA();$('s_blank').hidden=!(sEdit&&sA===IND);$('s_title').textContent=sA===IND?(sEdit?'Изменить указание':'Новое указание'):sEdit?'Изменить запись':'Новая запись'}});
 $('s_recent').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){$('s_obj').value=b.dataset.o;fillHp();if(sA==='Разбивка'){fillRz();$('s_cnt').focus()}else $('s_hf').focus()}});
 function fillHp(){const o=$('s_obj').value.trim().toLowerCase();if(!o||($('s_hp').value&&!hpAuto))return delta();const r=allRecs().filter(x=>(x.obj||'').trim().toLowerCase()===o&&Number.isFinite(x.hp)).pop();if(r){$('s_hp').value=fm(r.hp);hpAuto=true}else if(hpAuto){$('s_hp').value='';hpAuto=false}delta()}
-function delta(){const f=num($('s_hf').value),p=num($('s_hp').value),el=$('s_dlt');if(Number.isFinite(f)&&Number.isFinite(p)){const d=f-p;el.textContent=`Отклонение от проекта: ${sg(d)} м`;el.style.color=Math.abs(d)>TOL?'var(--red)':'var(--mut)'}else el.textContent=hpAuto&&$('s_hp').value?'Проектная отметка взята из прошлой записи':''}
+function delta(){const f=num($('s_hf').value),p=num($('s_hp').value),el=$('s_dlt');if(Number.isFinite(f)&&Number.isFinite(p)){const d=f-p;el.innerHTML=`Отклонение от проекта: ${sg(d)} м`+(Math.abs(d)>TOL&&sA!==IND?' <button type="button" class="toind" id="s_toind">📝 Выдать указание</button>':'');el.style.color=Math.abs(d)>TOL?'var(--red)':'var(--mut)'}else el.textContent=hpAuto&&$('s_hp').value?'Проектная отметка взята из прошлой записи':''}
 $('s_obj').addEventListener('change',fillHp);$('s_obj').addEventListener('blur',fillHp);$('s_obj').addEventListener('input',()=>{if(sA==='Разбивка')fillRz()});
 $('s_hf').addEventListener('input',delta);$('s_hp').addEventListener('input',()=>{hpAuto=false;delta()});
-function openSheet(ed){lastFocus=document.activeElement;mediaReset([]);sEdit=null;sDate=tab==='day'?cur:ds(new Date());hpAuto=false;
+function openSheet(ed){lastFocus=document.activeElement;autoCtx={hf:ed&&ed.hf};autoLast='';mediaReset([]);sEdit=null;sDate=tab==='day'?cur:ds(new Date());hpAuto=false;
  for(const i of['s_obj','s_hf','s_hp','s_note','s_tm','s_vol','s_to','s_due','s_tot','s_cnt','s_left'])$(i).value='';sSt='';leftMan=false;totAuto=false;
  if(ed&&ed.id){const r=(days[ed.date]?.recs||[]).find(x=>x.id===ed.id);if(r){sEdit=r.id;sDate=ed.date;sK=normK(r.kind);sA=normA(r.act);$('s_obj').value=r.obj||'';$('s_hf').value=fm(r.hf);$('s_hp').value=fm(r.hp);$('s_note').value=r.note||'';$('s_tm').value=r.time||'';$('s_vol').value=Number.isFinite(r.vol)?r.vol:'';$('s_to').value=r.to||'';$('s_due').value=r.due||'';sSt=r.st||'';for(const k of['tot','cnt','left'])$('s_'+k).value=Number.isFinite(r[k])?r[k]:'';leftMan=Number.isFinite(r.left);mediaReset(r.media)}}
- else if(ed&&ed.act){sA=ed.act;sK='Другое'}
+ else if(ed&&ed.act){sA=ed.act;sK=ed.kind||'Другое';if(ed.obj)$('s_obj').value=ed.obj;if(Number.isFinite(ed.hp))$('s_hp').value=fm(ed.hp)}
  else if(sA===IND)sA=ACTS[0];
  else if(ed&&ed.obj){sK=ed.kind||sK;$('s_obj').value=ed.obj}
  $('s_blank').hidden=!(sEdit&&sA===IND);$('s_title').textContent=sA===IND?(sEdit?'Изменить указание':'Новое указание'):sEdit?'Изменить запись':sDate===ds(new Date())?'Новая запись':'Запись на '+hum(sDate);$('s_del').hidden=!sEdit;
- pressK();pressA();pressS();fillHp();$('sheet').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>(sA===IND?$('s_to'):$('s_obj').value?$('s_hf'):$('s_obj')).focus({preventScroll:true}),30)}
+ pressK();pressA();pressS();fillHp();$('sheet').hidden=false;document.body.style.overflow='hidden';renderAuto();if(ed&&ed.auto&&autoList.length){$('s_note').value=autoList[0][1];autoLast=autoList[0][1]}setTimeout(()=>(sA===IND?$('s_to'):$('s_obj').value?$('s_hf'):$('s_obj')).focus({preventScroll:true}),30)}
 function closeSheet(){$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
 $('fab').addEventListener('click',()=>tab==='diary'?openDSheet():tab==='scan'?$('k_cam').click():openSheet());$('s_close').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
@@ -1746,6 +1752,56 @@ $('z_docx').addEventListener('click',async()=>{
  await give(new Blob([z],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),`Dokladnaya${blk?'_blok_'+safeName(blk):''}_${st.date||today()}.docx`,'Докладная записка')});
 $('z_wa').addEventListener('click',async()=>{const t=waText();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Текст скопирован')}catch(e){msg('Не удалось отправить')}});
 }
+
+/* ---------- готовые тексты указаний ---------- */
+let autoCtx={},autoLast='';
+const KG={'Забой':'забоя','Уступ':'уступа','Отвал':'отвала','Блок':'блока','Склад':'склада','Дорога':'автодороги','Другое':'участка'};
+function autoWhere(k,obj){obj=String(obj||'').trim();const g=KG[k]||'участка';if(!obj)return g;const re=new RegExp('^'+k+'\\s*','i');const rest=obj.replace(re,'').trim();if(k==='Блок')return `блока ${rest||obj}`;return rest&&rest!==obj?`${g} ${rest}`:obj.toLowerCase().startsWith(g.slice(0,4))?obj:`${g} «${obj}»`}
+const holeList=a=>a.length>12?a.slice(0,12).join(', ')+` и ещё ${a.length-12}`:a.join(', ');
+function autoTexts(){const k=sK,obj=$('s_obj').value.trim(),G=autoWhere(k,obj),on=k==='Другое'?(obj?`участке «${obj}»`:'участке'):G;
+ let hp=num($('s_hp').value),hf=autoCtx.hf;const o=obj.toLowerCase();
+ if(o&&!Number.isFinite(hf)){const r=allRecs().filter(x=>x.id!==sEdit&&x.act!==IND&&(x.obj||'').trim().toLowerCase()===o&&Number.isFinite(x.hf)).pop();if(r){hf=r.hf;if(!Number.isFinite(hp)&&Number.isFinite(r.hp))hp=r.hp}}
+ const T=[],tl=fm(TOL,1);
+ if(Number.isFinite(hf)&&Number.isFinite(hp)){const d=hf-hp;
+  if(k==='Отвал'){if(d>TOL)T.push(['Отвал выше проекта',`Прекратить отсыпку ${G}. По результатам маркшейдерского замера фактическая отметка ${fm(hf)} м превышает проектную (${fm(hp)} м) на ${fm(d)} м. Произвести планировку яруса до проектной отметки.`]);
+   else if(d<-TOL)T.push(['Досыпать до проекта',`Произвести досыпку и планировку ${G} до проектной отметки ${fm(hp)} м. Фактическая отметка по замеру ${fm(hf)} м, недосыпка ${fm(-d)} м.`])}
+  else if(k==='Дорога'){if(Math.abs(d)>TOL)T.push(['Спланировать до отметки',`Произвести планировку ${G} до проектной отметки ${fm(hp)} м. Фактическая отметка по замеру ${fm(hf)} м, отклонение ${sg(d)} м.`])}
+  else{if(d>TOL)T.push(['Недобор — доработать',`Произвести доработку подошвы ${G} до проектной отметки ${fm(hp)} м. По результатам маркшейдерского замера фактическая отметка составляет ${fm(hf)} м, недобор ${fm(d)} м. После доработки предъявить участок для контрольного замера.`]);
+   else if(d<-TOL)T.push(['Перебор — подсыпать',`Прекратить углубку подошвы ${G}. По результатам маркшейдерского замера фактическая отметка ${fm(hf)} м ниже проектной (${fm(hp)} м) на ${fm(-d)} м. Перебор засыпать с уплотнением и спланировать до проектной отметки.`])}}
+ if(k==='Блок'){const b=blocks.find(x=>x.name.trim().toLowerCase()===o);
+  if(b){const S=bst(b),nb=[],pb=[];for(const h of[...b.holes].sort((a,c)=>ncmp(a.n,c.n))){const f=b.f[h.n]||{};if(!Number.isFinite(f.fd)||!Number.isFinite(h.d))continue;const dd=f.fd-h.d;if(dd<-dtol-1e-9)nb.push(h.n);else if(dd>dtol+1e-9)pb.push(h.n)}
+   if(S.c){let t=`По результатам маркшейдерского замера глубин скважин блока ${b.name} проверено ${S.c} из ${S.N} скважин.`;
+    if(nb.length)t+=` Добурить до проектной глубины ${nb.length>1?'скважины':'скважину'} № ${holeList(nb)} (недобур).`;
+    if(pb.length)t+=` В ${pb.length>1?'скважинах':'скважине'} № ${holeList(pb)} (перебур) произвести подсыпку буровой мелочью до проектной глубины.`;
+    t+=nb.length||pb.length?' Взрывание блока производить после устранения отклонений и повторного замера.':` Отклонений глубины сверх допуска ±${fm(dtol,2)} м не выявлено, блок к заряжанию готов.`;
+    T.push([nb.length||pb.length?'Недобур / перебур':'Глубины в допуске',t])}
+   if(S.left>0&&S.s>0)T.push(['Доразбить блок',`Разбивка блока ${b.name} выполнена на ${S.s} из ${S.N} скважин. Бурение вести только по разбитым точкам. Разбивку оставшихся ${S.left} ${plural(S.left,'скважины','скважин','скважин')} выполнить до начала их бурения.`])}
+  T.push(['Бурить по разбивке',`Бурение ${G} вести строго по разбитым точкам, не допуская смещения устьев скважин от проектного положения более 0,5 м и отклонения глубины более ${fm(dtol,2)} м.`]);
+  T.push(['Сохранить пикеты',`Обеспечить сохранность разбивочных знаков на ${G.replace(/^блока/,'блоке')}. Утраченные точки восстановить с участием маркшейдерской службы, бурение по ним до восстановления не производить.`])}
+ if(Number.isFinite(hp)&&!['Блок','Склад'].includes(k))T.push(['Вести до проектной отметки',k==='Отвал'?`Отсыпку ${G} вести до проектной отметки ${fm(hp)} м, не допуская превышения более ${tl} м.`:`Отработку ${G} вести до проектной отметки ${fm(hp)} м, не допуская переборов и недоборов более ${tl} м.`]);
+ if(k==='Забой'||k==='Уступ'){T.push(['Соблюдать паспорт',`Отработку ${G} вести в соответствии с паспортом: соблюдать проектную высоту уступа, угол откоса и ширину рабочей площадки. Не допускать образования козырьков и нависей.`]);
+  T.push(['Оставить берму',`При отработке ${G} оставить предохранительную берму проектной ширины. Отработку за пределы проектного контура не производить.`]);
+  T.push(['Зачистить подошву',`Произвести зачистку и планировку подошвы ${G} с уборкой навала горной массы.`])}
+ if(k==='Отвал'){T.push(['Вал безопасности',`Восстановить предохранительный вал по бровке ${G} высотой не менее половины диаметра колеса автосамосвала. Разгрузку производить только у вала.`]);
+  T.push(['Отсыпка по паспорту',`Отсыпку ${G} вести в границах паспорта отвала, соблюдая высоту яруса и уклон площадки в сторону от бровки не менее 3°.`])}
+ if(k==='Дорога')T.push(['Планировка дороги',`Произвести планировку ${G} с соблюдением проектной ширины проезжей части и продольного уклона. Восстановить предохранительный вал по бровке.`]);
+ if(k==='Склад')T.push(['Границы склада',`Складирование на ${G.replace(/^склада/,'складе')} вести в границах, указанных маркшейдерской службой. Высоту штабеля не превышать паспортную.`]);
+ T.push(['Приостановить работы',`Приостановить ведение горных работ в районе ${G} до устранения выявленных нарушений и согласования с маркшейдерской службой.`]);
+ T.push(['Предъявить на замер',`После выполнения работ предъявить ${k==='Блок'?'блок':'участок'} маркшейдерской службе для контрольного замера.`]);
+ return T}
+let autoList=[];
+function renderAuto(){const show=sA===IND&&!$('sheet').hidden;$('s_auto').hidden=!show;if(!show)return;autoList=autoTexts();
+ $('s_autoc').innerHTML=autoList.map(([l],i)=>`<button type="button" class="chip${i===0?' best':''}" data-ai="${i}">${esc(l)}</button>`).join('')}
+$('s_autoc').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;const t=autoList[+b.dataset.ai][1],cur=$('s_note').value.trim(),old=$('s_note').value;
+ $('s_note').value=!cur||cur===autoLast?t:old.replace(/\s+$/,'')+'\n'+t;autoLast=$('s_note').value.trim();
+ msg(!cur||cur===autoLast?'Текст вставлен — можно исправить':'Добавлено к тексту',()=>{$('s_note').value=old;autoLast=''})});
+for(const i of['s_obj','s_hp'])$(i).addEventListener('input',()=>{clearTimeout(autoT);autoT=setTimeout(renderAuto,250)});let autoT;
+$('s_kinds').addEventListener('click',()=>setTimeout(renderAuto,0));$('s_recent').addEventListener('click',()=>setTimeout(renderAuto,0));$('s_acts').addEventListener('click',()=>setTimeout(renderAuto,0));
+/* из записи с отклонением — сразу в указание */
+$('s_dlt').addEventListener('click',async e=>{if(!e.target.closest('#s_toind'))return;const k=sK,obj=$('s_obj').value.trim(),hf=num($('s_hf').value),hp=num($('s_hp').value);
+ $('s_save').click();for(let i=0;i<30&&!$('sheet').hidden;i++)await new Promise(r=>setTimeout(r,50));if(!$('sheet').hidden)return;
+ openSheet({act:IND,kind:k,obj,hp,hf,auto:true})});
+$('bv_ind').addEventListener('click',()=>{const b=cb();if(b)openSheet({act:IND,kind:'Блок',obj:b.name,auto:true})});
 
 /* ---------- routing ---------- */
 function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else if(tab==='scan')renderScan();else renderRep();if(!$('sheet').hidden)recent()}
