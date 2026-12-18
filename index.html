@@ -400,6 +400,31 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 .auto .chip{background:var(--card)!important;font-size:14px;min-height:36px;white-space:nowrap}.auto .chip.best{box-shadow:inset 0 0 0 2px var(--acc)!important;color:var(--acc);font-weight:600}
 .toind{margin-left:8px;border:0;border-radius:99px;background:var(--acc);color:#fff;font:600 13px var(--f);padding:6px 12px;cursor:pointer;vertical-align:middle}
 .gwhy{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:#fff4e5;border:1px solid #fdba74;color:#7c2d12;font-size:14px;line-height:1.4}.gwhy p{margin:0}.gwhy a{display:inline-block;margin-top:8px;font-weight:600;color:#c2410c}
+.plink{display:flex;align-items:center;gap:12px;margin:10px 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#1f2630,#2b3442);color:#fff;text-decoration:none}
+.plink .pi{flex:none;width:40px;height:40px;border-radius:11px;background:#f97316;display:grid;place-items:center}.plink .pi svg{width:24px;height:24px}
+.plink b{display:block;font-size:16.5px}.plink small{display:block;font-size:13px;color:#c5cad3;margin-top:1px}.plink .ch{margin-left:auto;font-size:22px;color:#aeb4bd}
+.pback{display:inline-block;margin:4px 0 2px;color:var(--acc);text-decoration:none;font-size:16px;font-weight:500}
+.psw{flex:none;position:relative;width:46px;height:28px;margin-left:14px;cursor:pointer}
+.psw input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer;-webkit-appearance:none;appearance:none}
+.psw i{position:absolute;inset:0;border-radius:99px;background:var(--fill);transition:.2s;pointer-events:none}.psw i::after{content:'';position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.psw input:checked+i{background:#34c759}.psw input:checked+i::after{transform:translateX(18px)}
+.pxb{flex:none;min-width:38px;height:34px;margin-right:8px;padding:0 9px;border:0;border-radius:10px;background:var(--fill);color:var(--ink);font:600 13px var(--f);cursor:pointer}
+body.pvon{overflow:hidden}
+.pv{position:fixed;inset:0;z-index:60;background:#15181d;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+.pv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.pvtop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:linear-gradient(rgba(21,24,29,.95),rgba(21,24,29,.0))}
+.pvt{flex:1;min-width:0;font-weight:650;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvb{flex:none;width:42px;height:42px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:15px}.pvb svg{width:22px;height:22px}.pvb.sm{width:34px;height:34px}
+.pvb[aria-pressed=true]{background:#f97316}
+.pvsc{position:absolute;left:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);font:600 12px var(--f);color:#e5e5ea;pointer-events:none}.pvsc i{display:block;height:6px;border:2px solid #e5e5ea;border-top:0;margin-bottom:3px}
+.pvinfo{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 44px);max-width:520px;margin:auto;padding:12px 14px;border-radius:16px;background:rgba(36,40,48,.96);box-shadow:0 8px 30px rgba(0,0,0,.4);font-size:15px;line-height:1.35}
+.pvinfo b{font-size:16px}.pvxy{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-variant-numeric:tabular-nums;color:#fff}.pvx{margin-top:4px;color:#ffd60a}.pvl{margin-top:4px;color:#aeb4bd;font-size:13.5px}
+.pvinfo .lnk{color:#ff9f0a;font-size:14px;padding:4px 0;margin-right:12px}
+.pvlay{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 60px);width:min(330px,calc(100% - 20px));max-height:calc(100% - 140px);overflow:auto;padding:8px 10px 10px;border-radius:16px;background:rgba(36,40,48,.97);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.pvlh{display:flex;align-items:center;gap:12px;padding:4px 2px 8px}.pvlh b{flex:1;font-size:16px}.pvlh .lnk{color:#ff9f0a;font-size:14px}
+.pvrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:15px}
+.pvrow input{-webkit-appearance:checkbox;appearance:auto;width:20px;height:20px;min-height:0;padding:0;margin:0;border-radius:4px;box-shadow:none;flex:none;accent-color:#f97316}
+.pvrow i{flex:none;width:14px;height:14px;border-radius:4px}.pvrow span{min-width:0;overflow:hidden;text-overflow:ellipsis}.pvrow small{display:block;color:#aeb4bd;font-size:12px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -425,6 +450,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 
  <section data-tab="obj" hidden>
   <h2 class="pt">Объекты</h2>
+  <a href="#plan" class="plink"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span><span><b>План карьера</b><small>НСП, съёмка DXF, точки CSV</small></span><span class="ch">›</span></a>
   <input id="osearch" type="search" placeholder="Поиск объекта" aria-label="Поиск объекта" class="srch">
   <div class="chips sx" id="ofil" style="margin-top:10px"></div>
   <div class="ocards" id="ocards"></div>
@@ -445,6 +471,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
  <section data-tab="blk" hidden>
   <div id="bl_list">
    <h2 class="pt">Блоки</h2>
+   <a href="#plan" class="plink"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span><span><b>План карьера</b><small>НСП, съёмка DXF, точки CSV</small></span><span class="ch">›</span></a>
    <label class="btn red" for="bl_file" style="width:100%">Открыть файл AutoCAD (DXF)</label><input type="file" id="bl_file" hidden>
    <p class="hint" id="bl_hint">Откройте проект на бурение: скважины появятся на плане. На каждой скважине можно отметить разбивку и записать фактическую глубину — перебур и недобур посчитаются сразу.</p>
    <div class="ocards" id="bl_cards"></div>
@@ -557,6 +584,14 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
    <div class="zpv" id="z_pv"><div class="zpage" id="z_sheet"></div></div>
   </div>
  </section>
+ <section data-tab="plan" hidden>
+  <a href="#blk" class="pback">‹ Блоки</a>
+  <h2 class="pt">План карьера</h2>
+  <label class="btn red" for="pl_file" style="width:100%">Открыть DXF или CSV</label><input type="file" id="pl_file" multiple hidden>
+  <p class="hint" id="pl_hint">Откройте недельный план (НСП), съёмку карьера в DXF или точки с ровера в CSV. Файлы хранятся в телефоне и открываются без интернета. Включённые файлы показываются на плане вместе — например, НСП и свежая съёмка.</p>
+  <button class="btn" id="pl_show" style="width:100%;margin-top:12px" hidden>Показать план</button>
+  <div class="ocards" id="pl_cards"></div>
+ </section>
  <section data-tab="scan" hidden>
   <h2 class="pt">Сканер</h2>
   <div class="khero">
@@ -625,7 +660,7 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 18</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 19</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -634,6 +669,19 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 </div>
 
 
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-label="План карьера">
+ <canvas id="pv_cv"></canvas>
+ <div class="pvtop">
+  <button class="pvb" id="pv_x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <span class="pvt" id="pv_t">План</span>
+  <button class="pvb" id="pv_lay" aria-label="Слои"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  <button class="pvb" id="pv_ms" aria-label="Измерить" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
+  <button class="pvb" id="pv_fit" aria-label="Весь план"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ </div>
+ <div class="pvsc" id="pv_sc"><i></i><span></span></div>
+ <div class="pvinfo" id="pv_info" hidden></div>
+ <div class="pvlay" id="pv_layers" hidden><div class="pvlh"><b>Слои</b><button class="lnk" id="pv_lall">Все</button><button class="lnk" id="pv_lnone">Скрыть все</button><button class="pvb sm" id="pv_lx" aria-label="Закрыть">✕</button></div><div id="pv_ll"></div></div>
+</div>
 <nav class="tabs"><div class="in">
  <a href="#day" data-t="day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>День</a>
  <a href="#obj" data-t="obj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Объекты</a>
@@ -982,14 +1030,14 @@ function decodeDXF(buf){const u8=new Uint8Array(buf),head=new TextDecoder('windo
  let t=new TextDecoder(enc).decode(u8);if(enc==='utf-8'&&(t.match(/\uFFFD/g)||[]).length>10)t=new TextDecoder('windows-1251').decode(u8);return t}
 function parseDXF(t){const L=t.split(/\r?\n/),ents=[],isC=/^\s*-?\d{1,4}\s*$/;let i=0,sec='',e=null;
  while(i<L.length-1){const cs=L[i];if(!isC.test(cs)){i++;continue}const c=+cs,v=L[i+1];i+=2;
-  if(c===0){if(e){ents.push(e);e=null}const tv=v.trim();if(tv==='SECTION'){sec='?';continue}if(tv==='ENDSEC'){sec='';continue}if(sec==='ENTITIES')e={t:tv,l:'0',x:NaN,y:NaN,z:0,tx:'',vs:[],a:[]};continue}
+  if(c===0){if(e){ents.push(e);e=null}const tv=v.trim();if(tv==='SECTION'){sec='?';continue}if(tv==='ENDSEC'){sec='';continue}if(sec==='ENTITIES')e={t:tv,l:'0',x:NaN,y:NaN,z:0,tx:'',vs:[],a:[],r:NaN};continue}
   if(sec==='?'&&c===2){sec=v.trim();continue}
   if(!e)continue;
   switch(c){case 8:e.l=uDec(v.trim());break;
-   case 10:{const n=parseFloat(v);if(e.t==='LWPOLYLINE')e.vs.push([n,NaN]);else e.x=n;break}
-   case 20:{const n=parseFloat(v);if(e.t==='LWPOLYLINE'){const p=e.vs[e.vs.length-1];if(p)p[1]=n}else e.y=n;break}
+   case 10:{const n=parseFloat(v);if(e.t==='LWPOLYLINE'||e.t==='SPLINE')e.vs.push([n,NaN]);else e.x=n;break}
+   case 20:{const n=parseFloat(v);if(e.t==='LWPOLYLINE'||e.t==='SPLINE'){const p=e.vs[e.vs.length-1];if(p)p[1]=n}else e.y=n;break}
    case 30:e.z=parseFloat(v)||0;break;case 11:e.ax=parseFloat(v);break;case 21:e.ay=parseFloat(v);break;
-   case 1:e.tx+=v;break;case 3:e.tx+=v;break;case 2:e.tag=v.trim();break;case 70:e.fl=+v;break;case 72:case 73:case 74:if(+v)e.al=1;break}}
+   case 1:e.tx+=v;break;case 3:e.tx+=v;break;case 2:e.tag=v.trim();break;case 70:e.fl=+v;break;case 62:e.c=+v;break;case 40:if(!Number.isFinite(e.r))e.r=parseFloat(v);break;case 50:e.a0=parseFloat(v);break;case 51:e.a1=parseFloat(v);break;case 72:case 73:case 74:if(+v)e.al=1;break}}
  if(e)ents.push(e);
  const out=[];let pl=null,ins=null;
  for(const e of ents){
@@ -997,11 +1045,12 @@ function parseDXF(t){const L=t.split(/\r?\n/),ents=[],isC=/^\s*-?\d{1,4}\s*$/;le
   if(e.t==='ATTRIB'){if(ins)ins.a.push({tag:e.tag||'',tx:clean(e.tx)});continue}
   if(e.t==='SEQEND'){pl=null;ins=null;continue}
   pl=null;ins=null;
-  if(e.t==='POLYLINE'){pl={t:'POLY',l:e.l,vs:[],cl:e.fl&1};out.push(pl);continue}
-  if(e.t==='LWPOLYLINE'){out.push({t:'POLY',l:e.l,vs:e.vs.filter(p=>Number.isFinite(p[1])),cl:e.fl&1});continue}
-  if(e.t==='LINE'){if(Number.isFinite(e.ax))out.push({t:'POLY',l:e.l,vs:[[e.x,e.y],[e.ax,e.ay]],cl:0});continue}
-  if(e.t==='TEXT'||e.t==='MTEXT'||e.t==='ATTDEF'){if(e.t==='ATTDEF')continue;const useA=e.t==='TEXT'&&e.al&&Number.isFinite(e.ax);out.push({t:'TEXT',l:e.l,x:useA?e.ax:e.x,y:useA?e.ay:e.y,tx:clean(e.tx)});continue}
-  if(e.t==='POINT'||e.t==='CIRCLE'||e.t==='INSERT'){const o={t:e.t,l:e.l,x:e.x,y:e.y,z:e.z,a:e.a};if(e.t==='INSERT')ins=o;out.push(o)}}
+  if(e.t==='POLYLINE'){pl={t:'POLY',l:e.l,vs:[],cl:e.fl&1,c:e.c};out.push(pl);continue}
+  if(e.t==='LWPOLYLINE'||e.t==='SPLINE'){out.push({t:'POLY',l:e.l,vs:e.vs.filter(p=>Number.isFinite(p[1])),cl:e.fl&1,c:e.c});continue}
+  if(e.t==='ARC'){out.push({t:'ARC',l:e.l,x:e.x,y:e.y,r:e.r,a0:e.a0,a1:e.a1,c:e.c});continue}
+  if(e.t==='LINE'){if(Number.isFinite(e.ax))out.push({t:'POLY',l:e.l,vs:[[e.x,e.y],[e.ax,e.ay]],cl:0,c:e.c});continue}
+  if(e.t==='TEXT'||e.t==='MTEXT'||e.t==='ATTDEF'){if(e.t==='ATTDEF')continue;const useA=e.t==='TEXT'&&e.al&&Number.isFinite(e.ax);out.push({t:'TEXT',l:e.l,x:useA?e.ax:e.x,y:useA?e.ay:e.y,tx:clean(e.tx),h:e.r,rot:e.a0,c:e.c});continue}
+  if(e.t==='POINT'||e.t==='CIRCLE'||e.t==='INSERT'){const o={t:e.t,l:e.l,x:e.x,y:e.y,z:e.z,a:e.a,r:e.r,c:e.c};if(e.t==='INSERT')ins=o;out.push(o)}}
  return out.filter(o=>o.t==='POLY'?o.vs.length>1:Number.isFinite(o.x)&&Number.isFinite(o.y))}
 
 /* ---------- import ---------- */
@@ -1264,7 +1313,7 @@ const recEd=MediaEd({grid:'s_media',count:'s_mcount',file:'s_mfile',share:'s_msh
 const mediaReset=l=>recEd.reset(l),mediaCommit=()=>recEd.commit();
 /* every media id that something still uses */
 function usedMedia(){const used=new Set();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])used.add(m.id);for(const e of diary)for(const m of e.media||[])used.add(m.id);for(const d of docs)for(const m of d.pages||[])used.add(m.id);return used}
-async function mediaGC(){try{const used=usedMedia();for(const k of await mkeys())if(!used.has(k)){await mdel(k);thumbURL.delete(k)}}catch(e){}}
+async function mediaGC(){try{const used=usedMedia();for(const k of await mkeys())if(!used.has(k)&&!String(k).startsWith('plan|')){await mdel(k);thumbURL.delete(k)}}catch(e){}}
 setTimeout(mediaGC,4000);
 /* viewer */
 let mvList=[],mvI=0,mvURL='';
@@ -1821,8 +1870,168 @@ $('s_dlt').addEventListener('click',async e=>{if(!e.target.closest('#s_toind'))r
 $('bv_ind').addEventListener('click',()=>{const b=cb();if(b)openSheet({act:IND,kind:'Блок',obj:b.name,auto:true})});
 
 /* ---------- routing ---------- */
-function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else if(tab==='scan')renderScan();else renderRep();if(!$('sheet').hidden)recent()}
-let sub='';function route(){let h=location.hash.slice(1);sub='';if(/^set(-|$)/.test(h)){sub=h.slice(4);h='set'}tab=['day','obj','blk','rep','diary','set','scan'].includes(h)?h:'day';$('setlink').toggleAttribute('aria-current',tab==='set');$('dlink').toggleAttribute('aria-current',tab==='diary');$('scanlink').toggleAttribute('aria-current',tab==='scan');document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
+function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else if(tab==='scan')renderScan();else if(tab==='plan')renderPlan();else renderRep();if(!$('sheet').hidden)recent()}
+/* ===== План карьера: НСП / съёмка DXF, точки CSV ===== */
+const PLK='mk.plans';let plans=[];try{plans=JSON.parse(localStorage.getItem(PLK)||'[]')}catch(e){plans=[]}
+let plv={blk:true};try{plv=Object.assign(plv,JSON.parse(localStorage.getItem('mk.plv')||'{}'))}catch(e){}
+function savePlans(){try{localStorage.setItem(PLK,JSON.stringify(plans));localStorage.setItem('mk.plv',JSON.stringify(plv))}catch(e){msg('Память телефона заполнена')}}
+function hsv(h,s,v){const f=n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1))))};return `rgb(${f(5)},${f(3)},${f(1)})`}
+function aci(i){if(typeof i==='string')return i;i=Math.abs(i|0);const B=['#ffffff','#ff3b30','#ffd60a','#34c759','#32d4f5','#3478f6','#ff2dd4','#ffffff','#8e8e93','#c7c7cc'];if(i<10)return B[i];
+ if(i>=250){const g=[51,91,132,173,214,255][i-250]||200;return `rgb(${g},${g},${g})`}const s=i%10;return hsv((Math.floor(i/10)-1)*15,s%2?.5:1,[1,1,.8,.8,.65,.65,.5,.5,.35,.35][s])}
+function dxfLayers(t){const L=t.split(/\r?\n/),m={},isC=/^\s*-?\d{1,4}\s*$/;let i=0,inL=false,nm=null,c=7,fl=0;const put=()=>{if(inL&&nm!=null)m[nm]={c,off:c<0||!!(fl&1)};nm=null;c=7;fl=0};
+ while(i<L.length-1){if(!isC.test(L[i])){i++;continue}const k=+L[i],v=L[i+1].trim();i+=2;
+  if(k===0){put();inL=v==='LAYER';continue}if(k===2&&v==='ENTITIES')break;if(!inL)continue;if(k===2)nm=uDec(v);else if(k===62)c=+v;else if(k===70)fl=+v}
+ put();return m}
+function planGeom(ents,lc){const L={};let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity,n=0;const ext=(x,y)=>{if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y};
+ const lay=nm=>L[nm]||(L[nm]={c:lc[nm]?Math.abs(lc[nm].c)||7:7,ln:{},pt:[],tx:[]});const r3=v=>Math.round(v*1000)/1000;
+ const col=e=>e.c==null||e.c===256||e.c===0?0:Math.abs(e.c);const line=(o,cc,a)=>{if(a.length>=4){(o.ln[cc]||(o.ln[cc]=[])).push(a);n++}};
+ for(const e of ents){const o=lay(e.l),cc=col(e);
+  if(e.t==='POLY'){const a=[];for(const[x,y]of e.vs){if(!Number.isFinite(x)||!Number.isFinite(y))continue;a.push(r3(x),r3(y));ext(x,y)}if(e.cl&&a.length>4)a.push(a[0],a[1]);line(o,cc,a)}
+  else if((e.t==='ARC'||e.t==='CIRCLE')&&e.r>0){const full=e.t==='CIRCLE',s=full?0:(e.a0||0)*Math.PI/180;let en=full?2*Math.PI:(e.a1||0)*Math.PI/180;if(en<=s)en+=2*Math.PI;
+   const m=Math.max(10,Math.min(72,Math.ceil((en-s)*10))),a=[];for(let k=0;k<=m;k++){const t=s+(en-s)*k/m,x=e.x+e.r*Math.cos(t),y=e.y+e.r*Math.sin(t);a.push(r3(x),r3(y));ext(x,y)}line(o,cc,a)}
+  else if(e.t==='TEXT'){if(!e.tx)continue;o.tx.push([r3(e.x),r3(e.y),Number.isFinite(e.h)&&e.h>0?e.h:2,e.rot||0,e.tx,cc]);ext(e.x,e.y);n++}
+  else if(e.t==='POINT'||e.t==='INSERT'){const nm=(e.a||[]).filter(a=>a.tx).map(a=>a.tx).join(' · ');o.pt.push([r3(e.x),r3(e.y),Number.isFinite(e.z)&&e.z?r3(e.z):null,nm,cc]);ext(e.x,e.y);n++}}
+ for(const[k,o]of Object.entries(L))if(!o.pt.length&&!o.tx.length&&!Object.keys(o.ln).length)delete L[k];
+ return{L,bb:[x0,y0,x1,y1],n,hid:Object.keys(L).filter(k=>lc[k]&&lc[k].off)}}
+const PCOL=['#ffd60a','#32d4f5','#ff9f0a','#34c759','#ff375f','#bf5af2','#64d2ff','#ffffff'];
+function csvGeom(t,ref){const lines=t.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!/^#/.test(s));if(!lines.length)throw new Error('empty');
+ const sp=(l,d)=>(d===' '?l.split(/\s+/):l.split(d)).map(s=>s.trim().replace(/^"(.*)"$/,'$1'));
+ let D=',',best=-1;for(const d of [';','\t',',',' ']){const c=lines.slice(0,30).map(l=>sp(l,d).length);const ok=c.filter(x=>x>=3&&x===c[c.length-1]).length;if(ok>best){best=ok;D=d}}
+ let R=lines.map(l=>sp(l,D));const isN=s=>/^[+-]?\d+([.,]\d+)?$/.test(s);const nv=s=>parseFloat(String(s).replace(',','.'));
+ let H=null;if(R[0].filter(isN).length<2){H=R[0].map(s=>s.toLowerCase());R=R.slice(1)}
+ const W=Math.max(...R.map(r=>r.length));const frac=j=>R.filter(r=>isN(r[j]||'')).length/Math.max(1,R.length);const nc=[],tc=[];for(let j=0;j<W;j++)(frac(j)>.8?nc:tc).push(j);
+ let ni=-1,ei=-1,zi=-1,nmi=tc.length?tc[0]:-1,ci=tc.length>1?tc[1]:-1;
+ if(H){const f=re=>H.findIndex(h=>re.test(h));ni=f(/^(n|north|northing|x|север|север\w*)$|north|север/);ei=f(/^(e|east|easting|y|восток)$|east|восток/);zi=f(/^(z|h|elev|elevation|height|высота|отм|отметка)$|elev|высот|отмет/);
+  const pn=f(/name|point|имя|номер|пункт|^pt$|^id$|^№/);if(pn>=0){nmi=pn}const cd=f(/code|код|опис|desc/);if(cd>=0)ci=cd}
+ if(nmi<0&&nc.length>=4&&R.every(r=>/^\d+$/.test(r[nc[0]]||''))){nmi=nc.shift()}
+ if(nmi>=0){const i=nc.indexOf(nmi);if(i>=0)nc.splice(i,1)}
+ if(ni<0||ei<0){ni=nc[0];ei=nc[1];if(zi<0)zi=nc[2]??-1}
+ if(ni==null||ei==null)throw new Error('cols');
+ let P=R.map(r=>({a:nv(r[ni]),b:nv(r[ei]),z:zi>=0?nv(r[zi]):NaN,nm:nmi>=0?r[nmi]||'':'',cd:ci>=0?r[ci]||'':''})).filter(p=>Number.isFinite(p.a)&&Number.isFinite(p.b));
+ if(!P.length)throw new Error('empty');
+ /* orientation: X (north) first by default; check against plans already on screen */
+ const inB=(sw)=>ref?P.filter(p=>{const x=sw?p.a:p.b,y=sw?p.b:p.a;return x>=ref[0]&&x<=ref[2]&&y>=ref[1]&&y<=ref[3]}).length:0;
+ let sw=false;if(ref){const a=inB(false),b=inB(true);if(b>a)sw=true}else if(!H){const ma=P.reduce((s,p)=>s+Math.abs(p.a),0),mb=P.reduce((s,p)=>s+Math.abs(p.b),0);if(mb>ma*3)sw=true}
+ const L={},codes=[...new Set(P.map(p=>p.cd||'Точки'))];codes.forEach((c,i)=>L[c]={c:PCOL[i%PCOL.length],ln:{},pt:[],tx:[]});
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const p of P){const x=sw?p.a:p.b,y=sw?p.b:p.a;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;L[p.cd||'Точки'].pt.push([x,y,Number.isFinite(p.z)?p.z:null,p.nm,0])}
+ return{L,bb:[x0,y0,x1,y1],n:P.length,hid:[]}}
+function planSwap(G){let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const o of Object.values(G.L)){for(const p of o.pt){[p[0],p[1]]=[p[1],p[0]];x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}}G.bb=[x0,y0,x1,y1];return G}
+function onBox(){let b=null;for(const p of plans)if(p.on&&p.bb){b=b?[Math.min(b[0],p.bb[0]),Math.min(b[1],p.bb[1]),Math.max(b[2],p.bb[2]),Math.max(b[3],p.bb[3])]:p.bb.slice()}return b}
+async function planImport(f){const ext=(f.name.split('.').pop()||'').toLowerCase();if(ext==='dwg')throw new Error('dwg');const buf=await f.arrayBuffer();let G,kind;
+ if(ext==='dxf'){const t=decodeDXF(buf);if(!/ENTITIES/.test(t))throw new Error('bad');G=planGeom(parseDXF(t),dxfLayers(t));kind='dxf'}
+ else if(['csv','txt','xyz','pts'].includes(ext)){let t=new TextDecoder('utf-8').decode(buf);if((t.match(/\uFFFD/g)||[]).length>2)t=new TextDecoder('windows-1251').decode(buf);G=csvGeom(t,onBox());kind='csv'}
+ else throw new Error('ext');
+ if(!G.n)throw new Error('empty');const id=uid();await mput({id:'plan|'+id,g:G});
+ plans.unshift({id,name:f.name.replace(/\.[^.]+$/,''),kind,date:ds(new Date()),n:G.n,on:true,hid:G.hid,bb:G.bb});savePlans();pvCache.delete(id);return G}
+$('pl_file').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';let ok=0,last='';for(const f of fs){msg('Читаю '+f.name+'…');await new Promise(r=>setTimeout(r,30));
+  try{await planImport(f);ok++}catch(er){console.warn(er);last=er.message==='dwg'?'DWG не открывается. В AutoCAD «Сохранить как → DXF».':er.message==='ext'?`${f.name}: нужен файл DXF или CSV`:er.message==='cols'?`${f.name}: не нашёл столбцы с координатами`:`${f.name}: не удалось прочитать`}}
+ renderPlan();if(last)msg(last);else if(ok){msg(ok>1?`Открыто файлов: ${ok}`:'Файл открыт');pvOpen()}});
+function renderPlan(){const hb=blocks.some(b=>b.holes&&b.holes.length);$('pl_show').hidden=!plans.some(p=>p.on)&&!hb;
+ $('pl_cards').innerHTML=plans.length?plans.map(p=>`<div class="orow"><label class="psw"><input type="checkbox" data-pon="${esc(p.id)}" ${p.on?'checked':''} aria-label="Показывать «${esc(p.name)}» на плане"><i></i></label><button class="om" data-pop="${esc(p.id)}"><span class="rb"><span class="n">${esc(p.name)}</span><span class="a">${p.kind==='csv'?`Точки · ${p.n}`:`DXF · ${p.n} объектов`} · ${esc(hum(p.date))}</span></span></button>${p.kind==='csv'?`<button class="pxb" data-psw="${esc(p.id)}" title="Поменять X и Y местами">X↔Y</button>`:''}<button class="pxb" data-pdel="${esc(p.id)}" aria-label="Удалить ${esc(p.name)}">✕</button></div>`).join(''):'<div class="empty">Файлов пока нет.</div>'}
+$('pl_cards').addEventListener('click',async e=>{const t=e.target.closest('[data-pop],[data-pdel],[data-psw]');if(!t)return;
+ if(t.dataset.pop){const p=plans.find(x=>x.id===t.dataset.pop);if(!p)return;p.on=true;savePlans();renderPlan();pvOpen(p.id);return}
+ if(t.dataset.psw){const p=plans.find(x=>x.id===t.dataset.psw);const o=await mget('plan|'+p.id).catch(()=>null);if(!o)return msg('Файл не найден');planSwap(o.g);p.bb=o.g.bb;await mput(o);pvCache.delete(p.id);savePlans();msg('X и Y поменяны местами');return}
+ if(t.dataset.pdel){const p=plans.find(x=>x.id===t.dataset.pdel);if(!p||!confirm(`Удалить «${p.name}» из телефона?`))return;plans=plans.filter(x=>x!==p);savePlans();pvCache.delete(p.id);mdel('plan|'+p.id).catch(()=>{});renderPlan();msg('Удалено')}});
+$('pl_cards').addEventListener('change',e=>{const t=e.target.closest('[data-pon]');if(!t)return;const p=plans.find(x=>x.id===t.dataset.pon);if(p){p.on=t.checked;savePlans();renderPlan()}});
+$('pl_show').addEventListener('click',()=>pvOpen());
+
+/* ---- viewer ---- */
+const pvCache=new Map();let PV=null;
+async function pvLoad(p){if(pvCache.has(p.id))return pvCache.get(p.id);const o=await mget('plan|'+p.id).catch(()=>null);if(!o)return null;pvCache.set(p.id,o.g);return o.g}
+async function pvOpen(only){const on=plans.filter(p=>p.on);const items=[];for(const p of on){const g=await pvLoad(p);if(g)items.push({p,g})}
+ const hb=blocks.filter(b=>b.holes&&b.holes.length);if(!items.length&&!hb.length){msg('Сначала откройте файл DXF или CSV');return}
+ let bb=null;const add=b=>{if(!b||!Number.isFinite(b[0]))return;bb=bb?[Math.min(bb[0],b[0]),Math.min(bb[1],b[1]),Math.max(bb[2],b[2]),Math.max(bb[3],b[3])]:b.slice()};
+ for(const it of items)add(it.g.bb);const bbb=[Infinity,Infinity,-Infinity,-Infinity];for(const b of hb)for(const h of b.holes){bbb[0]=Math.min(bbb[0],h.x);bbb[1]=Math.min(bbb[1],h.y);bbb[2]=Math.max(bbb[2],h.x);bbb[3]=Math.max(bbb[3],h.y)}
+ if(!items.length)add(bbb);if(!bb){msg('В файле нет объектов с координатами');return}
+ const ox=bb[0],oy=bb[3];const L=[];
+ for(const{p,g}of items)for(const[nm,o]of Object.entries(g.L)){const paths=[];for(const[c,arr]of Object.entries(o.ln)){const P2=new Path2D();for(const a of arr){P2.moveTo(a[0]-ox,oy-a[1]);for(let i=2;i<a.length;i+=2)P2.lineTo(a[i]-ox,oy-a[i+1])}paths.push([+c?aci(+c):aci(o.c),P2])}
+  L.push({key:p.id+'|'+nm,p,nm,col:aci(o.c),paths,pt:o.pt,tx:o.tx,cnt:o.pt.length+o.tx.length+Object.values(o.ln).reduce((s,a)=>s+a.length,0)})}
+ PV={ox,oy,L,hb,k:1,tx:0,ty:0,ms:false,M:[],sel:null,focus:only?items.find(i=>i.p.id===only)?.g.bb:null};
+ $('pv_t').textContent=only?(plans.find(p=>p.id===only)||{}).name||'План':items.length===1?items[0].p.name:items.length?`План · файлов ${items.length}`:'Блоки';
+ $('pv').hidden=false;document.body.classList.add('pvon');$('pv_info').hidden=true;$('pv_layers').hidden=true;$('pv_ms').setAttribute('aria-pressed','false');
+ requestAnimationFrame(()=>{pvFit(PV.focus);})}
+function pvHid(l){return l.p.hid&&l.p.hid.includes(l.nm)}
+function pvFit(b){if(!PV)return;const cv=$('pv_cv'),W=cv.clientWidth,H=cv.clientHeight;
+ if(!b){b=null;const add=(x,y)=>{if(!b)b=[x,y,x,y];else{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}};
+  for(const it of plans.filter(p=>p.on&&p.bb))if(Number.isFinite(it.bb[0])){add(it.bb[0],it.bb[1]);add(it.bb[2],it.bb[3])}if(!b&&plv.blk)for(const bl of PV.hb)for(const h of bl.holes)add(h.x,h.y)}
+ if(!b){PV.k=1;PV.tx=W/2;PV.ty=H/2;return pvDraw()}
+ const w=Math.max(b[2]-b[0],1),h=Math.max(b[3]-b[1],1),top=64,bot=40;PV.k=Math.min(W/w,(H-top-bot)/h)*.92;
+ PV.tx=W/2-((b[0]+b[2])/2-PV.ox)*PV.k;PV.ty=top+(H-top-bot)/2-(PV.oy-(b[1]+b[3])/2)*PV.k;pvDraw()}
+let pvRaf=0;function pvDraw(){if(pvRaf)return;pvRaf=requestAnimationFrame(()=>{pvRaf=0;pvPaint()})}
+const HC={'':'#8e8e93',st:'#32d4f5',ok:'#34c759',pb:'#ff3b30',nb:'#ff9f0a'};
+function pvPaint(){if(!PV||$('pv').hidden)return;const cv=$('pv_cv'),c=cv.getContext('2d'),d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ const{k,tx,ty,ox,oy}=PV;c.setTransform(1,0,0,1,0,0);c.fillStyle='#15181d';c.fillRect(0,0,cv.width,cv.height);
+ c.setTransform(d*k,0,0,d*k,d*tx,d*ty);c.lineWidth=1.1/k;c.lineJoin=c.lineCap='round';
+ for(const l of PV.L){if(pvHid(l))continue;for(const[col,P2]of l.paths){c.strokeStyle=col;c.stroke(P2)}}
+ c.setTransform(d,0,0,d,0,0);const sx=x=>(x-ox)*k+tx,sy=y=>(oy-y)*k+ty,inV=(X,Y)=>X>-40&&X<W+40&&Y>-40&&Y<H+40;
+ /* texts */
+ let nt=0;c.textBaseline='alphabetic';for(const l of PV.L){if(pvHid(l))continue;for(const t of l.tx){const fs=t[2]*k;if(fs<6.5||fs>400)continue;const X=sx(t[0]),Y=sy(t[1]);if(!inV(X,Y))continue;if(++nt>2500)break;
+   c.fillStyle=t[5]?aci(t[5]):l.col;c.font=`${Math.min(fs,60).toFixed(1)}px -apple-system,Arial,sans-serif`;if(t[3]){c.save();c.translate(X,Y);c.rotate(-t[3]*Math.PI/180);c.fillText(t[4],0,0);c.restore()}else c.fillText(t[4],X,Y)}}
+ /* points */
+ const vis=[];for(const l of PV.L){if(pvHid(l))continue;for(const p of l.pt){const X=sx(p[0]),Y=sy(p[1]);if(inV(X,Y))vis.push([X,Y,p,l])}}
+ c.lineWidth=1.4;for(const[X,Y,p,l]of vis){c.strokeStyle=p[4]?aci(p[4]):l.col;c.beginPath();c.moveTo(X-3.5,Y);c.lineTo(X+3.5,Y);c.moveTo(X,Y-3.5);c.lineTo(X,Y+3.5);c.stroke()}
+ if(vis.length&&vis.length<2500){c.font='11px -apple-system,Arial,sans-serif';c.fillStyle='rgba(235,235,245,.78)';const occ=new Set(),cell=(x,y)=>Math.floor(x/16)+','+Math.floor(y/13);
+  for(const[X,Y,p]of vis){const s=[p[3]&&p[3].length<18?p[3]:'',p[2]!=null?fm(p[2]):''].filter(Boolean).join('  ');if(!s)continue;const w=c.measureText(s).width,x0=X+5,y0=Y-14,ks=[];let free=true;
+   for(let gx=Math.floor(x0/16);gx<=Math.floor((x0+w)/16)&&free;gx++)for(let gy=Math.floor(y0/13);gy<=Math.floor((Y-3)/13);gy++){const k=gx+','+gy;if(occ.has(k)){free=false;break}ks.push(k)}
+   if(!free)continue;ks.forEach(k=>occ.add(k));c.fillText(s,x0,Y-4)}}
+ /* blocks */
+ if(plv.blk)for(const b of PV.hb){const r=Math.max(2.2,Math.min(6,.6*k));for(const h of b.holes){const X=sx(h.x),Y=sy(h.y);if(!inV(X,Y))continue;c.fillStyle=HC[hcls(b,h)]||HC[''];c.beginPath();c.arc(X,Y,r,0,7);c.fill()}
+  if(b.holes.length){let h=b.holes[0];for(const q of b.holes)if(q.y>h.y)h=q;const X=sx(h.x),Y=sy(h.y)-r-6;if(inV(X,Y)){c.font='600 12px -apple-system,Arial,sans-serif';c.fillStyle='#ff9f0a';c.fillText('Блок '+b.name,X-r,Y)}}}
+ /* selection & measure */
+ if(PV.sel){const X=sx(PV.sel.x),Y=sy(PV.sel.y);c.strokeStyle='#ff9f0a';c.lineWidth=2;c.beginPath();c.arc(X,Y,9,0,7);c.stroke()}
+ if(PV.M.length){c.strokeStyle='#ff9f0a';c.fillStyle='#ff9f0a';c.lineWidth=2.2;c.beginPath();PV.M.forEach((m,i)=>{const X=sx(m.x),Y=sy(m.y);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();
+  for(const m of PV.M){c.beginPath();c.arc(sx(m.x),sy(m.y),4.5,0,7);c.fill()}}
+ /* scale bar */
+ const tgt=110/k,p10=Math.pow(10,Math.floor(Math.log10(tgt)));let L=p10;for(const m of[1,2,5,10])if(m*p10<=tgt)L=m*p10;const sc=$('pv_sc');sc.querySelector('i').style.width=(L*k).toFixed(0)+'px';sc.querySelector('span').textContent=L>=1000?`${L/1000} км`:L>=1?`${L} м`:`${Math.round(L*100)} см`}
+/* pick nearest point / hole / text */
+function pvPick(X,Y,R=24){const{k,tx,ty,ox,oy}=PV;const sx=x=>(x-ox)*k+tx,sy=y=>(oy-y)*k+ty;let best=null,bd=R;
+ const tr=(x,y,o)=>{const dd=Math.hypot(sx(x)-X,sy(y)-Y);if(dd<bd){bd=dd;best=o}};
+ for(const l of PV.L){if(pvHid(l))continue;for(const p of l.pt)tr(p[0],p[1],{x:p[0],y:p[1],z:p[2],nm:p[3],ly:l.nm,f:l.p.name});
+  for(const t of l.tx)if(t[2]*k>=6.5)tr(t[0],t[1],{x:t[0],y:t[1],z:/^[+-]?\d+([.,]\d+)?$/.test(t[4])?parseFloat(t[4].replace(',','.')):null,nm:t[4],ly:l.nm,f:l.p.name,txt:1})}
+ if(plv.blk)for(const b of PV.hb)for(const h of b.holes){const f=b.f[h.n]||{};tr(h.x,h.y,{x:h.x,y:h.y,z:Number.isFinite(h.z)&&h.z?h.z:null,nm:'Скв. '+h.n,ly:'Блок '+b.name,hole:{b,h,f}})}
+ return best}
+const fx=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+function dms(a){a=((a%360)+360)%360;let dd=Math.floor(a),mm=Math.round((a-dd)*60);if(mm===60){dd=(dd+1)%360;mm=0}return `${dd}°${String(mm).padStart(2,'0')}′`}
+function pvInfo(h){const el=$('pv_info');if(!h){el.hidden=true;return}el.innerHTML=h;el.hidden=false}
+function pvTap(X,Y){const{k,tx,ty,ox,oy}=PV;const wx=(X-tx)/k+ox,wy=oy-(Y-ty)/k;const hit=pvPick(X,Y);
+ if(PV.ms){const m=hit&&!hit.txt?{x:hit.x,y:hit.y,z:hit.z}:hit&&hit.txt?{x:hit.x,y:hit.y,z:hit.z}:{x:wx,y:wy,z:null};if(PV.M.length>=2&&!PV.chain)PV.M=[];PV.M.push(m);pvMeasure();pvDraw();return}
+ PV.sel=hit;pvDraw();
+ if(!hit){pvInfo(`<b>Точка на плане</b><div class="pvxy"><span>X ${fx(wy)}</span><span>Y ${fx(wx)}</span></div>`);return}
+ let ex='';if(hit.hole){const{b,h,f}=hit.hole;ex=`<div class="pvx">Проект ${Number.isFinite(h.d)?fm(h.d,1)+' м':'—'}${Number.isFinite(f.fd)?` · факт ${fm(f.fd,1)} м · ${dWord(f.fd-(h.d??f.fd))}`:f.s?' · разбита':''}</div>`}
+ pvInfo(`<b>${esc(hit.nm||'Точка')}</b><div class="pvxy"><span>X ${fx(hit.y)}</span><span>Y ${fx(hit.x)}</span>${hit.z!=null?`<span>Z ${fx(hit.z)}</span>`:''}</div>${ex}<div class="pvl">${esc(hit.ly)}${hit.f?' · '+esc(hit.f):''}</div>`)}
+function pvMeasure(){const M=PV.M;if(M.length<2){pvInfo('<b>Измерение</b><div class="pvl">Нажмите вторую точку. Рядом с точкой съёмки — прилипает к ней.</div>');return}
+ let S=0;for(let i=1;i<M.length;i++)S+=Math.hypot(M[i].x-M[i-1].x,M[i].y-M[i-1].y);const a=M[M.length-2],b=M[M.length-1],dE=b.x-a.x,dN=b.y-a.y,s=Math.hypot(dE,dN);
+ const dz=a.z!=null&&b.z!=null?b.z-a.z:null;
+ pvInfo(`<b>${M.length>2?`Длина ломаной ${fm(S,2)} м`:`Расстояние ${fm(s,2)} м`}</b><div class="pvxy">${M.length>2?`<span>Последний отрезок ${fm(s,2)} м</span>`:''}<span>Дир. угол ${dms(Math.atan2(dE,dN)*180/Math.PI)}</span>${dz!=null?`<span>Δh ${dz>0?'+':''}${fm(dz,2)} м</span><span>Уклон ${s?fm(dz/s*100,1):'—'} %</span>`:''}</div><div class="pvl"><button class="lnk" id="pv_chain">${PV.chain?'Закончить ломаную':'Продолжить ломаную'}</button> <button class="lnk" id="pv_mclr">Сбросить</button></div>`)}
+$('pv_info').addEventListener('click',e=>{if(e.target.id==='pv_mclr'){PV.M=[];PV.chain=false;pvInfo('<b>Измерение</b><div class="pvl">Нажмите первую точку.</div>');pvDraw();return}if(e.target.id==='pv_chain'){PV.chain=!PV.chain;pvMeasure();return}if(!PV.ms){pvInfo(null);PV.sel=null;pvDraw()}});
+$('pv_ms').addEventListener('click',()=>{PV.ms=!PV.ms;PV.M=[];PV.chain=false;PV.sel=null;$('pv_ms').setAttribute('aria-pressed',PV.ms);pvInfo(PV.ms?'<b>Измерение</b><div class="pvl">Нажмите первую точку.</div>':null);pvDraw()});
+$('pv_fit').addEventListener('click',()=>pvFit());
+$('pv_x').addEventListener('click',()=>{$('pv').hidden=true;document.body.classList.remove('pvon');PV=null;if(tab==='plan')renderPlan()});
+function pvLayers(){const ll=$('pv_ll');const rows=PV.L.map((l,i)=>`<label class="pvrow"><input type="checkbox" data-li="${i}" ${pvHid(l)?'':'checked'}><i style="background:${l.col}"></i><span>${esc(l.nm)}<small>${plans.filter(p=>p.on).length>1?esc(l.p.name)+' · ':''}${l.cnt}</small></span></label>`);
+ if(PV.hb.length)rows.unshift(`<label class="pvrow"><input type="checkbox" data-li="blk" ${plv.blk?'checked':''}><i style="background:#34c759"></i><span>Блоки на бурение<small>${PV.hb.length} · цвет — разбивка, перебур, недобур</small></span></label>`);ll.innerHTML=rows.join('')||'<p class="pvl">Слоёв нет</p>'}
+$('pv_lay').addEventListener('click',()=>{const el=$('pv_layers');el.hidden=!el.hidden;if(!el.hidden)pvLayers()});
+$('pv_lx').addEventListener('click',()=>$('pv_layers').hidden=true);
+$('pv_ll').addEventListener('change',e=>{const t=e.target.closest('[data-li]');if(!t)return;if(t.dataset.li==='blk')plv.blk=t.checked;else{const l=PV.L[+t.dataset.li],p=l.p;p.hid=p.hid||[];if(t.checked)p.hid=p.hid.filter(x=>x!==l.nm);else if(!p.hid.includes(l.nm))p.hid.push(l.nm)}savePlans();pvDraw()});
+function pvAll(on){for(const l of PV.L){const p=l.p;p.hid=p.hid||[];if(on)p.hid=p.hid.filter(x=>x!==l.nm);else if(!p.hid.includes(l.nm))p.hid.push(l.nm)}plv.blk=on;savePlans();pvLayers();pvDraw()}
+$('pv_lall').addEventListener('click',()=>pvAll(true));$('pv_lnone').addEventListener('click',()=>pvAll(false));
+/* gestures */
+{const cv=$('pv_cv'),P=new Map();let g=null,lastTap=0;
+ const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ const zoomAt=(X,Y,f)=>{const k2=Math.max(1e-4,Math.min(PV.k*f,500));const wx=(X-PV.tx)/PV.k,wy=(Y-PV.ty)/PV.k;PV.k=k2;PV.tx=X-wx*k2;PV.ty=Y-wy*k2;pvDraw()};
+ const start=()=>{const a=[...P.values()];if(a.length===1)g={m:1,x:a[0].x,y:a[0].y,tx:PV.tx,ty:PV.ty,t:Date.now(),mv:g&&g.m===2?1:0};else if(a.length>=2){const[p,q]=a;g={m:2,d:Math.hypot(p.x-q.x,p.y-q.y)||1,cx:(p.x+q.x)/2,cy:(p.y+q.y)/2,k:PV.k,tx:PV.tx,ty:PV.ty,mv:1}}};
+ cv.addEventListener('pointerdown',e=>{if(!PV)return;e.preventDefault();cv.setPointerCapture(e.pointerId);P.set(e.pointerId,pos(e));start()});
+ cv.addEventListener('pointermove',e=>{if(!PV||!P.has(e.pointerId)||!g)return;P.set(e.pointerId,pos(e));const a=[...P.values()];
+  if(g.m===1&&a.length===1){const dx=a[0].x-g.x,dy=a[0].y-g.y;if(!g.mv&&Math.hypot(dx,dy)<7)return;g.mv=1;PV.tx=g.tx+dx;PV.ty=g.ty+dy;pvDraw()}
+  else if(g.m===2&&a.length>=2){const[p,q]=a,d=Math.hypot(p.x-q.x,p.y-q.y),cx=(p.x+q.x)/2,cy=(p.y+q.y)/2;const k2=Math.max(1e-4,Math.min(g.k*d/g.d,500));const wx=(g.cx-g.tx)/g.k,wy=(g.cy-g.ty)/g.k;PV.k=k2;PV.tx=cx-wx*k2;PV.ty=cy-wy*k2;pvDraw()}});
+ const end=e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);P.delete(e.pointerId);
+  if(g&&g.m===1&&!g.mv&&P.size===0&&Date.now()-g.t<400&&e.type==='pointerup'){const now=Date.now();if(now-lastTap<300&&!PV.ms){zoomAt(p.x,p.y,2);lastTap=0}else{lastTap=now;pvTap(p.x,p.y)}}
+  if(P.size)start();else g=null};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ cv.addEventListener('wheel',e=>{if(!PV)return;e.preventDefault();const p=pos(e);zoomAt(p.x,p.y,Math.exp(-e.deltaY*0.0015))},{passive:false});
+ addEventListener('resize',()=>{if(PV)pvDraw()})}
+
+let sub='';function route(){let h=location.hash.slice(1);sub='';if(/^set(-|$)/.test(h)){sub=h.slice(4);h='set'}tab=['day','obj','blk','rep','diary','set','scan','plan'].includes(h)?h:'day';$('setlink').toggleAttribute('aria-current',tab==='set');$('dlink').toggleAttribute('aria-current',tab==='diary');$('scanlink').toggleAttribute('aria-current',tab==='scan');document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===(tab==='plan'?'blk':tab)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
 addEventListener('hashchange',route);
 route();syncNote();gBoot();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
