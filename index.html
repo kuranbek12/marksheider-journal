@@ -183,6 +183,17 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
 #mv_box{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-bottom:env(safe-area-inset-bottom,0px)}
 .mvb{min-width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
 .mvn{position:absolute;top:50%;left:10px;transform:translateY(-50%)}
+.dlink{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:99px;background:var(--dk);color:#ffd9b8;text-decoration:none;font-size:13px;font-weight:600;flex:none}
+.dlink svg{width:18px;height:18px}
+@media(max-width:400px){#sync.ok span{display:none}#sync.ok{padding:8px}}@media(max-width:340px){.dlink span{display:none}.dlink{width:34px;padding:0;justify-content:center}}
+body.diary .tabs a[aria-current]{color:var(--mut)}
+.dhero{margin-top:12px;padding:16px 18px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#3b2a1f,#1d232b 70%);box-shadow:0 6px 20px rgba(29,35,43,.18)}
+.dhero h2{margin:6px 0 4px;color:#fff;font-size:26px}.dhero p{margin:0;color:#d5c7bb;font-size:15px}
+.dmon{font-weight:700;font-size:15px;color:var(--mut);margin:20px 4px 8px;text-transform:uppercase;letter-spacing:.04em}
+.de{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer}
+.dd{text-align:center;border-right:1px solid var(--line);padding-right:10px}.dd b{display:block;font-size:30px;line-height:1;color:var(--acc)}.dd span{font-size:12px;color:var(--mut)}.dd em{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--acc);margin-top:4px}
+.db h3{margin:0 0 4px;font-size:17px;line-height:1.25}.db p{margin:0;color:light-dark(#3a3a3c,#d1d1d6);font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.de .mstrip .mth.sm{width:64px;height:64px}
 #inst{margin-top:12px;padding:14px 16px;background:var(--accs);border-radius:16px}
 @media(prefers-reduced-motion:reduce){#msg{transition:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
@@ -191,7 +202,7 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
 </head>
 <body>
 <div class="wrap">
- <div class="top"><img src="icon-192.png" alt=""><h1>Журнал<span>маркшейдера</span></h1><div id="sync"><i></i><span>Загрузка…</span></div></div>
+ <div class="top"><img src="icon-192.png" alt=""><h1>Журнал<span>маркшейдера</span></h1><a href="#diary" class="dlink" id="dlink" aria-label="Дневник"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M12 7.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 9.6l2-.3z" fill="currentColor" stroke="none"/></svg><span>Дневник</span></a><div id="sync"><i></i><span>Загрузка…</span></div></div>
 
  <div id="inst" hidden>Чтобы установить на iPhone: нажмите <b>«Поделиться»</b> внизу Safari, затем <b>«На экран „Домой“»</b>. После этого журнал работает без интернета. <button class="lnk" id="instx" style="display:block">Понятно</button></div>
  <section data-tab="day">
@@ -217,6 +228,15 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
   <div class="ocards" id="ocards"></div>
   <h2 id="hh">История</h2>
   <div id="hist"></div>
+ </section>
+
+ <section data-tab="diary" hidden>
+  <div class="dhero"><a href="#day" class="lnk" style="color:#ffd9b8;padding:0;min-height:0">‹ К работе</a><h2>Дневник</h2><p>Интересные моменты — чтобы через годы открыть и вспомнить.</p><div id="d_sum" style="font-weight:600;margin-top:6px"></div></div>
+  <div id="d_otd"></div>
+  <input id="d_q" placeholder="Поиск по дневнику" aria-label="Поиск по дневнику" style="margin-top:16px">
+  <div class="chips" id="d_years" style="margin-top:10px"></div>
+  <div id="d_list" style="margin-top:6px"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><button class="btn line" id="d_rand">🎲 Случайное воспоминание</button><button class="btn line" id="d_zip">Сохранить дневник с фото (ZIP)</button></div>
  </section>
 
  <section data-tab="blk" hidden>
@@ -351,6 +371,18 @@ td.pb{color:var(--red);font-weight:600}td.nb{color:#2f6bd0;font-weight:600}td.ok
   <div class="foot"><button class="btn line" id="ib_jpg">Фото</button><button class="btn red" id="ib_pdf">Отправить PDF</button></div>
  </div>
 </div>
+<div class="sheet" id="dsheet" hidden role="dialog" aria-modal="true" aria-labelledby="d_stitle">
+ <div class="pn">
+  <div class="hd"><h3 id="d_stitle">Новое воспоминание</h3><button class="ib" id="d_close" aria-label="Закрыть">×</button></div>
+  <label class="lb" for="d_date">Дата</label><input id="d_date" type="date" style="max-width:220px">
+  <label class="lb" for="d_title">Заголовок</label><input id="d_title" placeholder="напр. Первый взрыв на гор. 540" autocomplete="off">
+  <label class="lb" for="d_text">Что произошло</label><textarea id="d_text" rows="7" placeholder="Опишите момент: кто был рядом, что запомнилось…"></textarea>
+  <span class="lb">Фото и видео <span id="d_mcount"></span></span>
+  <div class="mgrid" id="d_media"></div>
+  <div style="display:flex;gap:6px 16px;margin-top:8px;flex-wrap:wrap;align-items:center"><label class="btn line" for="d_mfile">📷 Снять или выбрать</label><input type="file" id="d_mfile" accept="image/*,video/*" multiple hidden><button class="lnk" id="d_mshare" type="button" hidden>Отправить все</button></div>
+  <div class="foot"><button class="btn line" id="d_del" hidden>Удалить</button><button class="btn red" id="d_save">Сохранить</button></div>
+ </div>
+</div>
 <div id="mv" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото">
  <div class="mvbar"><button class="mvb" id="mv_close" aria-label="Закрыть">×</button><span id="mv_n"></span><button class="mvb" id="mv_share" aria-label="Отправить" style="font-size:16px;width:auto;padding:0 14px">Отправить</button></div>
  <div id="mv_box"></div>
@@ -458,9 +490,9 @@ function openSheet(ed){lastFocus=document.activeElement;mediaReset([]);sEdit=nul
  $('s_blank').hidden=!(sEdit&&sA===IND);$('s_title').textContent=sA===IND?(sEdit?'Изменить указание':'Новое указание'):sEdit?'Изменить запись':sDate===ds(new Date())?'Новая запись':'Запись на '+hum(sDate);$('s_del').hidden=!sEdit;
  pressK();pressA();pressS();fillHp();$('sheet').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>(sA===IND?$('s_to'):$('s_obj').value?$('s_hf'):$('s_obj')).focus({preventScroll:true}),30)}
 function closeSheet(){$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus?.()}
-$('fab').addEventListener('click',()=>openSheet());$('s_close').addEventListener('click',closeSheet);
+$('fab').addEventListener('click',()=>tab==='diary'?openDSheet():openSheet());$('s_close').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mv').hidden)closeViewer();else if(!$('ib').hidden)closeBlank();else if(!$('sheet').hidden)closeSheet()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mv').hidden)closeViewer();else if(!$('dsheet').hidden)closeDSheet();else if(!$('ib').hidden)closeBlank();else if(!$('sheet').hidden)closeSheet()});
 $('s_save').addEventListener('click',async()=>{const obj=$('s_obj').value.trim(),hf=num($('s_hf').value),hp=num($('s_hp').value),vol=num($('s_vol').value);
  const isI=sA===IND;
  if(!obj&&!isI){msg('Укажите объект');$('s_obj').focus();return}
@@ -564,9 +596,9 @@ async function give(blob,name,title){const file=new File([blob],name,{type:blob.
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return true}
 $('xl').addEventListener('click',async()=>{const R=repData();const bl=book();await give(new Blob([bl],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`otchet_${R.f||''}_${R.t||''}.xlsx`,'Отчёт маркшейдера')});
 $('sh').addEventListener('click',async()=>{const t=$('rtext').textContent;if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Текст скопирован')}catch(e){msg('Не удалось отправить')}});
-$('bk').addEventListener('click',async()=>{const data=JSON.stringify({app:'mk-journal',v:2,saved:new Date().toISOString(),days,blocks,prof:prof(),sig:localStorage.getItem(SIG)||''});const ok=await give(new Blob([data],{type:'application/json'}),`zhurnal_kopiya_${ds(new Date())}.json`,'Копия журнала');if(ok){localStorage.setItem(LB,new Date().toISOString());syncNote();msg('Копия сохранена')}});
+$('bk').addEventListener('click',async()=>{const data=JSON.stringify({app:'mk-journal',v:2,saved:new Date().toISOString(),days,blocks,diary,prof:prof(),sig:localStorage.getItem(SIG)||''});const ok=await give(new Blob([data],{type:'application/json'}),`zhurnal_kopiya_${ds(new Date())}.json`,'Копия журнала');if(ok){localStorage.setItem(LB,new Date().toISOString());syncNote();msg('Копия сохранена')}});
 $('rs').addEventListener('change',async()=>{const fl=$('rs').files[0];if(!fl)return;
- if(/\.zip$/i.test(fl.name)||fl.type.includes('zip')){$('rs').value='';msg('Восстанавливаю фото…');try{const n=await importZip(await fl.arrayBuffer());msg(n?`Восстановлено фото и видео: ${n}`:'Новых фото не найдено. Сначала восстановите копию журнала, потом ZIP');render()}catch(e){msg('Не удалось прочитать ZIP')}return}const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),src=j.days||j;let nr=0,nt=0;for(const[k,v]of Object.entries(src)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!v)continue;const d=D(k);for(const r of v.recs||[])if(r&&r.id&&!d.recs.some(x=>x.id===r.id)){d.recs.push(r);nr++}for(const t of v.tasks||[])if(t&&t.id&&!d.tasks.some(x=>x.id===t.id)){d.tasks.push(t);nt++}}if(j.prof&&!localStorage.getItem(PROF))localStorage.setItem(PROF,JSON.stringify(j.prof));if(j.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,j.sig);fillProf();let nb=0;for(const b of j.blocks||[]){if(!b||!b.id||!Array.isArray(b.holes))continue;const ex=blocks.find(x=>x.id===b.id);if(!ex){blocks.push(b);nb++}else for(const[k,v]of Object.entries(b.f||{}))if(!ex.f[k])ex.f[k]=v}if(nb||(j.blocks||[]).length)saveB();put(ds(new Date()));msg(`Восстановлено: ${nr} записей, ${nt} работ`+(nb?`, ${nb} блоков`:''))}catch(e){msg('Файл не похож на копию журнала')}};rd.readAsText(fl);$('rs').value=''});
+ if(/\.zip$/i.test(fl.name)||fl.type.includes('zip')){$('rs').value='';msg('Восстанавливаю фото…');try{const n=await importZip(await fl.arrayBuffer());msg(n?`Восстановлено фото и видео: ${n}`:'Новых фото не найдено. Сначала восстановите копию журнала, потом ZIP');render()}catch(e){msg('Не удалось прочитать ZIP')}return}const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),src=j.days||j;let nr=0,nt=0;for(const[k,v]of Object.entries(src)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!v)continue;const d=D(k);for(const r of v.recs||[])if(r&&r.id&&!d.recs.some(x=>x.id===r.id)){d.recs.push(r);nr++}for(const t of v.tasks||[])if(t&&t.id&&!d.tasks.some(x=>x.id===t.id)){d.tasks.push(t);nt++}}if(j.prof&&!localStorage.getItem(PROF))localStorage.setItem(PROF,JSON.stringify(j.prof));if(j.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,j.sig);fillProf();let nd=0;for(const e of j.diary||[])if(e&&e.id&&!diary.some(x=>x.id===e.id)){diary.push(e);nd++}if(nd)saveDiary();let nb=0;for(const b of j.blocks||[]){if(!b||!b.id||!Array.isArray(b.holes))continue;const ex=blocks.find(x=>x.id===b.id);if(!ex){blocks.push(b);nb++}else for(const[k,v]of Object.entries(b.f||{}))if(!ex.f[k])ex.f[k]=v}if(nb||(j.blocks||[]).length)saveB();put(ds(new Date()));msg(`Восстановлено: ${nr} записей, ${nt} работ`+(nb?`, ${nb} блоков`:'')+(nd?`, ${nd} в дневнике`:''))}catch(e){msg('Файл не похож на копию журнала')}};rd.readAsText(fl);$('rs').value=''});
 /* ---------- blocks: drilling project from DXF/DWG ---------- */
 const BK='mk.blocks';let blocks=[];try{blocks=JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){blocks=[]}
 function saveB(){try{localStorage.setItem(BK,JSON.stringify(blocks))}catch(e){msg('Память телефона заполнена')}}
@@ -849,47 +881,53 @@ async function prepMedia(file){const isV=/^video\//.test(file.type)||/\.(mov|mp4
  if(isV){const f=await videoFrame(file),cv=f.cv||playIcon();return{id:uid(),t:'v',blob:file,type:file.type||'video/mp4',thumb:await canvasBlob(cv,0.7),dur:Number.isFinite(f.dur)?Math.round(f.dur):null,size:file.size,name:file.name}}
  const im=await loadImage(file),big=drawScaled(im,im.naturalWidth,im.naturalHeight,2000),blob=await canvasBlob(big,0.82),th=drawScaled(im,im.naturalWidth,im.naturalHeight,360);
  return{id:uid(),t:'i',blob,type:'image/jpeg',thumb:await canvasBlob(th,0.7),size:blob.size,name:file.name}}
-/* sheet media state */
-let sMedia=[],sMediaNew=new Map();
-function mediaReset(list){sMedia=(list||[]).map(m=>({id:m.id,t:m.t,dur:m.dur}));sMediaNew=new Map();renderSM()}
-function renderSM(){$('s_mshare').hidden=!sMedia.length;$('s_mcount').textContent=sMedia.length?`(${sMedia.length})`:'';
- $('s_media').innerHTML=sMedia.map((m,i)=>{const nw=sMediaNew.get(m.id);return `<div class="mth ${m.t==='v'?'vid':''}"><button type="button" class="mopen" data-mi="${i}" aria-label="Открыть">${nw?`<img src="${nw.url}" alt="">`:`<img data-th="${esc(m.id)}" alt="">`}${m.t==='v'?`<span class="vd">▶${m.dur?' '+Math.floor(m.dur/60)+':'+pad(m.dur%60):''}</span>`:''}</button><button type="button" class="mdel" data-md="${i}" aria-label="Убрать">×</button></div>`}).join('');hydrate($('s_media'))}
-$('s_mfile').addEventListener('change',async()=>{const fs_=[...$('s_mfile').files];$('s_mfile').value='';if(!fs_.length)return;msg(fs_.length>1?`Обрабатываю ${fs_.length} файла…`:'Обрабатываю…');
- for(const f of fs_){if(f.size>300*1024*1024){msg(`Видео «${f.name}» больше 300 МБ — снимите короче`);continue}try{const m=await prepMedia(f);m.url=URL.createObjectURL(m.thumb);sMediaNew.set(m.id,m);sMedia.push({id:m.id,t:m.t,dur:m.dur})}catch(e){msg('Не удалось открыть файл '+f.name)}}
- renderSM();$('msg').classList.remove('on')});
-$('s_media').addEventListener('click',e=>{const d=e.target.closest('[data-md]');if(d){const i=+d.dataset.md,[m]=sMedia.splice(i,1);sMediaNew.delete(m.id);renderSM();return}
- const o=e.target.closest('[data-mi]');if(o)openViewer(sMedia,+o.dataset.mi)});
-async function mediaCommit(){const keep=new Set(sMedia.map(m=>m.id));for(const[id,m]of sMediaNew)if(keep.has(id)){await mput({id,t:m.t,blob:m.blob,type:m.type,thumb:m.thumb,size:m.size,dur:m.dur,name:m.name,at:new Date().toISOString()});thumbURL.set(id,m.url)}
- sMediaNew=new Map();return sMedia.map(m=>Object.assign({id:m.id,t:m.t},m.dur?{dur:m.dur}:{}))}
-/* garbage: blobs not referenced by any record */
-async function mediaGC(){try{const used=new Set();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])used.add(m.id);for(const k of await mkeys())if(!used.has(k)){await mdel(k);thumbURL.delete(k)}}catch(e){}}
+/* media editors (record sheet and diary sheet) */
+const EDS=[];
+function MediaEd(ids){const E={list:[],nw:new Map()};EDS.push(E);
+ E.reset=l=>{E.list=(l||[]).map(m=>({id:m.id,t:m.t,dur:m.dur}));E.nw=new Map();E.render()};
+ E.render=()=>{$(ids.share).hidden=!E.list.length;$(ids.count).textContent=E.list.length?`(${E.list.length})`:'';
+  $(ids.grid).innerHTML=E.list.map((m,i)=>{const nw=E.nw.get(m.id);return `<div class="mth ${m.t==='v'?'vid':''}"><button type="button" class="mopen" data-mi="${i}" aria-label="Открыть">${nw?`<img src="${nw.url}" alt="">`:`<img data-th="${esc(m.id)}" alt="">`}${m.t==='v'?`<span class="vd">▶${m.dur?' '+Math.floor(m.dur/60)+':'+pad(m.dur%60):''}</span>`:''}</button><button type="button" class="mdel" data-md="${i}" aria-label="Убрать">×</button></div>`}).join('');hydrate($(ids.grid))};
+ $(ids.file).addEventListener('change',async()=>{const fs_=[...$(ids.file).files];$(ids.file).value='';if(!fs_.length)return;msg(fs_.length>1?`Обрабатываю ${fs_.length} файла…`:'Обрабатываю…');
+  for(const f of fs_){if(f.size>300*1024*1024){msg(`Видео «${f.name}» больше 300 МБ — снимите короче`);continue}try{const m=await prepMedia(f);m.url=URL.createObjectURL(m.thumb);E.nw.set(m.id,m);E.list.push({id:m.id,t:m.t,dur:m.dur})}catch(e){msg('Не удалось открыть файл '+f.name)}}
+  E.render();$('msg').classList.remove('on')});
+ $(ids.grid).addEventListener('click',e=>{const d=e.target.closest('[data-md]');if(d){const i=+d.dataset.md,[m]=E.list.splice(i,1);E.nw.delete(m.id);E.render();return}
+  const o=e.target.closest('[data-mi]');if(o)openViewer(E.list,+o.dataset.mi)});
+ $(ids.share).addEventListener('click',()=>shareMedia(E.list));
+ E.commit=async()=>{const keep=new Set(E.list.map(m=>m.id));for(const[id,m]of E.nw)if(keep.has(id)){await mput({id,t:m.t,blob:m.blob,type:m.type,thumb:m.thumb,size:m.size,dur:m.dur,name:m.name,at:new Date().toISOString()});thumbURL.set(id,m.url)}
+  E.nw=new Map();return E.list.map(m=>Object.assign({id:m.id,t:m.t},m.dur?{dur:m.dur}:{}))};
+ return E}
+const pending=id=>{for(const E of EDS){const m=E.nw.get(id);if(m)return m}return null};
+const recEd=MediaEd({grid:'s_media',count:'s_mcount',file:'s_mfile',share:'s_mshare'});
+const mediaReset=l=>recEd.reset(l),mediaCommit=()=>recEd.commit();
+/* every media id that something still uses */
+function usedMedia(){const used=new Set();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])used.add(m.id);for(const e of diary)for(const m of e.media||[])used.add(m.id);return used}
+async function mediaGC(){try{const used=usedMedia();for(const k of await mkeys())if(!used.has(k)){await mdel(k);thumbURL.delete(k)}}catch(e){}}
 setTimeout(mediaGC,4000);
 /* viewer */
 let mvList=[],mvI=0,mvURL='';
 async function openViewer(list,i){mvList=list;mvI=i;$('mv').hidden=false;document.body.style.overflow='hidden';await mvShow()}
 async function mvShow(){const m=mvList[mvI];if(!m)return;if(mvURL){URL.revokeObjectURL(mvURL);mvURL=''}
- const nw=sMediaNew.get(m.id),o=nw||await mget(m.id).catch(()=>null);$('mv_n').textContent=`${mvI+1} / ${mvList.length}`;$('mv_prev').hidden=$('mv_next').hidden=mvList.length<2;
+ const o=pending(m.id)||await mget(m.id).catch(()=>null);$('mv_n').textContent=`${mvI+1} / ${mvList.length}`;$('mv_prev').hidden=$('mv_next').hidden=mvList.length<2;
  if(!o){$('mv_box').innerHTML='<p style="color:#fff">Файл не найден в телефоне</p>';return}
  mvURL=URL.createObjectURL(o.blob);$('mv_box').innerHTML=o.t==='v'?`<video src="${mvURL}" controls playsinline style="max-width:100%;max-height:100%"></video>`:`<img src="${mvURL}" alt="" style="max-width:100%;max-height:100%;object-fit:contain">`}
-function closeViewer(){$('mv').hidden=true;$('mv_box').innerHTML='';if(mvURL){URL.revokeObjectURL(mvURL);mvURL=''}if($('sheet').hidden&&$('ib').hidden)document.body.style.overflow=''}
+function closeViewer(){$('mv').hidden=true;$('mv_box').innerHTML='';if(mvURL){URL.revokeObjectURL(mvURL);mvURL=''}if($('sheet').hidden&&$('ib').hidden&&$('dsheet').hidden)document.body.style.overflow=''}
 $('mv_close').addEventListener('click',closeViewer);
 $('mv_prev').addEventListener('click',()=>{mvI=(mvI-1+mvList.length)%mvList.length;mvShow()});$('mv_next').addEventListener('click',()=>{mvI=(mvI+1)%mvList.length;mvShow()});
-$('mv_share').addEventListener('click',async()=>{const m=mvList[mvI],o=sMediaNew.get(m.id)||await mget(m.id).catch(()=>null);if(!o)return;const ext=extOf(o);await give(o.blob instanceof Blob?new Blob([o.blob],{type:o.type}):o.blob,`foto_${m.id}.${ext}`,'Фото')});
+$('mv_share').addEventListener('click',async()=>{const m=mvList[mvI],o=pending(m.id)||await mget(m.id).catch(()=>null);if(!o)return;await give(o.blob instanceof File?o.blob:new Blob([o.blob],{type:o.type}),`foto_${m.id}.${extOf(o)}`,'Фото')});
 {let sx=null;$('mv_box').addEventListener('touchstart',e=>{sx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});$('mv_box').addEventListener('touchend',e=>{if(sx==null||mvList.length<2)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){mvI=(mvI+(dx<0?1:-1)+mvList.length)%mvList.length;mvShow()}sx=null})}
-/* feed thumbnails */
+/* thumbnails in lists */
 function recMedia(r){const M=r.media||[];if(!M.length)return'';return `<span class="mstrip">${M.slice(0,4).map((m,i)=>`<span class="mth sm ${m.t==='v'?'vid':''}" data-rv="${i}"><img data-th="${esc(m.id)}" alt="">${m.t==='v'?'<span class="vd">▶</span>':''}</span>`).join('')}${M.length>4?`<span class="more">+${M.length-4}</span>`:''}</span>`}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-rv]');if(!t)return;const b=t.closest('[data-ed]');if(!b)return;e.stopPropagation();e.preventDefault();const r=(days[b.dataset.d]?.recs||[]).find(x=>x.id===b.dataset.ed);if(r&&r.media)openViewer(r.media,+t.dataset.rv)},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rv]');if(!t)return;const b=t.closest('[data-ed],[data-de]');if(!b)return;e.stopPropagation();e.preventDefault();
+ const r=b.dataset.de?diary.find(x=>x.id===b.dataset.de):(days[b.dataset.d]?.recs||[]).find(x=>x.id===b.dataset.ed);if(r&&r.media)openViewer(r.media,+t.dataset.rv)},true);
 new MutationObserver(()=>hydrate()).observe(document.body,{childList:true,subtree:true});
-/* share all media of a record */
-async function shareRecMedia(list){const files=[];for(const m of list){const o=sMediaNew.get(m.id)||await mget(m.id).catch(()=>null);if(o)files.push(new File([o.blob],`${m.id}.${extOf(o)}`,{type:o.type}))}
+async function shareMedia(list){const files=[];for(const m of list){const o=pending(m.id)||await mget(m.id).catch(()=>null);if(o)files.push(new File([o.blob],`${m.id}.${extOf(o)}`,{type:o.type}))}
  if(!files.length)return;if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e&&e.name==='AbortError')return}}for(const f of files)await give(f,f.name,'Фото')}
-$('s_mshare').addEventListener('click',()=>shareRecMedia(sMedia));
 /* zip export / import of media */
 const safeName=s=>String(s||'').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40);
 $('mzip').addEventListener('click',async()=>{const R=repData(),items=[];for(const r of R.rs)for(const m of r.media||[])items.push([r,m]);if(!items.length){msg('За этот период фото и видео нет');return}
  msg(`Собираю ${items.length} файлов…`);const files=[];for(const[r,m]of items){const o=await mget(m.id).catch(()=>null);if(!o)continue;const ext=extOf(o);files.push({name:`${r.date}_${(r.time||'').replace(':','-')}_${safeName(r.obj||r.act)}_${m.id}.${ext}`,data:new Uint8Array(await o.blob.arrayBuffer())})}
  await give(zip(files),`foto_${R.f||''}_${R.t||''}.zip`,'Фото и видео')});
-async function importZip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let p=0,n=0;const known=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])known.set(m.id,m);
+async function importZip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let p=0,n=0;const known=new Map();for(const d of Object.values(days))for(const r of d.recs||[])for(const m of r.media||[])known.set(m.id,m);for(const e of diary)for(const m of e.media||[])known.set(m.id,m);
  while(p+30<=buf.byteLength&&dv.getUint32(p,true)===0x04034b50){const sz=dv.getUint32(p+18,true),nl=dv.getUint16(p+26,true),xl=dv.getUint16(p+28,true),name=dec.decode(u8.subarray(p+30,p+30+nl)),st=p+30+nl+xl,data=u8.slice(st,st+sz);p=st+sz;
   const id=(name.match(/_([a-z0-9]+)\.(jpg|jpeg|mp4|mov|m4v|webm)$/i)||[])[1],m=id&&known.get(id);if(!m)continue;if(await mget(id).catch(()=>null))continue;
   const isV=m.t==='v',type=isV?(/\.mov$/i.test(name)?'video/quicktime':/\.webm$/i.test(name)?'video/webm':'video/mp4'):'image/jpeg',file=new File([data],name,{type});let thumb;
@@ -898,9 +936,55 @@ async function importZip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),
  return n}
 async function storageNote(){try{const e=await navigator.storage.estimate();const mb=x=>Math.round(x/1048576);$('snote').textContent=`Занято в телефоне: ${mb(e.usage||0)} МБ${e.quota?` из ~${mb(e.quota)} МБ`:''}`}catch(e){}}
 
+/* ---------- личный дневник ---------- */
+const DK='mk.diary';let diary=[];try{diary=JSON.parse(localStorage.getItem(DK)||'[]')}catch(e){diary=[]}
+function saveDiary(){try{localStorage.setItem(DK,JSON.stringify(diary))}catch(e){msg('Память телефона заполнена')}}
+const MONS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const yearsAgo=n=>n===1?'Год назад':`${n} ${plural(n,'год','года','лет')} назад`;
+let dYear='all';
+function deCard(e,ago){const d=pd(e.date);return `<article class="de" data-de="${esc(e.id)}" tabindex="0"><div class="dd"><b>${d.getDate()}</b><span>${MONS[d.getMonth()]} ${d.getFullYear()}</span>${ago?`<em>${ago}</em>`:''}</div><div class="db">${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.text?`<p>${esc(e.text)}</p>`:''}${recMedia(e)}</div></article>`}
+function renderDiary(){const td=ds(new Date()),md=td.slice(5),q=$('d_q').value.trim().toLowerCase();
+ const otd=diary.filter(e=>e.date.slice(5)===md&&e.date<td.slice(0,4)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('d_otd').innerHTML=otd.length?`<h2 style="margin-top:18px">В этот день</h2>`+otd.map(e=>deCard(e,yearsAgo(+td.slice(0,4)-+e.date.slice(0,4)))).join(''):'';
+ const ys=[...new Set(diary.map(e=>e.date.slice(0,4)))].sort().reverse();if(dYear!=='all'&&!ys.includes(dYear))dYear='all';
+ $('d_years').innerHTML=ys.length>1?['all',...ys].map(y=>`<button class="chip" data-y="${y}" aria-pressed="${dYear===y}">${y==='all'?'Все годы':y}</button>`).join(''):'';
+ const L=diary.filter(e=>(dYear==='all'||e.date.startsWith(dYear))&&(!q||(e.title+' '+e.text).toLowerCase().includes(q))).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
+ const nM=diary.reduce((s,e)=>s+(e.media||[]).length,0);$('d_sum').textContent=diary.length?`${diary.length} ${plural(diary.length,'запись','записи','записей')} · ${nM} фото и видео`:'';
+ let o='',last='';for(const e of L){const k=e.date.slice(0,7);if(k!==last){const d=pd(e.date);o+=`<div class="dmon">${MONN[d.getMonth()]} ${d.getFullYear()}</div>`;last=k}o+=deCard(e)}
+ $('d_list').innerHTML=o||`<div class="empty">${diary.length?'Ничего не найдено.':'Здесь будут ваши интересные моменты: случаи на работе, люди, природа, взрывы, техника. Нажмите «+» внизу, добавьте текст, фото или видео — а через годы откроете и вспомните.'}</div>`;
+ $('d_rand').hidden=diary.length<3}
+const MONN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+$('d_years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){dYear=b.dataset.y;renderDiary()}});
+$('d_q').addEventListener('input',renderDiary);
+const openDE=e=>{const c=e.target.closest('[data-de]');if(c&&!e.target.closest('[data-rv]'))openDSheet(c.dataset.de)};
+$('d_list').addEventListener('click',openDE);$('d_otd').addEventListener('click',openDE);
+$('d_rand').addEventListener('click',()=>{const e=diary[Math.floor(Math.random()*diary.length)];if(e)openDSheet(e.id)});
+/* entry sheet */
+const dEd=MediaEd({grid:'d_media',count:'d_mcount',file:'d_mfile',share:'d_mshare'});
+let dEdit=null;
+function openDSheet(id){dEdit=id||null;const e=id?diary.find(x=>x.id===id):null;
+ $('d_date').value=e?e.date:ds(new Date());$('d_title').value=e?.title||'';$('d_text').value=e?.text||'';dEd.reset(e?.media);
+ $('d_stitle').textContent=e?'Воспоминание':'Новое воспоминание';$('d_del').hidden=!e;$('dsheet').hidden=false;document.body.style.overflow='hidden';
+ if(!e)setTimeout(()=>$('d_title').focus({preventScroll:true}),30)}
+function closeDSheet(){$('dsheet').hidden=true;if($('sheet').hidden)document.body.style.overflow=''}
+$('d_close').addEventListener('click',closeDSheet);$('dsheet').addEventListener('click',e=>{if(e.target===$('dsheet'))closeDSheet()});
+$('d_save').addEventListener('click',async()=>{const title=$('d_title').value.trim(),text=$('d_text').value.trim();
+ if(!title&&!text&&!dEd.list.length){msg('Напишите что-нибудь или добавьте фото');return}
+ let media;try{media=await dEd.commit()}catch(e){msg('Не удалось сохранить фото: память телефона заполнена?');return}
+ const old=dEdit?diary.find(x=>x.id===dEdit):null,e={id:old?.id||uid(),date:$('d_date').value||ds(new Date()),time:old?.time||now(),title,text,media,upd:new Date().toISOString()};
+ if(old)diary[diary.indexOf(old)]=e;else diary.push(e);saveDiary();closeDSheet();renderDiary();msg(old?'Сохранено':'Момент сохранён')});
+$('d_del').addEventListener('click',()=>{const i=diary.findIndex(x=>x.id===dEdit);if(i<0)return;if(!confirm('Удалить это воспоминание вместе с фото и видео?'))return;const[e]=diary.splice(i,1);saveDiary();closeDSheet();renderDiary();msg('Удалено',()=>{diary.splice(i,0,e);saveDiary();renderDiary()});setTimeout(mediaGC,9000)});
+/* zip of the whole diary: text + photos + videos */
+$('d_zip').addEventListener('click',async()=>{if(!diary.length){msg('Дневник пока пуст');return}msg('Собираю дневник…');
+ const L=diary.slice().sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))),files=[],txt=['ДНЕВНИК',''];
+ for(const e of L){const names=[];for(const m of e.media||[]){const o=await mget(m.id).catch(()=>null);if(!o)continue;const nm=`dnevnik/${e.date}_${safeName(e.title||'moment')}_${m.id}.${extOf(o)}`;names.push(nm.slice(8));files.push({name:nm,data:new Uint8Array(await o.blob.arrayBuffer())})}
+  txt.push(`${hum(e.date)}${e.title?' — '+e.title:''}`,e.text||'',names.length?'Файлы: '+names.join(', '):'','----------','')}
+ files.unshift({name:'dnevnik/dnevnik.txt',data:txt.join('\r\n')});
+ await give(zip(files),`dnevnik_${ds(new Date())}.zip`,'Дневник')});
+
 /* ---------- routing ---------- */
-function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else renderRep();if(!$('sheet').hidden)recent()}
-function route(){const h=location.hash.slice(1);tab=['day','obj','blk','rep'].includes(h)?h:'day';document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
+function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else renderRep();if(!$('sheet').hidden)recent()}
+function route(){const h=location.hash.slice(1);tab=['day','obj','blk','rep','diary'].includes(h)?h:'day';document.body.classList.toggle('diary',tab==='diary');document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
 addEventListener('hashchange',route);
 route();syncNote();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
