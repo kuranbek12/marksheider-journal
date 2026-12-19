@@ -135,8 +135,8 @@ tr:last-child td{border-bottom:0}
 .seg button{border:0;background:none;min-height:40px;border-radius:9px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .mapw{position:relative;margin-top:12px;background:var(--card);border-radius:16px;overflow:hidden}
-.svgw{overflow:auto;max-height:62vh;background:var(--card);border-radius:16px;-webkit-overflow-scrolling:touch}
-.svgw svg{touch-action:manipulation}
+.svgw{overflow:hidden;height:min(62vh,560px);background:var(--card);border-radius:16px;touch-action:none;-webkit-user-select:none;user-select:none}
+#bl_imp .svgw,.oc .svgw{height:auto;touch-action:auto}
 .zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;border-radius:12px;border:0;background:var(--dk);color:#fff;font-size:24px;cursor:pointer;opacity:.9}
 .ct{fill:none;stroke:light-dark(#9aa3ad,#5d6670)}
@@ -512,7 +512,7 @@ body.pvon{overflow:hidden}
    <button class="btn line" id="bv_ind" style="width:100%;margin-top:10px">📝 Выдать указание по блоку</button>
    <div class="seg" id="bv_mode" style="margin-top:14px"><button data-m="r">Разбивка</button><button data-m="d">Глубина</button></div>
    <div class="rzq" id="rzq"><label for="rz_n">Разбито всего</label><div class="rzr"><button type="button" class="rzb" id="rz_m" aria-label="Минус">−</button><input id="rz_n" inputmode="numeric" autocomplete="off"><button type="button" class="rzb" id="rz_p" aria-label="Плюс">+</button><span class="rzof" id="rz_of"></span></div><button class="btn red" id="rz_ok">Сохранить</button><p id="rz_hint">Впишите общее число разбитых скважин — отмечать каждую не нужно.</p></div>
-   <div class="mapw"><div class="svgw" id="bv_svg"></div><div class="zoom"><button id="bv_zm" aria-label="Уменьшить">−</button><button id="bv_zp" aria-label="Увеличить">+</button></div></div>
+   <div class="mapw"><div class="svgw" id="bv_svg"></div><div class="zoom"><button id="bv_fit" aria-label="Весь блок" style="font-size:18px">⤢</button><button id="bv_zm" aria-label="Уменьшить">−</button><button id="bv_zp" aria-label="Увеличить">+</button></div></div>
    <div class="legend" id="bv_leg"></div>
    <div class="panel" style="margin-top:12px">
     <div class="g2"><div><label class="lb" for="q_n" style="margin-top:0">№ скважины</label><input id="q_n" class="big" inputmode="numeric" autocomplete="off"></div><div id="q_fdw"><label class="lb" for="q_fd" style="margin-top:0">Факт. глубина, м</label><input id="q_fd" class="big" inputmode="decimal" placeholder="0,0"></div></div>
@@ -681,7 +681,7 @@ body.pvon{overflow:hidden}
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 23</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 24</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -1141,7 +1141,7 @@ function startImport(ents,fname){if(!ents.length){msg('В файле не най
 for(const i of['im_no','im_dp','im_in'])$(i).addEventListener('change',impPreview);$('im_pt').addEventListener('change',()=>{fillIn();impPreview()});$('im_ct').addEventListener('change',()=>{fillIn();impPreview()});
 $('im_cancel').addEventListener('click',()=>{IMP=null;bview='list';renderBlk()});
 $('im_save').addEventListener('click',()=>{const B=IMP?.B;if(!B||!B.holes.length)return;const name=$('im_name').value.trim()||'Блок';
- const b={id:uid(),name,date:ds(new Date()),sp:+B.sp.toFixed(3),holes:B.holes,poly:B.poly,f:{},upd:new Date().toISOString()};blocks.unshift(b);saveB();IMP=null;curB=b.id;bview='view';bmode='r';zoom=1;renderBlk();scrollTo(0,0);msg(`Блок сохранён: ${b.holes.length} скважин`)});
+ const b={id:uid(),name,date:ds(new Date()),sp:+B.sp.toFixed(3),holes:B.holes,poly:B.poly,f:{},upd:new Date().toISOString()};blocks.unshift(b);saveB();IMP=null;curB=b.id;bview='view';bmode='r';BVB=null;zoom=1;renderBlk();scrollTo(0,0);msg(`Блок сохранён: ${b.holes.length} скважин`)});
 async function readDWG(buf){throw new Error('dwg')}
 $('bl_file').addEventListener('change',async()=>{const fl=$('bl_file').files[0];$('bl_file').value='';if(!fl)return;
  const buf=await fl.arrayBuffer(),u8=new Uint8Array(buf,0,6),sig=String.fromCharCode(...u8);
@@ -1156,7 +1156,7 @@ function svgB(b,sel,mini){const H=b.holes;if(!H.length)return'';let x0=Infinity,
  for(const h of H){x0=Math.min(x0,h.x);y0=Math.min(y0,h.y);x1=Math.max(x1,h.x);y1=Math.max(y1,h.y)}
  const sp=b.sp||5,r=sp*0.34,pd=sp*1.2;for(const pl of b.poly||[])for(const p of pl){if(p[0]>x0-6*sp&&p[0]<x1+6*sp&&p[1]>y0-6*sp&&p[1]<y1+6*sp){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])}}
  x0-=pd;y0-=pd;x1+=pd;y1+=pd;const w=x1-x0,h=y1-y0,ox=x0,oy=y1,X=v=>(v-ox).toFixed(2),Y=v=>(oy-v).toFixed(2);
- let o=`<svg viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}" xmlns="http://www.w3.org/2000/svg" style="width:${mini?100:100*zoom}%;display:block" role="img" aria-label="План блока">`;
+ let o=`<svg viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}" xmlns="http://www.w3.org/2000/svg" style="${mini?'width:100%':'width:100%;height:100%'};display:block" preserveAspectRatio="xMidYMid meet" data-ox="${ox}" data-oy="${oy}" role="img" aria-label="План блока">`;
  for(const pl of b.poly||[])o+=`<polyline class="ct" points="${pl.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" stroke-width="${(sp*0.07).toFixed(3)}"/>`;
  const fs=r*(mini?0.7:0.78);
  for(const q of H){const c=hcls(b,q),n=esc(q.n);o+=`<g data-n="${n}" class="hl ${c}${sel===q.n?' sel':''}"><circle cx="${X(q.x)}" cy="${Y(q.y)}" r="${r.toFixed(3)}" stroke-width="${(r*0.16).toFixed(3)}"/>${sel===q.n?`<circle class="ring" cx="${X(q.x)}" cy="${Y(q.y)}" r="${(r*1.55).toFixed(3)}" stroke-width="${(r*0.22).toFixed(3)}"/>`:''}<text x="${X(q.x)}" y="${(oy-q.y+fs*0.35).toFixed(2)}" font-size="${(n.length>3?fs*0.8:fs).toFixed(3)}">${n}</text></g>`}
@@ -1167,7 +1167,7 @@ function renderBlk(){$('bl_list').hidden=bview!=='list';$('bl_imp').hidden=bview
  const S=bst(b);$('bv_name').textContent=b.name;
  $('bv_kp').innerHTML=[[S.N,'скважин'],[S.s,'разбито'],[S.left,'осталось'],[S.c,'проверено'],[S.pb,'перебур',S.pb?'bad':''],[S.nb,'недобур',S.nb?'nb':'']].map(([v,l,c])=>`<div class="${c||''}"><b>${v}</b><span>${l}</span></div>`).join('');
  document.querySelectorAll('#bv_mode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===bmode));
- const sw=$('bv_svg'),sl=sw.scrollLeft,st=sw.scrollTop;sw.innerHTML=svgB(b,selN);sw.scrollLeft=sl;sw.scrollTop=st;
+ const sw=$('bv_svg');sw.innerHTML=svgB(b,selN);bvApply(b);
  $('bv_leg').innerHTML=(bmode==='r'?[['','не разбита'],['st','разбита']]:[['','не проверена'],['ok','в допуске ±'+fm(dtol,2)],['pb','перебур'],['nb','недобур']]).map(([c,l])=>`<span><i class="hl ${c}"></i>${l}</span>`).join('')+`<span style="color:var(--mut)">${bmode==='r'?'Нажмите на скважину — отметка разбивки':'Нажмите на скважину и введите глубину'}</span>`;
  $('q_fdw').hidden=bmode!=='d';qInfo();$('rzq').hidden=bmode!=='r';if(document.activeElement!==$('rz_n'))$('rz_n').value=S.s;$('rz_of').textContent='из '+S.N;
  $('bv_bulk').innerHTML=bmode==='r'?`<button class="lnk" id="bk_all">Отметить все разбитыми</button><button class="lnk" id="bk_none" style="color:var(--mut)">Снять все отметки разбивки</button>`:'';
@@ -1186,10 +1186,33 @@ function qInfo(){const b=cb();if(!b)return;const n=$('q_n').value.trim(),h=b.hol
 function selHole(n,focus){selN=n;$('q_n').value=n;const b=cb(),h=b?.holes.find(x=>x.n===n);$('q_fd').value=h&&Number.isFinite(b.f[n]?.fd)?fm(b.f[n].fd,2):'';renderBlk();if(focus&&bmode==='d')$('q_fd').focus({preventScroll:true})}
 function nextHole(b,n){const H=b.holes,i=H.findIndex(h=>h.n===n);for(let k=1;k<=H.length;k++){const h=H[(i+k)%H.length];if(!Number.isFinite(b.f[h.n]?.fd))return h.n}return H[(i+1)%H.length].n}
 function setSt(b,n,v){const f=b.f[n]||(b.f[n]={});f.s=v?ds(new Date()):'';if(!f.s&&!Number.isFinite(f.fd))delete b.f[n];syncDay(b)}
-$('bl_cards').addEventListener('click',e=>{const x=e.target.closest('[data-ob]');if(x){curB=x.dataset.ob;bview='view';selN='';$('q_n').value='';$('q_fd').value='';zoom=(blocks.find(b=>b.id===curB)?.holes.length||0)>60?1.6:1;tfil='all';renderBlk();scrollTo(0,0)}});
+$('bl_cards').addEventListener('click',e=>{const x=e.target.closest('[data-ob]');if(x){curB=x.dataset.ob;bview='view';selN='';$('q_n').value='';$('q_fd').value='';BVB=null;zoom=(blocks.find(b=>b.id===curB)?.holes.length||0)>60?1.6:1;tfil='all';renderBlk();scrollTo(0,0)}});
 $('bv_back').addEventListener('click',()=>{bview='list';renderBlk();scrollTo(0,0)});
 $('bv_mode').addEventListener('click',e=>{const x=e.target.closest('[data-m]');if(x){bmode=x.dataset.m;renderBlk()}});
-$('bv_zp').addEventListener('click',()=>{zoom=Math.min(8,zoom*1.6);renderBlk()});$('bv_zm').addEventListener('click',()=>{zoom=Math.max(1,zoom/1.6);renderBlk()});
+/* block map: pan / pinch / buttons via viewBox */
+let BVB=null;
+function bvFit(b){const sw=$('bv_svg'),svg=sw.querySelector('svg');if(!svg||!b)return;const ox=+svg.dataset.ox,oy=+svg.dataset.oy,H=b.holes;
+ const sp=b.sp||5,med=v=>{const a=v.slice().sort((p,q)=>p-q);return a[a.length>>1]},mx=med(H.map(h=>h.x)),my=med(H.map(h=>h.y));
+ const ds_=H.map(h=>Math.hypot(h.x-mx,h.y-my)).sort((p,q)=>p-q),R=ds_[Math.floor((ds_.length-1)*.9)]*1.8+sp*3,K=H.filter(h=>Math.hypot(h.x-mx,h.y-my)<=R);
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(const h of K){const X=h.x-ox,Y=oy-h.y;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}x0-=sp*1.5;x1+=sp*1.5;y0-=sp*1.5;y1+=sp*1.5;
+ let w=Math.max(x1-x0,sp*4),h=Math.max(y1-y0,sp*4);const cw=sw.clientWidth||300,ch=sw.clientHeight||300,a=cw/ch;if(w/h>a)h=w/a;else w=h*a;
+ BVB={id:b.id,x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w,h};bvSet()}
+function bvSet(){const svg=$('bv_svg').querySelector('svg');if(svg&&BVB)svg.setAttribute('viewBox',`${BVB.x.toFixed(3)} ${BVB.y.toFixed(3)} ${BVB.w.toFixed(3)} ${BVB.h.toFixed(3)}`)}
+function bvApply(b){if(!BVB||BVB.id!==b.id){requestAnimationFrame(()=>bvFit(b));return}bvSet()}
+function bvZoom(f,X,Y){if(!BVB)return;const sw=$('bv_svg'),cw=sw.clientWidth,ch=sw.clientHeight;if(X==null){X=cw/2;Y=ch/2}const s=BVB.w/cw,wx=BVB.x+X*s,wy=BVB.y+Y*s;
+ const sp=(cb()||{}).sp||5;let w=BVB.w/f;w=Math.max(sp*2,Math.min(w,sp*4000));const k=w/BVB.w;BVB.w=w;BVB.h*=k;BVB.x=wx-X*(w/cw);BVB.y=wy-Y*(w/cw);bvSet()}
+$('bv_zp').addEventListener('click',()=>bvZoom(1.6));$('bv_zm').addEventListener('click',()=>bvZoom(1/1.6));$('bv_fit').addEventListener('click',()=>bvFit(cb()));
+{const sw=$('bv_svg'),P=new Map();let g=null,moved=0;const pos=e=>{const r=sw.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ const start=()=>{const a=[...P.values()];if(!BVB)return;if(a.length===1)g={m:1,x:a[0].x,y:a[0].y,bx:BVB.x,by:BVB.y,mv:g&&g.m===2?1:0};else if(a.length>=2){const[p,q]=a;const cx=(p.x+q.x)/2,cy=(p.y+q.y)/2,s=BVB.w/sw.clientWidth;g={m:2,d:Math.hypot(p.x-q.x,p.y-q.y)||1,w:BVB.w,h:BVB.h,wx:BVB.x+cx*s,wy:BVB.y+cy*s,mv:1}}};
+ sw.addEventListener('pointerdown',e=>{if(!BVB)return;P.set(e.pointerId,pos(e));start()});
+ sw.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!g)return;P.set(e.pointerId,pos(e));const a=[...P.values()],cw=sw.clientWidth;
+  if(g.m===1&&a.length===1){const dx=a[0].x-g.x,dy=a[0].y-g.y;if(!g.mv&&Math.hypot(dx,dy)<8)return;if(!g.mv){g.mv=1;try{sw.setPointerCapture(e.pointerId)}catch(_){}}const s=BVB.w/cw;BVB.x=g.bx-dx*s;BVB.y=g.by-dy*s;moved=Date.now();bvSet()}
+  else if(g.m===2&&a.length>=2){const[p,q]=a,d=Math.hypot(p.x-q.x,p.y-q.y),cx=(p.x+q.x)/2,cy=(p.y+q.y)/2;const sp=(cb()||{}).sp||5;let w=g.w*g.d/d;w=Math.max(sp*2,Math.min(w,sp*4000));const k=w/g.w;BVB.w=w;BVB.h=g.h*k;BVB.x=g.wx-cx*(w/cw);BVB.y=g.wy-cy*(w/cw);moved=Date.now();bvSet()}});
+ const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size)start();else g=null};
+ sw.addEventListener('pointerup',end);sw.addEventListener('pointercancel',end);
+ sw.addEventListener('click',e=>{if(Date.now()-moved<250){e.stopPropagation();e.preventDefault()}},true);
+ sw.addEventListener('wheel',e=>{if(!BVB)return;e.preventDefault();const p=pos(e);bvZoom(Math.exp(-e.deltaY*.0015),p.x,p.y)},{passive:false});
+ addEventListener('resize',()=>{const b=cb();if(bview==='view'&&b&&BVB){const sw2=$('bv_svg');BVB.h=BVB.w*sw2.clientHeight/Math.max(1,sw2.clientWidth);bvSet()}})}
 $('bv_svg').addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(!g)return;const b=cb(),n=g.dataset.n;
  if(bmode==='r'){const on=!b.f[n]?.s;setSt(b,n,on);selN=n;$('q_n').value=n;renderBlk();msg(on?`Скв. ${n} разбита`:`Скв. ${n}: отметка снята`,()=>{setSt(b,n,!on)})}
  else selHole(n,true)});
@@ -1216,7 +1239,8 @@ $('bv_bulk').addEventListener('click',e=>{const b=cb();if(!b)return;
  if(e.target.id==='bk_all'){const td=ds(new Date()),ch=[];for(const h of b.holes){const f=b.f[h.n]||(b.f[h.n]={});if(!f.s){f.s=td;ch.push(h.n)}}syncDay(b);msg(`Отмечено ${ch.length} скважин`,()=>{for(const n of ch){b.f[n].s='';if(!Number.isFinite(b.f[n].fd))delete b.f[n]}syncDay(b)})}
  if(e.target.id==='bk_none'){const old=JSON.parse(JSON.stringify(b.f)),orz=b.rz;for(const[n,f]of Object.entries(b.f)){f.s='';if(!Number.isFinite(f.fd))delete b.f[n]}delete b.rz;syncDay(b);msg('Отметки разбивки сняты',()=>{b.f=old;if(orz)b.rz=orz;syncDay(b)})}});
 $('bv_tf').addEventListener('click',e=>{const x=e.target.closest('[data-tf]');if(x){tfil=x.dataset.tf;renderBlk()}});
-$('bv_tab').addEventListener('click',e=>{const r=e.target.closest('[data-row]');if(r){selHole(r.dataset.row,false);$('bv_svg').scrollIntoView({block:'center'})}});
+$('bv_tab').addEventListener('click',e=>{const r=e.target.closest('[data-row]');if(r){selHole(r.dataset.row,false);bvCenter(r.dataset.row);$('bv_svg').scrollIntoView({block:'center'})}});
+function bvCenter(n){const b=cb(),svg=$('bv_svg').querySelector('svg');if(!b||!svg||!BVB)return;const h=b.holes.find(q=>q.n===n);if(!h)return;const sp=b.sp||5;if(BVB.w>sp*30){const k=sp*30/BVB.w;BVB.w*=k;BVB.h*=k}BVB.x=h.x-+svg.dataset.ox-BVB.w/2;BVB.y=+svg.dataset.oy-h.y-BVB.h/2;bvSet()}
 $('bv_tol').addEventListener('change',()=>{const v=num($('bv_tol').value);if(Number.isFinite(v)&&v>=0&&v<10){dtol=v;localStorage.setItem('mk.dtol',String(v));for(const b of blocks)if(Object.values(b.f).some(f=>f.fdt===ds(new Date())))syncDay(b);renderBlk()}else{msg('Допуск — число, напр. 0,3');$('bv_tol').value=fm(dtol,2)}});
 $('bv_del').addEventListener('click',()=>{const b=cb();if(!b||!confirm(`Удалить блок «${b.name}» со всеми отметками?`))return;blocks=blocks.filter(x=>x!==b);kill('b|'+b.id);saveB();bview='list';renderBlk();msg('Блок удалён')});
 function blkText(b){const S=bst(b),L=[`Блок ${b.name}`,`Скважин по проекту: ${S.N}`,`Разбито: ${S.s}, осталось: ${S.left}`,`Проверено глубин: ${S.c} из ${S.N}`];
