@@ -441,6 +441,11 @@ body.pvon{overflow:hidden}
 .thseg button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;border:0;border-radius:16px;background:var(--card);color:var(--ink);font:600 14px var(--f);cursor:pointer;box-shadow:inset 0 0 0 2px transparent}
 .thseg button[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)}
 .thp{width:54px;height:36px;border-radius:9px;border:1px solid rgba(128,128,128,.35)}.thp.lt{background:linear-gradient(#fff 0 40%,#f2f2f7 40%)}.thp.dk{background:linear-gradient(#1c1c1e 0 40%,#000 40%)}.thp.au{background:linear-gradient(90deg,#f2f2f7 50%,#000 50%)}
+.pvfab{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:10px}.pvfab .pvb{width:48px;height:48px;background:rgba(36,40,48,.92);box-shadow:0 4px 14px rgba(0,0,0,.35)}.pvfab .pvb[aria-pressed=true]{background:#0a84ff}
+.pvinfo{right:72px}.pvme{margin-top:6px;color:#64d2ff;font-weight:600}
+.pvcal{position:absolute;left:10px;right:72px;bottom:calc(env(safe-area-inset-bottom) + 14px);max-height:46%;overflow:auto;padding:10px 14px;border-radius:16px;background:rgba(36,40,48,.97);box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:15px}
+.calr{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}.calr span:first-child{flex:1}.calr .bad{color:#ff9f0a}.calr .lnk{color:#ff9f0a;font-size:13px}
+.calq{margin-top:6px;color:#34c759;font-weight:600;font-size:14px}.calsel{margin-top:10px;color:#fff}.pvcal .lnk{color:#ff9f0a;font-size:14px}.pvcal .btn:disabled{opacity:.45}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -681,7 +686,7 @@ body.pvon{overflow:hidden}
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 24</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 25</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -698,9 +703,15 @@ body.pvon{overflow:hidden}
   <button class="pvb" id="pv_lay" aria-label="Слои"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
   <button class="pvb" id="pv_ms" aria-label="Измерить" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button>
   <button class="pvb" id="pv_cm" aria-label="План по компасу" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
-  <button class="pvb" id="pv_fit" aria-label="Весь план"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
  </div>
 <button class="pvn" id="pv_n" aria-label="Север вверх"><svg id="pv_rose" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="rgba(36,40,48,.92)" stroke="rgba(255,255,255,.25)"/><path d="M30 7l6 21h-12z" fill="#ff453a"/><path d="M30 53l6-21h-12z" fill="#8e8e93"/><text x="30" y="22" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">С</text><text x="30" y="47" font-size="8" font-weight="700" fill="#e5e5ea" text-anchor="middle">Ю</text><text x="49" y="33" font-size="8" font-weight="700" fill="#e5e5ea" text-anchor="middle">В</text><text x="11" y="33" font-size="8" font-weight="700" fill="#e5e5ea" text-anchor="middle">З</text></svg></button>
+ <div class="pvfab"><button class="pvb" id="pv_gps" aria-label="Где я (GPS)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></button><button class="pvb" id="pv_fit" aria-label="Весь план"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+ <div class="pvcal" id="pv_cal" hidden><div class="pvlh"><b>Привязка GPS к плану</b></div>
+  <p class="pvl" id="cal_help" style="margin-top:0">Встаньте на точку с известными координатами (пикет, скважина, репер), нажмите её на плане, затем «Я стою здесь». Нужно 2–3 точки подальше друг от друга. Делается один раз.</p>
+  <div id="cal_list"></div><div class="calq" id="cal_q"></div>
+  <div class="calsel" id="cal_sel"></div><div class="pvl" id="cal_gps"></div>
+  <button class="btn red" id="cal_here" style="width:100%;margin-top:10px">2) Я стою здесь</button>
+  <div class="pvl" style="display:flex;justify-content:space-between;margin-top:8px"><button class="lnk" id="cal_reset">Сбросить привязку</button><button class="lnk" id="cal_done"><b>Готово</b></button></div></div>
  <div class="pvsc" id="pv_sc"><i></i><span></span></div>
  <div class="pvinfo" id="pv_info" hidden></div>
  <div class="pvlay" id="pv_layers" hidden><div class="pvlh"><b>Слои</b><button class="lnk" id="pv_lall">Все</button><button class="lnk" id="pv_lnone">Скрыть все</button><button class="pvb sm" id="pv_lx" aria-label="Закрыть">✕</button></div><div id="pv_ll"></div></div>
@@ -1509,7 +1520,7 @@ async function gUp(fid,name,blob,type,id){const meta=id?{}:{name,parents:[fid]},
   return (await gf(`${u}?uploadType=multipart&fields=id`,{method,headers:{'Content-Type':'multipart/related; boundary='+b},body})).json()}
  const r=await gf(`${u}?uploadType=resumable&fields=id`,{method,headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':type,'X-Upload-Content-Length':String(blob.size)},body:JSON.stringify(meta)});
  const loc=r.headers.get('Location');if(!loc)throw new Error('no upload url');const r2=await fetch(loc,{method:'PUT',headers:{'Content-Type':type},body:blob});if(!r2.ok)throw new Error('upload '+r2.status);return r2.json()}
-function cloudDoc(){return{app:'mk-journal',v:3,saved:new Date().toISOString(),days,blocks,diary,docs,prof:prof(),sig:localStorage.getItem(SIG)||'',ava:avaGet(),tomb}}
+function cloudDoc(){return{app:'mk-journal',v:3,saved:new Date().toISOString(),days,blocks,diary,docs,prof:prof(),sig:localStorage.getItem(SIG)||'',ava:avaGet(),gps:JSON.parse(localStorage.getItem('mk.gps')||'null'),tomb}}
 /* merge what is in the cloud with what is in this phone */
 function mergeAll(R){const T=Object.assign({},R.tomb||{});for(const[k,v]of Object.entries(tomb))if(!T[k]||v>T[k])T[k]=v;
  const live=(k,u)=>{if(!T[k])return true;if(T[k]>(u||''))return false;delete T[k];return true};
@@ -1525,6 +1536,7 @@ function mergeAll(R){const T=Object.assign({},R.tomb||{});for(const[k,v]of Objec
  const cut=new Date(Date.now()-400*864e5).toISOString();for(const k of Object.keys(T))if(T[k]<cut)delete T[k];tomb=T;
  if(R.prof&&Object.values(R.prof).some(Boolean)&&!Object.values(prof()).some(Boolean)){localStorage.setItem(PROF,JSON.stringify(R.prof))}
  if(R.sig&&!localStorage.getItem(SIG))localStorage.setItem(SIG,R.sig);
+ if(R.gps&&R.gps.pts&&R.gps.pts.length&&!localStorage.getItem('mk.gps')){localStorage.setItem('mk.gps',JSON.stringify(R.gps));try{GCF=R.gps}catch(e){}}
  if(R.ava&&R.ava.t&&R.ava.t>(avaGet().t||'')){localStorage.setItem(AVK,JSON.stringify(R.ava));setSum()}
  try{localStorage.setItem(LS,JSON.stringify(days));localStorage.setItem(BK,JSON.stringify(blocks));localStorage.setItem(DK,JSON.stringify(diary));localStorage.setItem('mk.docs',JSON.stringify(docs));localStorage.setItem(TB,JSON.stringify(tomb))}catch(e){msg('Память телефона заполнена')}
  fillProf()}
@@ -1949,12 +1961,12 @@ function dxfLayers(t){const L=t.split(/\r?\n/),m={},isC=/^\s*-?\d{1,4}\s*$/;let 
   if(k===0){put();inL=v==='LAYER';continue}if(k===2&&v==='ENTITIES')break;if(!inL)continue;if(k===2)nm=uDec(v);else if(k===62)c=+v;else if(k===70)fl=+v}
  put();return m}
 function planGeom(ents,lc){const L={};let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity,n=0;const ext=(x,y)=>{if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y};
- const lay=nm=>L[nm]||(L[nm]={c:lc[nm]?Math.abs(lc[nm].c)||7:7,ln:{},pt:[],tx:[]});const r3=v=>Math.round(v*1000)/1000;
+ const lay=nm=>L[nm]||(L[nm]={c:lc[nm]?Math.abs(lc[nm].c)||7:7,ln:{},pt:[],tx:[],cc:[]});const r3=v=>Math.round(v*1000)/1000;
  const col=e=>e.c==null||e.c===256||e.c===0?0:Math.abs(e.c);const line=(o,cc,a)=>{if(a.length>=4){(o.ln[cc]||(o.ln[cc]=[])).push(a);n++}};
  for(const e of ents){const o=lay(e.l),cc=col(e);
   if(e.t==='POLY'){const a=[];for(const[x,y]of e.vs){if(!Number.isFinite(x)||!Number.isFinite(y))continue;a.push(r3(x),r3(y));ext(x,y)}if(e.cl&&a.length>4)a.push(a[0],a[1]);line(o,cc,a)}
   else if((e.t==='ARC'||e.t==='CIRCLE')&&e.r>0){const full=e.t==='CIRCLE',s=full?0:(e.a0||0)*Math.PI/180;let en=full?2*Math.PI:(e.a1||0)*Math.PI/180;if(en<=s)en+=2*Math.PI;
-   const m=Math.max(10,Math.min(72,Math.ceil((en-s)*10))),a=[];for(let k=0;k<=m;k++){const t=s+(en-s)*k/m,x=e.x+e.r*Math.cos(t),y=e.y+e.r*Math.sin(t);a.push(r3(x),r3(y));ext(x,y)}line(o,cc,a)}
+   const m=Math.max(10,Math.min(72,Math.ceil((en-s)*10))),a=[];for(let k=0;k<=m;k++){const t=s+(en-s)*k/m,x=e.x+e.r*Math.cos(t),y=e.y+e.r*Math.sin(t);a.push(r3(x),r3(y));ext(x,y)}line(o,cc,a);if(full&&e.r<5)o.cc.push([r3(e.x),r3(e.y),Number.isFinite(e.z)&&e.z?r3(e.z):null])}
   else if(e.t==='TEXT'){if(!e.tx)continue;o.tx.push([r3(e.x),r3(e.y),Number.isFinite(e.h)&&e.h>0?e.h:2,e.rot||0,e.tx,cc]);ext(e.x,e.y);n++}
   else if(e.t==='POINT'||e.t==='INSERT'){const nm=(e.a||[]).filter(a=>a.tx).map(a=>a.tx).join(' · ');o.pt.push([r3(e.x),r3(e.y),Number.isFinite(e.z)&&e.z?r3(e.z):null,nm,cc]);ext(e.x,e.y);n++}}
  for(const[k,o]of Object.entries(L))if(!o.pt.length&&!o.tx.length&&!Object.keys(o.ln).length)delete L[k];
@@ -2039,7 +2051,7 @@ async function pvOpen(only){const on=plans.filter(p=>p.on);const items=[];for(co
  if(!items.length)add(bbb);if(!bb){msg('В файле нет объектов с координатами');return}
  const ox=bb[0],oy=bb[3];const L=[];
  for(const{p,g}of items)for(const[nm,o]of Object.entries(g.L)){const paths=[];for(const[c,arr]of Object.entries(o.ln)){const P2=new Path2D();for(const a of arr){P2.moveTo(a[0]-ox,oy-a[1]);for(let i=2;i<a.length;i+=2)P2.lineTo(a[i]-ox,oy-a[i+1])}paths.push([+c?aci(+c):aci(o.c),P2])}
-  L.push({key:p.id+'|'+nm,p,nm,col:aci(o.c),paths,pt:o.pt,tx:o.tx,cnt:o.pt.length+o.tx.length+Object.values(o.ln).reduce((s,a)=>s+a.length,0)})}
+  L.push({key:p.id+'|'+nm,p,nm,col:aci(o.c),paths,pt:o.pt,tx:o.tx,cc:o.cc||[],cnt:o.pt.length+o.tx.length+Object.values(o.ln).reduce((s,a)=>s+a.length,0)})}
  if(PV&&PV.cm)cmpStop(pvCm);
  PV={ox,oy,L,hb,k:1,tx:0,ty:0,rot:0,cm:false,ms:false,M:[],sel:null,focus:only?items.find(i=>i.p.id===only)?.g.bb:null};
  $('pv_t').textContent=only?(plans.find(p=>p.id===only)||{}).name||'План':items.length===1?items[0].p.name:items.length?`План · файлов ${items.length}`:'Блоки';
@@ -2082,6 +2094,7 @@ function pvPaint(){if(!PV||$('pv').hidden)return;const cv=$('pv_cv'),c=cv.getCon
  if(PV.sel){const[X,Y]=toS(PV.sel.x,PV.sel.y);c.strokeStyle='#ff9f0a';c.lineWidth=2;c.beginPath();c.arc(X,Y,9,0,7);c.stroke()}
  if(PV.M.length){c.strokeStyle='#ff9f0a';c.fillStyle='#ff9f0a';c.lineWidth=2.2;c.beginPath();PV.M.forEach((m,i)=>{const[X,Y]=toS(m.x,m.y);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke();
   for(const m of PV.M){const[X,Y]=toS(m.x,m.y);c.beginPath();c.arc(X,Y,4.5,0,7);c.fill()}}
+ gpDraw(c,toS);
  /* north rose */
  $('pv_rose').style.transform=`rotate(${rot}rad)`;$('pv_rose').parentElement.classList.toggle('rot',Math.abs(rot)>.01);
  /* scale bar */
@@ -2089,19 +2102,19 @@ function pvPaint(){if(!PV||$('pv').hidden)return;const cv=$('pv_cv'),c=cv.getCon
 /* pick nearest point / hole / text */
 function pvPick(X,Y,R=24){const{k}=PV;let best=null,bd=R;
  const tr=(x,y,o)=>{const[sx,sy]=toS(x,y),dd=Math.hypot(sx-X,sy-Y);if(dd<bd){bd=dd;best=o}};
- for(const l of PV.L){if(pvHid(l))continue;for(const p of l.pt)tr(p[0],p[1],{x:p[0],y:p[1],z:p[2],nm:p[3],ly:l.nm,f:l.p.name});
+ for(const l of PV.L){if(pvHid(l))continue;for(const p of l.pt)tr(p[0],p[1],{x:p[0],y:p[1],z:p[2],nm:p[3],ly:l.nm,f:l.p.name});for(const p of l.cc)tr(p[0],p[1],{x:p[0],y:p[1],z:p[2],nm:'Центр окружности',ly:l.nm,f:l.p.name});
   for(const t of l.tx)if(t[2]*k>=6.5)tr(t[0],t[1],{x:t[0],y:t[1],z:/^[+-]?\d+([.,]\d+)?$/.test(t[4])?parseFloat(t[4].replace(',','.')):null,nm:t[4],ly:l.nm,f:l.p.name,txt:1})}
  if(plv.blk)for(const b of PV.hb)for(const h of b.holes){const f=b.f[h.n]||{};tr(h.x,h.y,{x:h.x,y:h.y,z:Number.isFinite(h.z)&&h.z?h.z:null,nm:'Скв. '+h.n,ly:'Блок '+b.name,hole:{b,h,f}})}
  return best}
 const fx=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
 function dms(a){a=((a%360)+360)%360;let dd=Math.floor(a),mm=Math.round((a-dd)*60);if(mm===60){dd=(dd+1)%360;mm=0}return `${dd}°${String(mm).padStart(2,'0')}′`}
 function pvInfo(h){const el=$('pv_info');if(!h){el.hidden=true;return}el.innerHTML=h;el.hidden=false}
-function pvTap(X,Y){const[wx,wy]=toW(X,Y);const hit=pvPick(X,Y);
+function pvTap(X,Y){if(PV.cal){calTap(X,Y);return}const[wx,wy]=toW(X,Y);const hit=pvPick(X,Y);
  if(PV.ms){const m=hit?{x:hit.x,y:hit.y,z:hit.z}:{x:wx,y:wy,z:null};if(PV.M.length>=2&&!PV.chain)PV.M=[];PV.M.push(m);pvMeasure();pvDraw();return}
  PV.sel=hit;pvDraw();
- if(!hit){pvInfo(`<b>Точка на плане</b><div class="pvxy"><span>X ${fx(wy)}</span><span>Y ${fx(wx)}</span></div>`);return}
+ if(!hit){pvInfo(`<b>Точка на плане</b><div class="pvxy"><span>X ${fx(wy)}</span><span>Y ${fx(wx)}</span></div>${gpDist(wx,wy)}`);return}
  let ex='';if(hit.hole){const{h,f}=hit.hole;ex=`<div class="pvx">Проект ${Number.isFinite(h.d)?fm(h.d,1)+' м':'—'}${Number.isFinite(f.fd)?` · факт ${fm(f.fd,1)} м · ${dWord(f.fd-(h.d??f.fd))}`:f.s?' · разбита':''}</div>`}
- pvInfo(`<b>${esc(hit.nm||'Точка')}</b><div class="pvxy"><span>X ${fx(hit.y)}</span><span>Y ${fx(hit.x)}</span>${hit.z!=null?`<span>Z ${fx(hit.z)}</span>`:''}</div>${ex}<div class="pvl">${esc(hit.ly)}${hit.f?' · '+esc(hit.f):''}</div>`)}
+ pvInfo(`<b>${esc(hit.nm||'Точка')}</b><div class="pvxy"><span>X ${fx(hit.y)}</span><span>Y ${fx(hit.x)}</span>${hit.z!=null?`<span>Z ${fx(hit.z)}</span>`:''}</div>${ex}${gpDist(hit.x,hit.y)}<div class="pvl">${esc(hit.ly)}${hit.f?' · '+esc(hit.f):''}</div>`)}
 function pvMeasure(){const M=PV.M;if(M.length<2){pvInfo('<b>Измерение</b><div class="pvl">Нажмите вторую точку. Рядом с точкой съёмки — прилипает к ней.</div>');return}
  let S=0;for(let i=1;i<M.length;i++)S+=Math.hypot(M[i].x-M[i-1].x,M[i].y-M[i-1].y);const a=M[M.length-2],b=M[M.length-1],dE=b.x-a.x,dN=b.y-a.y,s=Math.hypot(dE,dN);
  const dz=a.z!=null&&b.z!=null?b.z-a.z:null,az=Math.atan2(dE,dN)*180/Math.PI,dd=cdir(az);
@@ -2114,7 +2127,7 @@ async function pvCmOff(){if(PV&&PV.cm){PV.cm=false;cmpStop(pvCm);$('pv_cm').setA
 $('pv_cm').addEventListener('click',async()=>{if(PV.cm){pvCmOff();pvInfo('<b>Компас выключен</b><div class="pvl">План остался повёрнутым. Нажмите на стрелку «С», чтобы север снова был вверху.</div>');return}
  const ok=await cmpStart(pvCm);if(!ok)return;PV.cm=true;$('pv_cm').setAttribute('aria-pressed','true');pvInfo('<b>План по компасу</b><div class="pvl">Держите телефон горизонтально: верх экрана — то, куда вы смотрите. Рядом с техникой и металлом компас врёт.</div>')});
 $('pv_n').addEventListener('click',()=>{pvCmOff();pvRotate(0);pvInfo(null)});
-$('pv_x').addEventListener('click',()=>{pvCmOff();$('pv').hidden=true;document.body.classList.remove('pvon');PV=null;if(tab==='plan')renderPlan()});
+$('pv_x').addEventListener('click',()=>{pvCmOff();gpOff();calClose();$('pv').hidden=true;document.body.classList.remove('pvon');PV=null;if(tab==='plan')renderPlan()});
 function pvLayers(){const ll=$('pv_ll');const rows=PV.L.map((l,i)=>`<label class="pvrow"><input type="checkbox" data-li="${i}" ${pvHid(l)?'':'checked'}><i style="background:${l.col}"></i><span>${esc(l.nm)}<small>${plans.filter(p=>p.on).length>1?esc(l.p.name)+' · ':''}${l.cnt}</small></span></label>`);
  if(PV.hb.length)rows.unshift(`<label class="pvrow"><input type="checkbox" data-li="blk" ${plv.blk?'checked':''}><i style="background:#34c759"></i><span>Блоки на бурение<small>${PV.hb.length} · цвет — разбивка, перебур, недобур</small></span></label>`);ll.innerHTML=rows.join('')||'<p class="pvl">Слоёв нет</p>'}
 $('pv_lay').addEventListener('click',()=>{const el=$('pv_layers');el.hidden=!el.hidden;if(!el.hidden)pvLayers()});
@@ -2122,6 +2135,60 @@ $('pv_lx').addEventListener('click',()=>$('pv_layers').hidden=true);
 $('pv_ll').addEventListener('change',e=>{const t=e.target.closest('[data-li]');if(!t)return;if(t.dataset.li==='blk')plv.blk=t.checked;else{const l=PV.L[+t.dataset.li],p=l.p;p.hid=p.hid||[];if(t.checked)p.hid=p.hid.filter(x=>x!==l.nm);else if(!p.hid.includes(l.nm))p.hid.push(l.nm)}savePlans();pvDraw()});
 function pvAll(on){for(const l of PV.L){const p=l.p;p.hid=p.hid||[];if(on)p.hid=p.hid.filter(x=>x!==l.nm);else if(!p.hid.includes(l.nm))p.hid.push(l.nm)}plv.blk=on;savePlans();pvLayers();pvDraw()}
 $('pv_lall').addEventListener('click',()=>pvAll(true));$('pv_lnone').addEventListener('click',()=>pvAll(false));
+/* ---- GPS on the plan ---- */
+function utmF(lat,lon,zone){const a=6378137,f=1/298.257223563,k0=.9996,e2=f*(2-f),ep2=e2/(1-e2),z=zone||Math.floor((lon+180)/6)+1,l0=(z*6-183)*Math.PI/180,p=lat*Math.PI/180,l=lon*Math.PI/180,sp=Math.sin(p),cp=Math.cos(p),tp=Math.tan(p);
+ const N=a/Math.sqrt(1-e2*sp*sp),T=tp*tp,C=ep2*cp*cp,A=cp*(l-l0);
+ const M=a*((1-e2/4-3*e2*e2/64-5*e2**3/256)*p-(3*e2/8+3*e2*e2/32+45*e2**3/1024)*Math.sin(2*p)+(15*e2*e2/256+45*e2**3/1024)*Math.sin(4*p)-(35*e2**3/3072)*Math.sin(6*p));
+ const E=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep2)*A**5/120)+500000;let Nn=k0*(M+N*tp*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep2)*A**6/720));if(lat<0)Nn+=1e7;return[E,Nn]}
+let GCF=null;try{GCF=JSON.parse(localStorage.getItem('mk.gps')||'null')}catch(e){}
+function gcSave(){localStorage.setItem('mk.gps',JSON.stringify(GCF));if(GCF&&GCF.pts.length)dirty()}
+function gcFit(c){const P=c.pts.map(p=>{const[e,n]=utmF(p.lat,p.lon,c.zone);return{e,n,x:p.x,y:p.y}});c.res=[];if(!P.length){c.a=1;c.b=0;c.tx=0;c.ty=0;return}
+ const m=k=>P.reduce((s,p)=>s+p[k],0)/P.length,em=m('e'),nm=m('n'),xm=m('x'),ym=m('y');let a=1,b=0,S=0,A=0,B=0;
+ for(const p of P){const e=p.e-em,n=p.n-nm,x=p.x-xm,y=p.y-ym;S+=e*e+n*n;A+=e*x+n*y;B+=e*y-n*x}c.close=P.length>=2&&S<=400;if(P.length>=2&&S>400){a=A/S;b=B/S}
+ c.a=a;c.b=b;c.tx=xm-(a*em-b*nm);c.ty=ym-(b*em+a*nm);c.res=P.map(p=>Math.hypot(a*p.e-b*p.n+c.tx-p.x,b*p.e+a*p.n+c.ty-p.y));c.sc=Math.hypot(a,b)}
+function gcXY(lat,lon){const c=GCF;if(!c)return null;const[e,n]=utmF(lat,lon,c.zone);return[c.a*e-c.b*n+c.tx,c.b*e+c.a*n+c.ty]}
+const GP={on:false,w:null,fix:null,xy:null,first:true,buf:null};
+function gpXY(){GP.xy=GP.fix&&GCF?gcXY(GP.fix.lat,GP.fix.lon):null}
+function gpAuto(f){const b=onBox()||(()=>{let r=null;for(const bl of blocks)for(const h of bl.holes||[])r=r?[Math.min(r[0],h.x),Math.min(r[1],h.y),Math.max(r[2],h.x),Math.max(r[3],h.y)]:[h.x,h.y,h.x,h.y];return r})();if(!b)return false;
+ const z0=Math.floor((f.lon+180)/6)+1,m=3000;for(const z of[z0,z0-1,z0+1]){const[e,n]=utmF(f.lat,f.lon,z);if(e>b[0]-m&&e<b[2]+m&&n>b[1]-m&&n<b[3]+m){GCF={zone:z,pts:[],auto:1};gcFit(GCF);gcSave();return true}}return false}
+function gpOk(pos){const c=pos.coords;GP.fix={lat:c.latitude,lon:c.longitude,acc:c.accuracy,t:Date.now()};if(GP.buf)GP.buf.push(GP.fix);
+ if(!GCF&&gpAuto(GP.fix))msg('План в системе UTM — местоположение показано');gpXY();
+ if(GP.first&&PV){GP.first=false;if(GP.xy)gpCenter();else if(!GCF)gpNeedCal()}
+ if(PV&&PV.cal)calUI();pvDraw()}
+function gpErr(e){msg(e.code===1?'Разрешите доступ к геопозиции: Настройки iPhone → Safari (или PitLog) → Геопозиция':'GPS не отвечает. Выйдите на открытое место');if(e.code===1)gpOff()}
+function gpOn(){if(!navigator.geolocation){msg('На этом устройстве нет GPS');return}GP.on=true;GP.first=true;$('pv_gps').setAttribute('aria-pressed','true');
+ GP.w=navigator.geolocation.watchPosition(gpOk,gpErr,{enableHighAccuracy:true,maximumAge:1000,timeout:30000});pvInfo('<b>Ищу GPS…</b><div class="pvl">Выйдите на открытое место. Точность телефона — обычно 3–10 м.</div>')}
+function gpOff(){if(GP.w!=null)navigator.geolocation.clearWatch(GP.w);GP.w=null;GP.on=false;GP.fix=GP.xy=null;const b=$('pv_gps');if(b)b.setAttribute('aria-pressed','false');pvDraw()}
+function gpCenter(){if(!PV||!GP.xy)return;const cv=$('pv_cv'),sp=PV.k;if(sp<.5){PV.k=2}setAt(GP.xy,cv.clientWidth/2,cv.clientHeight/2);pvDraw()}
+function gpNeedCal(){pvInfo('<b>Нужна привязка GPS</b><div class="pvl">План в местной системе координат карьера, поэтому телефон не знает, где вы на нём. Привяжите один раз по 2–3 известным точкам.</div><div class="pvl"><button class="lnk" id="pv_calgo">Привязать по точкам</button> <button class="lnk" id="pv_gpsoff">Выключить GPS</button></div>')}
+function gpMeInfo(){const f=GP.fix;if(!f)return'';return `<span>±${Math.round(f.acc)} м</span>`}
+$('pv_gps').addEventListener('click',()=>{if(!GP.on){gpOn();return}if(GP.xy){gpCenter();pvInfo(`<b>Вы здесь</b><div class="pvxy"><span>X ${fx(GP.xy[1])}</span><span>Y ${fx(GP.xy[0])}</span>${gpMeInfo()}</div><div class="pvl">Привязка: ${GCF&&GCF.pts.length?`по точкам (${GCF.pts.length})`:'UTM'} · <button class="lnk" id="pv_calgo">Настроить</button> <button class="lnk" id="pv_gpsoff">Выключить GPS</button></div>`)}else if(!GCF)gpNeedCal();else pvInfo('<b>Ищу GPS…</b>')});
+/* calibration */
+function calOpen(){if(!PV)return;PV.cal={sel:null,busy:0};PV.ms=false;$('pv_ms').setAttribute('aria-pressed','false');pvInfo(null);$('pv_cal').hidden=false;if(!GP.on)gpOn();pvInfo(null);calUI()}
+function calClose(){if(PV)PV.cal=null;$('pv_cal').hidden=true;pvDraw()}
+function calUI(){if(!PV||!PV.cal)return;const C=PV.cal,c=GCF,pts=c&&!c.auto?c.pts:[],f=GP.fix;
+ $('cal_help').hidden=pts.length>0;$('cal_list').innerHTML=pts.length?pts.map((p,i)=>`<div class="calr"><span>${i+1}. ${esc(p.n||'Точка')}</span><span class="${c.res[i]>8?'bad':''}">${pts.length>2?'откл. '+fm(c.res[i],1)+' м':''}</span><button class="lnk" data-cdel="${i}">Удалить</button></div>`).join(''):'<p class="pvl">Точек пока нет.</p>';
+ const sc=c&&pts.length>=2?c.sc:null;$('cal_q').textContent=pts.length>=3?`Точность привязки ±${fm(Math.sqrt(c.res.reduce((s,r)=>s+r*r,0)/c.res.length),1)} м`+(sc&&Math.abs(sc-1)>.03?' · масштаб странный — проверьте точки':''):pts.length===2?(c.close?'Точки слишком близко — поворот не определить. Возьмите точку подальше (от 30 м)':'Добавьте третью точку для проверки точности'):pts.length===1?'Одна точка: сдвиг есть, поворота нет — добавьте ещё':'';
+ $('cal_sel').innerHTML=C.sel?`Точка: <b>${esc(C.sel.n||'')}</b> · X ${fx(C.sel.y)} Y ${fx(C.sel.x)}`:'1) Нажмите на плане точку, на которой стоите';
+ $('cal_gps').textContent=f?`GPS: ±${Math.round(f.acc)} м${f.acc>15?' — слабый сигнал, подождите':''}`:'GPS: ищу…';
+ const b=$('cal_here');b.disabled=!C.sel||!f||C.busy;b.textContent=C.busy?`Замеряю… ${C.busy}`:'2) Я стою здесь'}
+function calTap(X,Y){const hit=pvPick(X,Y,30);if(!hit){msg('Нажмите на точку съёмки, пикет или скважину');return}PV.cal.sel={x:hit.x,y:hit.y,n:hit.nm||''};PV.sel=hit;pvDraw();calUI()}
+$('cal_here').addEventListener('click',()=>{const C=PV&&PV.cal;if(!C||!C.sel)return;GP.buf=[];C.busy=5;calUI();
+ const tick=()=>{if(!PV||PV.cal!==C){GP.buf=null;return}C.busy--;calUI();if(C.busy>0){setTimeout(tick,1000);return}
+  const B=(GP.buf.length?GP.buf:[GP.fix]).filter(Boolean);GP.buf=null;if(!B.length){msg('Нет сигнала GPS');calUI();return}
+  const w=B.map(f=>1/Math.max(1,f.acc)**2),W=w.reduce((s,v)=>s+v,0),lat=B.reduce((s,f,i)=>s+f.lat*w[i],0)/W,lon=B.reduce((s,f,i)=>s+f.lon*w[i],0)/W;
+  if(!GCF||GCF.auto)GCF={zone:Math.floor((lon+180)/6)+1,pts:[]};GCF.pts.push({lat,lon,x:C.sel.x,y:C.sel.y,n:C.sel.n});gcFit(GCF);gcSave();gpXY();C.sel=null;PV.sel=null;calUI();pvDraw();msg(`Точка ${GCF.pts.length} добавлена`)};
+ setTimeout(tick,1000)});
+$('cal_list').addEventListener('click',e=>{const t=e.target.closest('[data-cdel]');if(!t||!GCF)return;GCF.pts.splice(+t.dataset.cdel,1);if(!GCF.pts.length)GCF=null;else gcFit(GCF);GCF?gcSave():localStorage.removeItem('mk.gps');gpXY();calUI();pvDraw()});
+$('cal_reset').addEventListener('click',()=>{if(!confirm('Сбросить привязку GPS?'))return;GCF=null;localStorage.removeItem('mk.gps');gpXY();calUI();pvDraw()});
+$('cal_done').addEventListener('click',()=>{calClose();if(GP.xy)gpCenter()});
+$('pv_info').addEventListener('click',e=>{if(e.target.id==='pv_calgo'){e.stopPropagation();calOpen()}else if(e.target.id==='pv_gpsoff'){e.stopPropagation();gpOff();pvInfo(null)}},true);
+function gpDraw(c,toS){if(!GP.xy)return;const[X,Y]=toS(GP.xy[0],GP.xy[1]),r=GP.fix.acc*PV.k;
+ if(r>9){c.fillStyle='rgba(10,132,255,.16)';c.strokeStyle='rgba(10,132,255,.5)';c.lineWidth=1;c.beginPath();c.arc(X,Y,r,0,7);c.fill();c.stroke()}
+ if(CMP.d!=null){const an=PV.rot+CMP.d*Math.PI/180-Math.PI/2,g=c.createRadialGradient(X,Y,4,X,Y,46);g.addColorStop(0,'rgba(10,132,255,.55)');g.addColorStop(1,'rgba(10,132,255,0)');c.fillStyle=g;c.beginPath();c.moveTo(X,Y);c.arc(X,Y,46,an-.45,an+.45);c.closePath();c.fill()}
+ c.fillStyle='#fff';c.beginPath();c.arc(X,Y,9,0,7);c.fill();c.fillStyle='#0a84ff';c.beginPath();c.arc(X,Y,6.5,0,7);c.fill()}
+function gpDist(x,y){if(!GP.xy)return'';const dE=x-GP.xy[0],dN=y-GP.xy[1],s=Math.hypot(dE,dN),az=Math.atan2(dE,dN)*180/Math.PI;return `<div class="pvme">📍 От вас ${s<1000?fm(s,s<10?1:0)+' м':fm(s/1000,2)+' км'} · на ${cdir(az)[1].toLowerCase()} (${Math.round((az+360)%360)}°)</div>`}
+
 /* gestures: pan, pinch-zoom, twist-rotate */
 {const cv=$('pv_cv'),P=new Map();let g=null,lastTap=0;
  const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
@@ -2135,7 +2202,7 @@ $('pv_lall').addEventListener('click',()=>pvAll(true));$('pv_lnone').addEventLis
    if(!PV.cm){let da=Math.atan2(q.y-p.y,q.x-p.x)-g.a;da=Math.atan2(Math.sin(da),Math.cos(da));if(!g.tw&&Math.abs(da)>.2)g.tw=true;if(g.tw)PV.rot=g.rot+da}
    setAt(g.w,cx,cy);pvDraw()}});
  const end=e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);P.delete(e.pointerId);
-  if(g&&g.m===1&&!g.mv&&P.size===0&&Date.now()-g.t<400&&e.type==='pointerup'){const now=Date.now();if(now-lastTap<300&&!PV.ms){zoomAt(p.x,p.y,2);lastTap=0}else{lastTap=now;pvTap(p.x,p.y)}}
+  if(g&&g.m===1&&!g.mv&&P.size===0&&Date.now()-g.t<400&&e.type==='pointerup'){const now=Date.now();if(now-lastTap<300&&!PV.ms&&!PV.cal){zoomAt(p.x,p.y,2);lastTap=0}else{lastTap=now;pvTap(p.x,p.y)}}
   if(P.size)start();else g=null};
  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
  cv.addEventListener('wheel',e=>{if(!PV)return;e.preventDefault();const p=pos(e);zoomAt(p.x,p.y,Math.exp(-e.deltaY*0.0015))},{passive:false});
