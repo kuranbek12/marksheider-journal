@@ -235,6 +235,7 @@ h2.pt{font:800 30px/1.1 var(--f);letter-spacing:-.02em;margin:16px 4px 14px;disp
 .sq{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:0;border-radius:14px;background:var(--fill);color:var(--ink);font:500 13.5px var(--f);cursor:pointer}
 .rtx{margin-top:14px;background:var(--card);border-radius:16px;overflow:hidden}.rtx summary{padding:14px 16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.rtx summary::after{content:'›';color:var(--mut);transform:rotate(90deg);font-size:20px;line-height:1}.rtx[open] summary::after{transform:rotate(-90deg)}.rtx summary::-webkit-details-marker{display:none}.rtx pre{border-radius:0;border-top:1px solid var(--line);max-height:none}
 /* entry sheet kind chips */
+.chip .kx{margin:0 -4px 0 2px;padding:0 4px;font-size:18px;line-height:1;opacity:.6}.chip.knew{border-style:dashed!important}.knew#s_knew{display:flex;gap:8px;margin-top:8px}#s_knew[hidden]{display:none}#s_knew input{flex:1;min-width:0}#s_knew .btn{width:auto;padding:0 16px;margin:0}
 .chip.kd{display:inline-flex;align-items:center;gap:7px}.chip.kd::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--k)}.chip.kd[aria-pressed=true]{background:var(--k)!important}.chip.kd[aria-pressed=true]::before{background:#fff}
 .rzq{margin-top:12px;background:var(--card);border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr;gap:10px 12px;align-items:center}
 .rzq label{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
@@ -347,11 +348,11 @@ a.row:active,button.row:active,label.row:active,.me:active{filter:brightness(.94
 .kart i:nth-child(1){left:6px;top:6px;transform:rotate(-9deg);opacity:.55}.kart i:nth-child(2){left:40px;top:2px;transform:rotate(5deg);opacity:.8}
 .kart i:nth-child(3){left:78px;top:4px;transform:rotate(-2deg);outline:2.5px dashed #ff8a2b;outline-offset:5px}
 .klist{background:var(--card);border-radius:18px;overflow:hidden}
-.kd{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.kd+.kd{border-top:1px solid var(--line)}.kd:active{background:var(--fill)}
+.klist .kd{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.klist .kd+.kd{border-top:1px solid var(--line)}.klist .kd:active{background:var(--fill)}
 .kth{width:46px;height:60px;border-radius:6px;background:var(--fill);overflow:hidden;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}.kth img{width:100%;height:100%;object-fit:cover;display:block}
-.kd .rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.kd b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kd small{color:var(--mut)}
-.kd .chev{width:18px;height:18px;color:var(--mut);flex:none}
+.klist .kd .rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.klist .kd b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.klist .kd small{color:var(--mut)}
+.klist .kd .chev{width:18px;height:18px;color:var(--mut);flex:none}
 #sc{position:fixed;inset:0;z-index:55;background:#0b0b0c;color:#fff;display:flex;flex-direction:column;touch-action:none}
 .scbar{display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top,0px)) 10px 6px}
 .scbar>span{display:flex;flex-direction:column;align-items:center}.scbar small{color:#9ca3af;font-size:12px}
@@ -803,7 +804,7 @@ body.bv #pithd{display:none}
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 27</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 28</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -850,6 +851,7 @@ body.bv #pithd{display:none}
   <div class="hd"><h3 id="s_title">Новая запись</h3><button class="ib" id="s_close" aria-label="Закрыть">×</button></div>
   <span class="lb">Тип объекта</span>
   <div class="chips" id="s_kinds"></div>
+  <div class="knew" id="s_knew" hidden><input id="s_kin" placeholder="Свой тип, напр. Траншея" autocomplete="off" maxlength="40"><button type="button" class="btn" id="s_kok">Добавить</button></div>
   <label class="lb" for="s_obj">Объект</label>
   <input id="s_obj" placeholder="напр. Забой 3, гор. +540" autocomplete="off">
   <div class="chips" id="s_recent" style="margin-top:8px"></div>
@@ -974,7 +976,11 @@ let cur=ds(new Date()),tab='day';
 /* object kinds: colour + icon */
 const KSV=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 const KC={'Забой':['#ef6a12',KSV('<path d="M3 20h18"/><path d="M5 20l4-9 4 5 3-4 4 8"/>')],'Отвал':['#b7791f',KSV('<path d="M2 19h20"/><path d="M4 19c2-5 5-9 8-9s6 4 8 9"/>')],'Уступ':['#8b5cf6',KSV('<path d="M3 20h5v-5h5v-5h5V5h3"/>')],'Блок':['#2563eb',KSV('<circle cx="7" cy="7" r="1.8"/><circle cx="17" cy="7" r="1.8"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/><circle cx="12" cy="12" r="1.8"/>')],'Склад':['#16a34a',KSV('<path d="M3 19l5-8 4 5 3-3 6 6z"/><path d="M3 19h18"/>')],'Дорога':['#64748b',KSV('<path d="M8 3L5 21M16 3l3 18M12 5v2M12 11v2M12 17v2"/>')],'Другое':['#94a3b8',KSV('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>')],'IND':['#e11d48',KSV('<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>')]};
-const kc=k=>KC[k]||KC['Другое'];
+const KPAL=['#0891b2','#db2777','#65a30d','#9333ea','#ea580c','#0d9488','#c026d3','#4f46e5'];
+const kc=k=>{if(KC[k])return KC[k];if(!k||k==='Другое')return KC['Другое'];let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return[KPAL[h%KPAL.length],KC['Другое'][1]]};
+let UK=JSON.parse(localStorage.getItem('mk.kinds')||'[]'),UKH=JSON.parse(localStorage.getItem('mk.khide')||'[]');
+function allK(all){const base=KINDS.filter(k=>k!=='Другое'),seen=new Set(base.map(k=>k.toLowerCase())),out=[...base],hid=new Set(all?[]:UKH.map(k=>k.toLowerCase()));const add=k=>{k=(k||'').trim();const l=k.toLowerCase();if(!k||seen.has(l)||l==='другое')return;seen.add(l);out.push(k)};for(const k of UK)add(k);for(const r of allRecs())if(!hid.has((r.kind||'').toLowerCase()))add(r.kind);out.push('Другое');return out}
+function saveUK(){localStorage.setItem('mk.kinds',JSON.stringify(UK));localStorage.setItem('mk.khide',JSON.stringify(UKH))}
 const kIco=k=>{const[c,i]=kc(k);return `<span class="ki" style="--k:${c}">${i}</span>`};
 function recRow(r,ctl){const dh=Number.isFinite(r.hf)&&Number.isFinite(r.hp)?r.hf-r.hp:NaN;
  if(r.act===IND)return indRow(r,ctl);
@@ -1002,9 +1008,9 @@ $('feed').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(
 
 /* ---------- entry sheet ---------- */
 let sSt='',sK=KINDS[0],sA=ACTS[0],sEdit=null,sDate=null,hpAuto=false,lastFocus=null;
-$('s_kinds').innerHTML=KINDS.map(k=>`<button type="button" class="chip kd" data-k="${k}" style="--k:${kc(k)[0]}">${k}</button>`).join('');
+function renderKinds(){const ks=allK();if(sK&&!ks.some(k=>k===sK))ks.splice(ks.length-1,0,sK);$('s_kinds').innerHTML=ks.map(k=>`<button type="button" class="chip kd" data-k="${esc(k)}" style="--k:${kc(k)[0]}">${esc(k)}${KINDS.includes(k)?'':`<span class="kx" data-kx="${esc(k)}" role="button" aria-label="Убрать тип ${esc(k)}">×</span>`}</button>`).join('')+'<button type="button" class="chip knew" id="s_kadd">+ Свой тип</button>'}
 $('s_acts').innerHTML=ACTS.map(a=>`<button type="button" class="chip" data-a="${a}">${a}</button>`).join('');
-function pressK(){document.querySelectorAll('#s_kinds .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sK));recent()}
+function pressK(){renderKinds();document.querySelectorAll('#s_kinds .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sK));recent()}
 function pressA(){document.querySelectorAll('#s_acts .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===sA));const i=sA===IND,z=sA==='Разбивка';$('s_rz').hidden=!z;$('s_marks').hidden=z;$('s_dlt').hidden=z;if(z)fillRz();$('s_ind').hidden=!i;$('s_hf').closest('div').hidden=i;$('s_notel').textContent=i?'Текст указания':'Примечание';$('s_note').placeholder=i?'напр. Отработать забой до отм. 540,00, не допускать перебора':'напр. подошва ровная';$('s_note').rows=i?6:2;if(i)tos();renderAuto()}
 function pressS(){$('s_st').innerHTML=STS.map(([v,n])=>`<button type="button" class="chip" data-s="${v}" aria-pressed="${sSt===v}">${n}</button>`).join('')}
 function tos(){const seen=new Set(),out=[];for(const r of allRecs().reverse())if(r.act===IND&&r.to&&!seen.has(r.to.toLowerCase())){seen.add(r.to.toLowerCase());out.push(r.to)}for(const t of TO_DEF)if(!seen.has(t.toLowerCase()))out.push(t);$('s_tos').innerHTML=out.slice(0,10).map(t=>`<button type="button" class="chip obj" data-to="${esc(t)}">${esc(t)}</button>`).join('')}
@@ -1019,14 +1025,16 @@ for(const i of['s_tot','s_cnt'])$(i).addEventListener('input',()=>{if(i==='s_tot
 $('s_tos').addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(b){$('s_to').value=b.dataset.to;$('s_note').focus()}});
 $('s_st').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sSt=b.dataset.s;pressS()}});
 function recent(){let os=objects(allRecs()).filter(o=>o.kind===sK).slice(0,8);if(sK==='Блок'){const have=new Set(os.map(o=>o.obj.toLowerCase()));for(const b of blocks)if(!have.has(b.name.toLowerCase()))os.push({obj:b.name})}$('s_recent').innerHTML=os.map(o=>`<button type="button" class="chip obj" data-o="${esc(o.obj)}">${esc(o.obj)}</button>`).join('')}
-$('s_kinds').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sK=b.dataset.k;pressK()}});
+$('s_kinds').addEventListener('click',e=>{const x=e.target.closest('[data-kx]');if(x){const k=x.dataset.kx;UK=UK.filter(v=>v!==k);if(!UKH.includes(k))UKH.push(k);saveUK();if(sK===k)sK=KINDS[0];pressK();msg(`Тип «${k}» убран из списка`);return}if(e.target.closest('#s_kadd')){$('s_knew').hidden=false;$('s_kin').value='';$('s_kin').focus();return}const b=e.target.closest('[data-k]');if(b){sK=b.dataset.k;pressK()}});
+function addKind(){const k=$('s_kin').value.trim().replace(/\s+/g,' ');if(!k){$('s_kin').focus();return}const ex=allK().find(v=>v.toLowerCase()===k.toLowerCase());const v=ex||k[0].toUpperCase()+k.slice(1);if(!ex)UK.push(v);UKH=UKH.filter(h=>h.toLowerCase()!==v.toLowerCase());saveUK();sK=v;$('s_knew').hidden=true;pressK();renderAuto&&setTimeout(renderAuto,0)}
+$('s_kok').addEventListener('click',addKind);$('s_kin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addKind()}if(e.key==='Escape'){e.stopPropagation();$('s_knew').hidden=true}});
 $('s_acts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){sA=b.dataset.a;pressA();$('s_blank').hidden=!(sEdit&&sA===IND);$('s_title').textContent=sA===IND?(sEdit?'Изменить указание':'Новое указание'):sEdit?'Изменить запись':'Новая запись'}});
 $('s_recent').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){$('s_obj').value=b.dataset.o;fillHp();if(sA==='Разбивка'){fillRz();$('s_cnt').focus()}else $('s_hf').focus()}});
 function fillHp(){const o=$('s_obj').value.trim().toLowerCase();if(!o||($('s_hp').value&&!hpAuto))return delta();const r=allRecs().filter(x=>(x.obj||'').trim().toLowerCase()===o&&Number.isFinite(x.hp)).pop();if(r){$('s_hp').value=fm(r.hp);hpAuto=true}else if(hpAuto){$('s_hp').value='';hpAuto=false}delta()}
 function delta(){const f=num($('s_hf').value),p=num($('s_hp').value),el=$('s_dlt');if(Number.isFinite(f)&&Number.isFinite(p)){const d=f-p;el.innerHTML=`Отклонение от проекта: ${sg(d)} м`+(Math.abs(d)>TOL&&sA!==IND?' <button type="button" class="toind" id="s_toind">📝 Выдать указание</button>':'');el.style.color=Math.abs(d)>TOL?'var(--red)':'var(--mut)'}else el.textContent=hpAuto&&$('s_hp').value?'Проектная отметка взята из прошлой записи':''}
 $('s_obj').addEventListener('change',fillHp);$('s_obj').addEventListener('blur',fillHp);$('s_obj').addEventListener('input',()=>{if(sA==='Разбивка')fillRz()});
 $('s_hf').addEventListener('input',delta);$('s_hp').addEventListener('input',()=>{hpAuto=false;delta()});
-function openSheet(ed){lastFocus=document.activeElement;autoCtx={hf:ed&&ed.hf};autoLast='';mediaReset([]);sEdit=null;sDate=tab==='day'?cur:ds(new Date());hpAuto=false;
+function openSheet(ed){lastFocus=document.activeElement;$('s_knew').hidden=true;autoCtx={hf:ed&&ed.hf};autoLast='';mediaReset([]);sEdit=null;sDate=tab==='day'?cur:ds(new Date());hpAuto=false;
  for(const i of['s_obj','s_hf','s_hp','s_note','s_tm','s_vol','s_to','s_due','s_tot','s_cnt','s_left'])$(i).value='';sSt='';leftMan=false;totAuto=false;
  if(ed&&ed.id){const r=(days[ed.date]?.recs||[]).find(x=>x.id===ed.id);if(r){sEdit=r.id;sDate=ed.date;sK=normK(r.kind);sA=normA(r.act);$('s_obj').value=r.obj||'';$('s_hf').value=fm(r.hf);$('s_hp').value=fm(r.hp);$('s_note').value=r.note||'';$('s_tm').value=r.time||'';$('s_vol').value=Number.isFinite(r.vol)?r.vol:'';$('s_to').value=r.to||'';$('s_due').value=r.due||'';sSt=r.st||'';for(const k of['tot','cnt','left'])$('s_'+k).value=Number.isFinite(r[k])?r[k]:'';leftMan=Number.isFinite(r.left);mediaReset(r.media)}}
  else if(ed&&ed.act){sA=ed.act;sK=ed.kind||'Другое';if(ed.obj)$('s_obj').value=ed.obj;if(Number.isFinite(ed.hp))$('s_hp').value=fm(ed.hp)}
@@ -1056,7 +1064,7 @@ $('s_del').addEventListener('click',()=>{const d=D(sDate),i=d.recs.findIndex(r=>
 /* ---------- objects ---------- */
 let fk='Все';
 function renderObj(){const rs=allRecs(),q=$('osearch').value.trim().toLowerCase(),td=pd(ds(new Date()));
- $('ofil').innerHTML=['Все',...KINDS].map(k=>`<button class="chip" data-fk="${k}" aria-pressed="${fk===k}">${k}</button>`).join('');
+ $('ofil').innerHTML=['Все',...allK(1)].map(k=>`<button class="chip" data-fk="${k}" aria-pressed="${fk===k}">${k}</button>`).join('');
  const os=objects(rs).filter(o=>(fk==='Все'||o.kind===fk)&&(!q||o.obj.toLowerCase().includes(q)));
  $('ocards').innerHTML=os.length?os.map(o=>{const L=o.lastH,dh=L&&Number.isFinite(L.hp)?L.hf-L.hp:NaN,ago=Math.round((td-pd(o.last.date))/864e5);
   const when=ago===0?'сегодня':ago===1?'вчера':ago+' '+plural(ago,'день','дня','дней')+' назад';
@@ -1076,7 +1084,7 @@ let preI=3;
 function preChips(){$('pre').innerHTML=PRE.map(([n],i)=>`<button class="chip" data-p="${i}" aria-pressed="${preI===i}">${n}</button>`).join('')}
 $('pre').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;preI=+b.dataset.p;const[f,t]=PRE[preI][1]();$('rf').value=f;$('rt').value=t;preChips();renderRep()});
 {const[f,t]=PRE[3][1]();$('rf').value=f;$('rt').value=t}
-$('rk').innerHTML=['Все',...KINDS].map(a=>`<option>${a}</option>`).join('');
+function fillRk(){const v=$('rk').value||'Все';$('rk').innerHTML=['Все',...allK(1)].map(a=>`<option>${esc(a)}</option>`).join('');$('rk').value=v}fillRk();$('rk').addEventListener('focus',fillRk);$('rk').addEventListener('pointerdown',fillRk);
 for(const i of['rf','rt'])$(i).addEventListener('input',()=>{preI=-1;preChips();renderRep()});for(const i of['rk','ro'])$(i).addEventListener('input',()=>renderRep());
 function repData(){let f=$('rf').value,t=$('rt').value;if(f&&t&&f>t)[f,t]=[t,f];const k=$('rk').value,q=$('ro').value.trim().toLowerCase(),inR=d=>(!f||d>=f)&&(!t||d<=t);
  const rs=allRecs().filter(r=>inR(r.date)&&(k==='Все'||r.kind===k)&&(!q||(r.obj||'').toLowerCase().includes(q)));
