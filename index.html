@@ -147,11 +147,15 @@ tr:last-child td{border-bottom:0}
 .hl.ok circle{fill:#4cc47e;stroke:#1f8a4c}.hl.ok text{fill:#fff}
 .hl.pb circle{fill:#e5372b;stroke:#a51f16}.hl.pb text{fill:#fff}
 .hl.nb circle{fill:#3d7be0;stroke:#1f4fa0}.hl.nb text{fill:#fff}
+.hl.ad circle{stroke:#a24bd1}.hl.ad:not(.ok):not(.pb):not(.nb) circle{fill:light-dark(#f3e6fb,#3a2a44)}
+.vts{padding:0}.vt{font-size:13px;width:auto;min-width:100%}.vt th,.vt td{white-space:nowrap;padding:7px 8px}.vt th.c{text-align:center;color:var(--ink)}.vt .gs{border-left:1px solid var(--line)}
+.vt tbody td:first-child,.vt thead tr:first-child th:first-child{position:sticky;left:0;background:var(--card);z-index:1}.vt thead tr:first-child th{border-bottom:0}.vt td.dim{color:var(--mut);font-style:italic}.vt td.nt{white-space:normal;min-width:150px;color:var(--mut)}.vt tr.adr td:first-child b{color:#a24bd1}
+.bpg .lb{margin:12px 2px 6px;font-size:11.5px}.bpg input{min-width:0}.apd{margin-top:16px}.apd summary{font-weight:600;cursor:pointer;padding:6px 0}
 .hl .ring{fill:none!important;stroke:var(--ink)!important}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 4px 0;font-size:13px;align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid #9aa0a6;background:#fff}
-.legend i.st{background:#ffb37a;border-color:#ef6a12}.legend i.ok{background:#4cc47e;border-color:#1f8a4c}.legend i.pb{background:#e5372b;border-color:#a51f16}.legend i.nb{background:#3d7be0;border-color:#1f4fa0}
+.legend i.st{background:#ffb37a;border-color:#ef6a12}.legend i.ok{background:#4cc47e;border-color:#1f8a4c}.legend i.pb{background:#e5372b;border-color:#a51f16}.legend i.nb{background:#3d7be0;border-color:#1f4fa0}.legend i.ad{background:#f3e6fb;border-color:#a24bd1}
 .qi{font-size:15px;margin-top:10px;line-height:1.45}
 .dlt{display:inline-block;margin-top:6px;font-weight:700;font-size:17px;padding:3px 10px;border-radius:99px}
 .dlt.ok{color:var(--grn);background:light-dark(#e6f6ec,#12301f)}.dlt.pb{color:var(--red);background:light-dark(#fdeceb,#3a1513)}.dlt.nb{color:#2f6bd0;background:light-dark(#e8f0fd,#132443)}
@@ -522,16 +526,31 @@ body.pvon{overflow:hidden}
    <div class="panel" style="margin-top:12px">
     <div class="g2"><div><label class="lb" for="q_n" style="margin-top:0">№ скважины</label><input id="q_n" class="big" inputmode="numeric" autocomplete="off"></div><div id="q_fdw"><label class="lb" for="q_fd" style="margin-top:0">Факт. глубина, м</label><input id="q_fd" class="big" inputmode="decimal" placeholder="0,0"></div></div>
     <div id="q_info" class="qi"></div>
+    <div id="q_more" hidden><div class="g2"><div><label class="lb" for="q_w">Вода, м</label><input id="q_w" inputmode="decimal"></div><div><label class="lb" for="q_nz">Недозаряд, м</label><input id="q_nz" inputmode="decimal"></div></div><label class="lb" for="q_nt">Примечание</label><input id="q_nt"></div>
     <div class="foot" style="position:static;margin-top:6px" id="q_btns"></div>
    </div>
    <div id="bv_bulk" style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px"></div>
    <h2>Ведомость скважин <small id="bv_tc"></small></h2>
-   <div class="chips" id="bv_tf"></div>
-   <div class="scroll" style="margin-top:10px"><table class="stack" id="bv_tab"></table></div>
-   <h2>Настройки и выгрузка</h2>
+   <div class="panel"><div id="bv_fsi" class="qi" style="margin:0"></div><label class="btn line" for="bv_fin" style="width:100%;margin-top:10px;white-space:normal;text-align:center">📡 Загрузить съёмку с ровера</label><input type="file" id="bv_fin" accept=".csv,.txt,.xyz,.pts,text/csv,text/plain" hidden></div>
+   <div class="chips" id="bv_tf" style="margin-top:12px"></div>
+   <div class="scroll vts" style="margin-top:10px"><table class="vt" id="bv_tab"></table></div>
+   <h2>Параметры ведомости и акта</h2>
+   <div class="panel" id="bv_par">
+    <div class="g3 bpg"><div><label class="lb" for="bp_pb">Перебур, м</label><input id="bp_pb" inputmode="decimal"></div><div><label class="lb" for="bp_ug">Угол, °</label><input id="bp_ug" inputmode="decimal"></div><div><label class="lb" for="bp_dm">Диаметр, мм</label><input id="bp_dm" inputmode="decimal"></div>
+     <div><label class="lb" for="bp_ra">М/у рядами, м</label><input id="bp_ra" inputmode="decimal"></div><div><label class="lb" for="bp_rs">М/у скв., м</label><input id="bp_rs" inputmode="decimal"></div><div><label class="lb" for="bp_w">Вода в скв., м</label><input id="bp_w" inputmode="decimal" placeholder="—"></div></div>
+    <label class="lb" for="bp_pod">Отметка подошвы, м <span style="text-transform:none">(для глубины доп. скважин)</span></label><input id="bp_pod" inputmode="decimal" placeholder="напр. 895,00" style="max-width:200px">
+    <details class="apd"><summary>Подписанты акта</summary>
+     <label class="lb" for="ap_r0">1. Должность, организация</label><input id="ap_r0" placeholder='Нач. участка ТОО "…"'><input id="ap_n0" placeholder="Фамилия И.О." style="margin-top:6px">
+     <label class="lb" for="ap_r1">2. Должность, организация</label><input id="ap_r1" placeholder='Уч. маркшейдер ТОО "…"'><input id="ap_n1" placeholder="Фамилия И.О." style="margin-top:6px">
+     <label class="lb" for="ap_r2">3. Должность, организация</label><input id="ap_r2" placeholder='Уч. маркшейдер ТОО "…"'><input id="ap_n2" placeholder="Фамилия И.О. (можно пусто)" style="margin-top:6px">
+     <label class="lb" for="ap_m">Месторождение</label><input id="ap_m" placeholder="напр. Беркаринское">
+    </details>
+   </div>
+   <h2>Выгрузка</h2>
    <div class="panel">
-    <label class="lb" for="bv_tol" style="margin-top:0">Допуск по глубине, ± м</label><input id="bv_tol" inputmode="decimal" style="max-width:160px">
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button class="btn red" id="bv_xl">Ведомость в Excel</button><button class="btn line" id="bv_sh">Отправить итог</button><button class="btn line" id="bv_del">Удалить блок</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn red" id="bv_xl">Ведомость в Excel</button><button class="btn red" id="bv_act">Акт сдачи блока</button><button class="btn line" id="bv_sh">Отправить итог</button></div>
+    <label class="lb" for="bv_tol">Допуск по глубине, ± м</label><input id="bv_tol" inputmode="decimal" style="max-width:160px">
+    <button class="btn line" id="bv_del" style="margin-top:16px">Удалить блок</button>
    </div>
   </div>
  </section>
@@ -686,7 +705,7 @@ body.pvon{overflow:hidden}
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 25</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 26</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -1021,7 +1040,7 @@ function xlsx(sh){const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes
  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
  const wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sh.map((s,i)=>`<sheet name="${xe(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>';
  const wr='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sh.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sh.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
- const st='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>';
+ const st='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf/><xf fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
  return zip([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'xl/workbook.xml',data:wb},{name:'xl/_rels/workbook.xml.rels',data:wr},{name:'xl/styles.xml',data:st},...sh.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:sheet(s.rows,s.w)}))])}
 const r3=v=>Number.isFinite(v)?+v.toFixed(3):'';
 function indShort(r){return `Указание${r.num?' № '+r.num:''} выдано${r.to?' — '+r.to:''}${r.due?', срок '+hum(r.due):''}${r.st==='done'?' (выполнено)':r.st==='no'?' (не выполнено)':overdue(r)?' (просрочено)':''}`}
@@ -1036,9 +1055,10 @@ function book(){const R=repData(),per=`${R.f?hum(R.f):''} – ${R.t?hum(R.t):''}
  if(R.objs.length)sh.push({name:'Объекты',rows:[['**Объекты за '+per],[],['**Объект','**Тип','**Записей','**Последняя проверка','**Последняя отметка, м','**Дата отметки','**Отклонение, м'],...R.objs.map(o=>{const h=o.lastH;return[o.obj,o.kind,o.n,hum(o.last.date)+' '+(o.last.time||''),h?r3(h.hf):'',h?hum(h.date):'',h&&Number.isFinite(h.hp)?r3(h.hf-h.hp):'']})],w:[26,9,9,19,20,13,14]});
  if(R.tasks.length)sh.push({name:'План',rows:[['**План за '+per],[],['**Дата','**Работа','**Выполнено','**Время'],...R.tasks.map(x=>[hum(x.date),x.t,x.done?'да':'нет',x.at||''])],w:[11,50,11,9]});
  return xlsx(sh)}
+const lat=s=>{const m='а:a,б:b,в:v,г:g,д:d,е:e,ё:e,ж:zh,з:z,и:i,й:y,к:k,л:l,м:m,н:n,о:o,п:p,р:r,с:s,т:t,у:u,ф:f,х:h,ц:ts,ч:ch,ш:sh,щ:sch,ъ:,ы:y,ь:,э:e,ю:yu,я:ya,қ:q,ә:a,ғ:g,ң:n,ө:o,ұ:u,ү:u,һ:h,і:i'.split(',').reduce((o,x)=>{const[k,v]=x.split(':');o[k]=v;return o},{});return s.replace(/[а-яёқәғңөұүһі]/gi,c=>{const l=c.toLowerCase(),t=m[l]??'';return c===l?t:t.charAt(0).toUpperCase()+t.slice(1)})};
 async function give(blob,name,title){const file=new File([blob],name,{type:blob.type||'application/octet-stream'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title});return true}catch(e){if(e&&e.name==='AbortError')return false}}
- const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return true}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=lat(name);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);return true}
 $('xl').addEventListener('click',async()=>{const R=repData();const bl=book();await give(new Blob([bl],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`otchet_${R.f||''}_${R.t||''}.xlsx`,'Отчёт маркшейдера')});
 $('sh').addEventListener('click',async()=>{const t=$('rtext').textContent;if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Текст скопирован')}catch(e){msg('Не удалось отправить')}});
 $('bk').addEventListener('click',async()=>{const data=JSON.stringify({app:'mk-journal',v:2,saved:new Date().toISOString(),days,blocks,diary,docs,prof:prof(),sig:localStorage.getItem(SIG)||'',ava:avaGet()});const ok=await give(new Blob([data],{type:'application/json'}),`zhurnal_kopiya_${ds(new Date())}.json`,'Копия журнала');if(ok){localStorage.setItem(LB,new Date().toISOString());syncNote();msg('Копия сохранена')}});
@@ -1049,8 +1069,8 @@ const BK='mk.blocks';let blocks=[];try{blocks=JSON.parse(localStorage.getItem(BK
 function saveB(){try{localStorage.setItem(BK,JSON.stringify(blocks))}catch(e){msg('Память телефона заполнена')}dirty()}
 let dtol=num(localStorage.getItem('mk.dtol'));if(!Number.isFinite(dtol))dtol=0.3;
 const ncmp=(a,b)=>String(a).localeCompare(String(b),'ru',{numeric:true});
-function bst(b){const S={N:b.holes.length,s:0,left:0,c:0,pb:0,nb:0,ok:0,mx:0,mn:0};
- for(const h of b.holes){const f=b.f[h.n]||{};if(f.s)S.s++;if(Number.isFinite(f.fd)){S.c++;if(Number.isFinite(h.d)){const dd=f.fd-h.d;if(dd>dtol+1e-9){S.pb++;S.mx=Math.max(S.mx,dd)}else if(dd<-dtol-1e-9){S.nb++;S.mn=Math.min(S.mn,dd)}else S.ok++}else S.ok++}}
+function bst(b){const S={N:b.holes.filter(h=>!h.ad).length,s:0,left:0,c:0,pb:0,nb:0,ok:0,mx:0,mn:0};
+ for(const h of b.holes){if(h.ad)continue;const f=b.f[h.n]||{};if(f.s)S.s++;if(Number.isFinite(f.fd)){S.c++;if(Number.isFinite(h.d)){const dd=f.fd-h.d;if(dd>dtol+1e-9){S.pb++;S.mx=Math.max(S.mx,dd)}else if(dd<-dtol-1e-9){S.nb++;S.mn=Math.min(S.mn,dd)}else S.ok++}else S.ok++}}
  if(b.rz&&Number.isFinite(b.rz.n))S.s=Math.min(S.N,Math.max(S.s,b.rz.n));S.left=S.N-S.s;return S}
 function hcls(b,h){const f=b.f[h.n]||{};if(Number.isFinite(f.fd)){if(!Number.isFinite(h.d))return 'ok';const dd=f.fd-h.d;return dd>dtol+1e-9?'pb':dd<-dtol-1e-9?'nb':'ok'}return f.s?'st':''}
 function dWord(dd){return dd>dtol+1e-9?'перебур':dd<-dtol-1e-9?'недобур':'в допуске'}
@@ -1170,7 +1190,7 @@ function svgB(b,sel,mini){const H=b.holes;if(!H.length)return'';let x0=Infinity,
  let o=`<svg viewBox="0 0 ${w.toFixed(2)} ${h.toFixed(2)}" xmlns="http://www.w3.org/2000/svg" style="${mini?'width:100%':'width:100%;height:100%'};display:block" preserveAspectRatio="xMidYMid meet" data-ox="${ox}" data-oy="${oy}" role="img" aria-label="План блока">`;
  for(const pl of b.poly||[])o+=`<polyline class="ct" points="${pl.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" stroke-width="${(sp*0.07).toFixed(3)}"/>`;
  const fs=r*(mini?0.7:0.78);
- for(const q of H){const c=hcls(b,q),n=esc(q.n);o+=`<g data-n="${n}" class="hl ${c}${sel===q.n?' sel':''}"><circle cx="${X(q.x)}" cy="${Y(q.y)}" r="${r.toFixed(3)}" stroke-width="${(r*0.16).toFixed(3)}"/>${sel===q.n?`<circle class="ring" cx="${X(q.x)}" cy="${Y(q.y)}" r="${(r*1.55).toFixed(3)}" stroke-width="${(r*0.22).toFixed(3)}"/>`:''}<text x="${X(q.x)}" y="${(oy-q.y+fs*0.35).toFixed(2)}" font-size="${(n.length>3?fs*0.8:fs).toFixed(3)}">${n}</text></g>`}
+ for(const q of H){const c=hcls(b,q),n=esc(q.n);o+=`<g data-n="${n}" class="hl ${c}${q.ad?' ad':''}${sel===q.n?' sel':''}"><circle cx="${X(q.x)}" cy="${Y(q.y)}" r="${r.toFixed(3)}" stroke-width="${(r*0.16).toFixed(3)}"/>${sel===q.n?`<circle class="ring" cx="${X(q.x)}" cy="${Y(q.y)}" r="${(r*1.55).toFixed(3)}" stroke-width="${(r*0.22).toFixed(3)}"/>`:''}<text x="${X(q.x)}" y="${(oy-q.y+fs*0.35).toFixed(2)}" font-size="${(n.length>3?fs*0.8:fs).toFixed(3)}">${n}</text></g>`}
  return o+'</svg>'}
 function renderBlk(){$('bl_list').hidden=bview!=='list';$('bl_imp').hidden=bview!=='imp';$('bl_view').hidden=bview!=='view';
  if(bview==='list'){$('bl_cards').innerHTML=blocks.length?blocks.map(b=>{const S=bst(b);return `<div class="oc"><div class="t">Блок · загружен ${esc(hum(b.date))}</div><div class="n">${esc(b.name)}</div><div class="bar"><i style="width:${S.N?100*S.s/S.N:0}%"></i></div><div class="d" style="color:var(--ink)">Разбито ${S.s} из ${S.N} · осталось ${S.left}</div><div class="d" style="color:var(--mut);font-weight:500">Глубин проверено ${S.c}${S.c?`: перебур ${S.pb}, недобур ${S.nb}`:''}</div><button class="btn line" data-ob="${esc(b.id)}">Открыть</button></div>`}).join(''):'<div class="empty">Блоков пока нет.</div>';return}
@@ -1179,15 +1199,15 @@ function renderBlk(){$('bl_list').hidden=bview!=='list';$('bl_imp').hidden=bview
  $('bv_kp').innerHTML=[[S.N,'скважин'],[S.s,'разбито'],[S.left,'осталось'],[S.c,'проверено'],[S.pb,'перебур',S.pb?'bad':''],[S.nb,'недобур',S.nb?'nb':'']].map(([v,l,c])=>`<div class="${c||''}"><b>${v}</b><span>${l}</span></div>`).join('');
  document.querySelectorAll('#bv_mode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===bmode));
  const sw=$('bv_svg');sw.innerHTML=svgB(b,selN);bvApply(b);
- $('bv_leg').innerHTML=(bmode==='r'?[['','не разбита'],['st','разбита']]:[['','не проверена'],['ok','в допуске ±'+fm(dtol,2)],['pb','перебур'],['nb','недобур']]).map(([c,l])=>`<span><i class="hl ${c}"></i>${l}</span>`).join('')+`<span style="color:var(--mut)">${bmode==='r'?'Нажмите на скважину — отметка разбивки':'Нажмите на скважину и введите глубину'}</span>`;
+ $('bv_leg').innerHTML=(bmode==='r'?[['','не разбита'],['st','разбита']]:[['','не проверена'],['ok','в допуске ±'+fm(dtol,2)],['pb','перебур'],['nb','недобур']]).map(([c,l])=>`<span><i class="hl ${c}"></i>${l}</span>`).join('')+(b.holes.some(h=>h.ad)?'<span><i class="hl ad"></i>доп. скважина</span>':'')+`<span style="color:var(--mut)">${bmode==='r'?'Нажмите на скважину — отметка разбивки':'Нажмите на скважину и введите глубину'}</span>`;
  $('q_fdw').hidden=bmode!=='d';qInfo();$('rzq').hidden=bmode!=='r';if(document.activeElement!==$('rz_n'))$('rz_n').value=S.s;$('rz_of').textContent='из '+S.N;
  $('bv_bulk').innerHTML=bmode==='r'?`<button class="lnk" id="bk_all">Отметить все разбитыми</button><button class="lnk" id="bk_none" style="color:var(--mut)">Снять все отметки разбивки</button>`:'';
  $('bv_tol').value=fm(dtol,2);
- const L=b.holes.filter(h=>{const c=hcls(b,h);return tfil==='all'||(tfil==='dev'?c==='pb'||c==='nb':tfil==='no'?!Number.isFinite(b.f[h.n]?.fd):!b.f[h.n]?.s)});
- $('bv_tf').innerHTML=[['all','Все'],['dev','Перебур / недобур'],['no','Без глубины'],['ns','Не разбиты']].map(([v,n])=>`<button class="chip" data-tf="${v}" aria-pressed="${tfil===v}">${n}</button>`).join('');
- $('bv_tc').textContent=`${L.length} из ${S.N}`;
- $('bv_tab').innerHTML='<thead><tr><th>№</th><th class="r">Проект, м</th><th class="r">Факт, м</th><th class="r">Δ, м</th><th>Итог</th><th>Разбита</th></tr></thead><tbody>'+L.map(h=>{const f=b.f[h.n]||{},dd=Number.isFinite(f.fd)&&Number.isFinite(h.d)?f.fd-h.d:NaN,c=hcls(b,h);
-  return `<tr data-row="${esc(h.n)}"><td><b>${esc(h.n)}</b></td><td class="r">${fm(h.d,1)}</td><td class="r">${fm(f.fd,2)}</td><td class="r ${c}">${Number.isFinite(dd)?sg(dd):''}</td><td class="${c}">${Number.isFinite(dd)?dWord(dd):''}</td><td>${f.s?esc(hum(f.s)):''}</td></tr>`}).join('')+'</tbody>'}
+ const hasAd=b.holes.some(h=>h.ad);if((tfil==='ad'&&!hasAd)||(tfil==='nf'&&!b.fs))tfil='all';
+ const L=b.holes.filter(h=>{const c=hcls(b,h);return tfil==='all'||(tfil==='dev'?c==='pb'||c==='nb':tfil==='no'?!Number.isFinite(fdep(b,h).v):tfil==='ad'?h.ad:tfil==='nf'?!h.ad&&!Number.isFinite(b.f[h.n]?.fx):!h.ad&&!b.f[h.n]?.s)});
+ $('bv_tf').innerHTML=[['all','Все'],['dev','Перебур / недобур'],['no','Без глубины'],['ns','Не разбиты'],...(b.fs?[['nf','Без съёмки']]:[]),...(hasAd?[['ad','Доп. скважины']]:[])].map(([v,n])=>`<button class="chip" data-tf="${v}" aria-pressed="${tfil===v}">${n}</button>`).join('');
+ $('bv_tc').textContent=`${L.length} из ${b.holes.length}`;
+ $('bv_tab').innerHTML=vedTab(b,L);bpRender(b);qMore()}
 function qInfo(){const b=cb();if(!b)return;const n=$('q_n').value.trim(),h=b.holes.find(x=>x.n===n),f=h?b.f[h.n]||{}:{};
  if(!n){$('q_info').innerHTML=`<span style="color:var(--mut)">${bmode==='r'?'Нажмите на скважину на плане или введите номер':'Нажмите на скважину на плане или введите номер, затем фактическую глубину'}</span>`}
  else if(!h){$('q_info').innerHTML='<span style="color:var(--red)">Скважины с таким номером нет в проекте</span>'}
@@ -1261,10 +1281,140 @@ function blkText(b){const S=bst(b),L=[`Блок ${b.name}`,`Скважин по 
  const nd=b.holes.filter(h=>!Number.isFinite(b.f[h.n]?.fd));if(S.c&&nd.length&&nd.length<=60)L.push('','Глубина не проверена: '+nd.map(h=>h.n).join(', '));
  return L.join('\n')}
 $('bv_sh').addEventListener('click',async()=>{const b=cb();if(!b)return;const t=blkText(b);if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(t);msg('Итог скопирован')}catch(e){msg('Не удалось отправить')}});
-$('bv_xl').addEventListener('click',async()=>{const b=cb();if(!b)return;const S=bst(b);
- const bl=xlsx([{name:'Сводка',rows:blkText(b).split('\n').map((l,i)=>[i?l:'**'+l]),w:[100]},
-  {name:'Ведомость скважин',rows:[['**Ведомость скважин — '+b.name],[],['**№','**X','**Y','**Z устья','**Глубина проект, м','**Глубина факт, м','**Отклонение, м','**Итог','**Разбита','**Глубина проверена'],...b.holes.map(h=>{const f=b.f[h.n]||{},dd=Number.isFinite(f.fd)&&Number.isFinite(h.d)?f.fd-h.d:NaN;return[h.n,h.x,h.y,h.z||'',Number.isFinite(h.d)?h.d:'',Number.isFinite(f.fd)?f.fd:'',Number.isFinite(dd)?r3(dd):'',Number.isFinite(dd)?dWord(dd):'',f.s?hum(f.s):'',f.fdt?hum(f.fdt):'']})],w:[7,13,13,10,18,17,15,12,12,18]}]);
- await give(new Blob([bl],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`vedomost_${b.name.replace(/[^\wа-яё.-]+/gi,'_')}.xlsx`,'Ведомость скважин')});
+$('bv_xl').addEventListener('click',async()=>{const b=cb();if(!b)return;await give(new Blob([vedBook(b)],{type:XLT}),`Ведомость_${fnm(b.name)}.xlsx`,'Ведомость координат и глубин')});
+/* ---------- ведомость координат и глубин + акт сдачи блока ---------- */
+/* styled xlsx: cells {v,f,s}; sheet {name,w,rows:[{h,c:[cell]}],mg,land,pt} */
+function xlsxS(sh){const X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sh.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>';
+ const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+ const dn=sh.map((s,i)=>s.pt?`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${X(s.name)}'!$${s.pt[0]}:$${s.pt[1]}</definedName>`:'').join('');
+ const wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sh.map((s,i)=>`<sheet name="${X(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets>'+(dn?`<definedNames>${dn}</definedNames>`:'')+'<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>';
+ const wr='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sh.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sh.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+ const T='<name val="Times New Roman"/><family val="1"/><charset val="204"/>';
+ const fonts=['<font><sz val="11"/><name val="Calibri"/></font>',`<font><sz val="11"/>${T}</font>`,`<font><b/><sz val="11"/>${T}</font>`,`<font><b/><sz val="14"/>${T}</font>`,`<font><b/><sz val="12"/>${T}</font>`,`<font><sz val="12"/>${T}</font>`];
+ const bd='<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>';
+ const A=(h,w)=>`<alignment horizontal="${h}" vertical="center"${w?' wrapText="1"':''}/>`;
+ /* 0 def,1 title,2 head,3 cell,4 0.0,5 0.00,6 0.000,7 note,8 text,9 paragraph,10 right */
+ const xf=[['0','0','0',''],['3','0','0',A('center',1)],['2','1','0',A('center',1)],['1','1','0',A('center')],['1','1','164',A('center')],['1','1','2',A('center')],['1','1','165',A('center')],['1','1','0',A('left',1)],['5','0','0',A('left')],['4','0','0',A('center',1)],['5','0','0',A('right')]];
+ const st='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="0.0"/><numFmt numFmtId="165" formatCode="0.000"/></numFmts>'+
+  `<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="2"><border/>${bd}</borders><cellStyleXfs count="1"><xf/></cellStyleXfs>`+
+  `<cellXfs count="${xf.length}">`+xf.map(([f,b,n,a])=>`<xf numFmtId="${n}" fontId="${f}" fillId="0" borderId="${b}"${f!=='0'?' applyFont="1"':''}${b!=='0'?' applyBorder="1"':''}${n!=='0'?' applyNumberFormat="1"':''}${a?' applyAlignment="1">'+a+'</xf>':'/>'}`).join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+ const ws=s=>{let o='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>';
+  if(s.frz)o+=`<sheetViews><sheetView workbookViewId="0"><pane ySplit="${s.frz}" topLeftCell="A${s.frz+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`;
+  o+='<cols>'+s.w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')+'</cols><sheetData>';
+  s.rows.forEach((r,ri)=>{if(!r)return;o+=`<row r="${ri+1}"${r.h?` ht="${r.h}" customHeight="1"`:''}>`;(r.c||[]).forEach((c,ci)=>{if(c==null)return;const ref=colN(ci)+(ri+1),sa=c.s?` s="${c.s}"`:'';
+   if(c.f!=null)o+=`<c r="${ref}"${sa}><f>${X(c.f)}</f>${Number.isFinite(c.v)?`<v>${c.v}</v>`:''}</c>`;
+   else if(typeof c.v==='number'&&Number.isFinite(c.v))o+=`<c r="${ref}"${sa}><v>${c.v}</v></c>`;
+   else if(c.v==null||c.v===''||typeof c.v==='number')o+=`<c r="${ref}"${sa}/>`;
+   else o+=`<c r="${ref}"${sa} t="inlineStr"><is><t xml:space="preserve">${X(c.v)}</t></is></c>`});o+='</row>'});
+  o+='</sheetData>';if(s.mg&&s.mg.length)o+=`<mergeCells count="${s.mg.length}">`+s.mg.map(m=>`<mergeCell ref="${m}"/>`).join('')+'</mergeCells>';
+  return o+`<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.3" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="${s.land?'landscape':'portrait'}" fitToWidth="1" fitToHeight="0"/></worksheet>`};
+ return zip([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'xl/workbook.xml',data:wb},{name:'xl/_rels/workbook.xml.rels',data:wr},{name:'xl/styles.xml',data:st},...sh.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:ws(s)}))])}
+const XLT='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+const fnm=s=>String(s).replace(/[\\/:*?"<>|\s]+/g,'_');
+const dmy=d=>{const[y,m,dd]=(d||ds(new Date())).split('-');return `${dd}.${m}.${y}`};
+const rnd=(v,k)=>Number.isFinite(v)?+v.toFixed(k):NaN;
+/* block parameters */
+const BPK='mk.bpar',BPD={pb:0.3,ug:90,dm:130,w:''};
+function bpar(b){let L={};try{L=JSON.parse(localStorage.getItem(BPK)||'{}')}catch(e){}const sp=Math.round((b.sp||3.5)*2)/2;return Object.assign({},BPD,{ra:sp,rs:sp},L,{pod:''},b.par||{})}
+function actP(){const P=prof();if(Array.isArray(P.act)&&P.act.length)return{a:P.act,m:P.mst||''};
+ const o=P.org||'';return{a:[{r:('Нач. участка '+o).trim(),n:''},{r:((P.pos||'Уч. маркшейдер')+' '+o).trim(),n:P.fio||''},{r:'Уч. маркшейдер',n:''}],m:P.mst||''}}
+/* fact depth: measured → from bottom level (extra holes) → project depth for a surveyed project hole */
+function fdep(b,h,P){const f=b.f[h.n]||{};P=P||bpar(b);if(Number.isFinite(f.fd))return{v:f.fd,k:'m'};
+ const pod=num(P.pod);if(h.ad&&Number.isFinite(f.fz)&&Number.isFinite(pod))return{v:rnd(f.fz-(pod-num(P.pb||0)),3),k:'z'};
+ if(!h.ad&&Number.isFinite(f.fx)&&Number.isFinite(h.d))return{v:h.d,k:'p'};return{v:NaN,k:''}}
+const surv=b=>!!b.fs;
+function hnote(b,h){const f=b.f[h.n]||{};if(f.nt)return f.nt;if(h.ad)return 'Дополнительная скважина';if(surv(b)&&!Number.isFinite(f.fx)&&!Number.isFinite(f.fd))return 'Не забурена';return ''}
+const hwat=(b,h,P)=>{const f=b.f[h.n]||{};const v=Number.isFinite(f.w)?f.w:num((P||bpar(b)).w);return Number.isFinite(v)?v:''};
+const undrilled=(b,h)=>/не\s*забур/i.test(hnote(b,h));
+function vedRows(b){const P=bpar(b),pbv=num(P.pb),ug=num(P.ug);return b.holes.map(h=>{const f=b.f[h.n]||{},fd=fdep(b,h,P),nd=undrilled(b,h);
+ const pj=!h.ad,fx=Number.isFinite(f.fx);
+ return{h,n:h.n,nd,px:pj?h.y:NaN,py:pj?h.x:NaN,pz:pj&&Number.isFinite(h.z)?h.z:NaN,pd:pj&&Number.isFinite(h.d)?h.d:NaN,fx:fx?f.fy:NaN,fy:fx?f.fx:NaN,fz:fx&&Number.isFinite(f.fz)?f.fz:NaN,fd:fd.v,fk:fd.k,pb:pbv,ug,w:hwat(b,h,P),nz:f.nz??'',nt:hnote(b,h)}})}
+/* ведомость in the user's layout */
+function vedBook(b){const R=vedRows(b),c=(v,s)=>({v,s}),fx=(f,v,s)=>({f,v,s});
+ const rows=[];rows[0]={h:18,c:[null,c('Ведомость координат и глубин буровзрывных скважин блока_'+b.name,1)]};
+ rows[1]={h:18,c:[]};rows[1].c[16]=c(`Дата ${dmy()} г`,10);rows[2]={h:8,c:[]};
+ const H=(t)=>c(t,2);rows[3]={h:19,c:[H('№  скв'),H('Проект'),H(''),H(''),H(''),H(''),H(''),H(''),H('Факт'),H(''),H(''),H(''),H(''),H(''),H('Отклонения'),H(''),H(''),H(''),H('Обводненость'),H('Недозаряд'),H('Примечание')]};
+ rows[4]={h:31,c:['','Х','Y','Z','h,ср.гл. м.','h, уступ м.','Перебур','Угол','X','Y','Z','h,ср.гл. м.','h, уступ м.','Перебур','X','Y','Z','h, м.','','',''].map(H)};
+ R.forEach((r,i)=>{const n=i+6,E=(k,v)=>Number.isFinite(v)?v:null,pj=Number.isFinite(r.pd),hasF=Number.isFinite(r.fd),hx=Number.isFinite(r.fx);
+  rows.push({h:15.6,c:[c(/^\d+$/.test(r.n)?+r.n:r.n,3),c(E(0,r.px),5),c(E(0,r.py),5),c(E(0,r.pz),5),c(E(0,r.pd),4),pj?fx(`E${n}-G${n}`,rnd(r.pd-r.pb,3),5):c(null,5),pj?c(r.pb,5):c(null,5),c(r.ug,3),
+   c(E(0,r.fx),6),c(E(0,r.fy),6),c(E(0,r.fz),6),c(hasF?r.fd:null,5),hasF?fx(`L${n}-N${n}`,rnd(r.fd-r.pb,3),5):c(null,5),hasF||hx?c(r.pb,5):c(null,5),
+   pj&&hx?fx(`I${n}-B${n}`,rnd(r.fx-r.px,3),6):c(null,6),pj&&hx?fx(`J${n}-C${n}`,rnd(r.fy-r.py,3),6):c(null,6),pj&&hx&&Number.isFinite(r.pz)?fx(`K${n}-D${n}`,rnd(r.fz-r.pz,3),6):c(null,6),pj&&hasF?fx(`L${n}-E${n}`,rnd(r.fd-r.pd,3),5):c(null,5),
+   c(r.w===''?null:r.w,4),c(r.nz===''?null:r.nz,4),c(r.nt,7)]})});
+ return xlsxS([{name:'Ведомость',w:[8.9,16.7,18.1,10.4,13,13.9,10,8,15,17,9.9,14.4,13,10,9,9,9,9.1,15,12,30],rows,mg:['B1:S1','Q2:U2','A4:A5','B4:H4','I4:N4','O4:R4','S4:S5','T4:T5','U4:U5'],land:true,pt:[4,5],frz:5}])}
+/* акт сдачи блока */
+function actBook(b){const R=vedRows(b),P=bpar(b),A=actP(),c=(v,s)=>({v,s}),fx=(f,v,s)=>({f,v,s});
+ const who=A.a.filter(p=>p.r||p.n),txt='Мы ниже подписавшиеся: '+who.map(p=>`${p.r} ${p.n||'_________________'}`.trim()).join(', ')+` составили настоящий акт о сдаче глубин пробуренных скважин блока №${b.name}`+(A.m?` месторождение "${A.m.replace(/^["«]|["»]$/g,'')}"`:'');
+ const rows=[{h:20,c:[c('Акт сдачи блока №'+b.name,1)]},{h:16,c:[c(txt,9)]},{h:16,c:[]},{h:16,c:[]},{h:Math.max(16,Math.ceil(txt.length/95)*15-48),c:[]}];
+ const hd=['№','Диаметр скважин, мм','Проект. угол наклона скважин','Высота уст., м','Перебур','Сетка бурения','Проект. расст. м/у рядами','Проект. расст. м/у скважин','Уровень воды в скв., м','Проект. глубина, м','Факт. глубина, м','Примечание'];
+ rows.push({h:30,c:hd.map(t=>c(t,2))},{h:30,c:hd.map(()=>c('',2))},{h:30,c:hd.map(()=>c('',2))});
+ const ra=num(P.ra),rs=num(P.rs),sg_=Number.isFinite(ra)&&Number.isFinite(rs)?`${fm(ra,1).replace(',','.')}*${fm(rs,1).replace(',','.')}`:'';
+ R.forEach(r=>{const n=rows.length+1,nm=/^\d+$/.test(r.n)?+r.n:r.n,hasF=Number.isFinite(r.fd)&&!r.nd,pj=Number.isFinite(r.pd);
+  if(!hasF){rows.push({h:14,c:[c(nm,3),...Array(10).fill(0).map(()=>c(null,3)),c(r.nt||'',7)]});return}
+  rows.push({h:14,c:[c(nm,3),c(num(P.dm),3),c(r.ug,3),fx(`K${n}-E${n}`,rnd(r.fd-r.pb,3),5),c(r.pb,5),c(sg_,3),c(ra,4),c(rs,4),c(r.w===''?null:r.w,4),c(pj?r.pd:null,4),c(rnd(r.fd,3),5),
+   r.nt?c(r.h.ad?'Доп. скв.':r.nt,7):pj?fx(`K${n}-J${n}`,rnd(r.fd-r.pd,3),5):c('',7)]})});
+ rows.push({h:14,c:[]});for(const p of who){rows.push({h:16,c:[c(`${p.r} ${p.n}`.trim()+' ____________________',8)]},{h:10,c:[]})}
+ return xlsxS([{name:'Акт',w:[7,10,11,10,9,10,10,10,10,10,10,30],rows,mg:['A1:L1','A2:L5',...'ABCDEFGHIJKL'.split('').map(L=>`${L}6:${L}8`)],pt:[6,8],frz:8}])}
+/* rover survey of drilled holes → fact X/Y/Z, extra holes */
+function factMatch(b,pts){const H=b.holes.filter(h=>!h.ad),sp=b.sp||5,R=Math.min(1.5,sp*.45);
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const h of H){x0=Math.min(x0,h.x);x1=Math.max(x1,h.x);y0=Math.min(y0,h.y);y1=Math.max(y1,h.y)}
+ const near=p=>{let bd=Infinity,bh=null;for(const h of H){const d=Math.hypot(h.x-p[0],h.y-p[1]);if(d<bd){bd=d;bh=h}}return[bh,bd]};
+ const pr=[],used=new Set(),taken=new Set(),ex=[];let out=0;
+ pts.forEach((p,i)=>{const[h,d]=near(p);p.i=i;p.h=h;p.d=d;const byName=H.find(q=>q.n===String(p[3]).trim());if(byName){const dn=Math.hypot(byName.x-p[0],byName.y-p[1]);if(dn<=R*2.5){pr.push([dn-1e3,byName,p]);return}}if(d<=R)pr.push([d,h,p])});
+ pr.sort((a,b)=>a[0]-b[0]);const M=[];for(const[d,h,p]of pr){if(used.has(h.n)||taken.has(p.i))continue;used.add(h.n);taken.add(p.i);M.push([h,p])}
+ for(const p of pts){if(taken.has(p.i))continue;const m=sp*3;if(p[0]<x0-m||p[0]>x1+m||p[1]<y0-m||p[1]>y1+m||p.d>sp*3){out++;continue}ex.push(p)}
+ const dv=M.map(([h,p])=>Math.hypot(h.x-p[0],h.y-p[1]));return{M,ex,out,miss:H.length-M.length,avg:dv.length?dv.reduce((s,v)=>s+v,0)/dv.length:0}}
+async function factImport(fl){const b=cb();if(!b)return;const buf=await fl.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);if((t.match(/\uFFFD/g)||[]).length>2)t=new TextDecoder('windows-1251').decode(buf);
+ let G;try{let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const h of b.holes){x0=Math.min(x0,h.x);x1=Math.max(x1,h.x);y0=Math.min(y0,h.y);y1=Math.max(y1,h.y)}G=csvGeom(t,[x0-50,y0-50,x1+50,y1+50])}catch(e){msg('Не удалось прочитать файл. Нужен CSV/TXT: имя, X, Y, Z');return}
+ let pts=[];for(const o of Object.values(G.L))pts.push(...o.pt.map(p=>[p[0],p[1],p[2],p[3]]));
+ let r=factMatch(b,pts);const r2=factMatch(b,pts.map(p=>[p[1],p[0],p[2],p[3]]));if(r2.M.length>r.M.length)r=r2;
+ if(!r.M.length&&!r.ex.length){msg('Точки съёмки не попали в блок — проверьте систему координат файла');return}
+ if(!confirm(`Съёмка: ${pts.length} точек\n\nСовпало с проектом: ${r.M.length} скв. (среднее смещение ${fm(r.avg,2)} м)\nДополнительных скважин: ${r.ex.length}\nПроектных без съёмки: ${r.miss}${r.out?`\nВне блока (пропущено): ${r.out}`:''}\n\nЗаписать фактические координаты?`))return;
+ const old=JSON.stringify({holes:b.holes,f:b.f,fs:b.fs||null});
+ b.holes=b.holes.filter(h=>!h.ad||Number.isFinite(b.f[h.n]?.fd)&&!Number.isFinite(b.f[h.n]?.fx));
+ for(const f of Object.values(b.f)){delete f.fx;delete f.fy;delete f.fz}
+ for(const[h,p]of r.M){const f=b.f[h.n]||(b.f[h.n]={});f.fx=rnd(p[0],3);f.fy=rnd(p[1],3);if(Number.isFinite(p[2]))f.fz=rnd(p[2],3)}
+ let mx=0;for(const h of b.holes)if(/^\d+$/.test(h.n))mx=Math.max(mx,+h.n);
+ const nm=new Set(b.holes.map(h=>h.n));for(const p of r.ex.sort((a,c)=>a.i-c.i)){let n=String(++mx);while(nm.has(n))n=String(++mx);nm.add(n);b.holes.push({n,x:rnd(p[0],3),y:rnd(p[1],3),z:Number.isFinite(p[2])?rnd(p[2],3):null,ad:1});const f=b.f[n]||(b.f[n]={});f.fx=rnd(p[0],3);f.fy=rnd(p[1],3);if(Number.isFinite(p[2]))f.fz=rnd(p[2],3)}
+ for(const[k,f]of Object.entries(b.f))if(!Object.keys(f).length)delete b.f[k];
+ b.fs=ds(new Date());b.upd=new Date().toISOString();saveB();BVB=null;renderBlk();
+ msg(`Факт записан: ${r.M.length} скв.`+(r.ex.length?`, доп. ${r.ex.length}`+(Number.isFinite(num(bpar(b).pod))?'':' — укажите отметку подошвы, чтобы посчитать их глубину'):''),()=>{const o=JSON.parse(old);b.holes=o.holes;b.f=o.f;if(o.fs)b.fs=o.fs;else delete b.fs;b.upd=new Date().toISOString();saveB();BVB=null;renderBlk()})}
+/* ведомость: on-screen table, block parameters, signatories */
+const sg3=v=>Number.isFinite(v)?(v>0.0004?'+':v<-0.0004?'−':'±')+Math.abs(v).toFixed(3).replace('.',','):'';
+const fv=v=>Number.isFinite(v)?String(+v.toFixed(3)).replace('.',','):'';
+function vedTab(b,L){const R=new Map(vedRows(b).map(r=>[r.n,r]));
+ const g='class="r gs"',th=t=>`<th class="r">${t}</th>`;
+ let o=`<thead><tr><th rowspan="2">№</th><th colspan="4" class="gs c">Проект</th><th colspan="4" class="gs c">Факт</th><th colspan="4" class="gs c">Отклонения</th><th rowspan="2" class="gs">Вода</th><th rowspan="2">Примечание</th></tr><tr>`;
+ for(let i=0;i<3;i++)o+=`<th ${g}>X</th>`+th('Y')+th('Z')+th('h, м');o+='</tr></thead><tbody>';
+ for(const h of L){const r=R.get(h.n);if(!r)continue;const c=hcls(b,h),pj=Number.isFinite(r.pd),hx=Number.isFinite(r.fx),dd=pj&&Number.isFinite(r.fd)?r.fd-r.pd:NaN;
+  const fdt=r.fk==='p'?' class="r dim" title="как в проекте"':r.fk==='z'?' class="r dim" title="по отметке подошвы"':' class="r"';
+  o+=`<tr data-row="${esc(h.n)}"${h.ad?' class="adr"':''}><td><b>${esc(h.n)}</b></td><td ${g}>${fm(r.px,2)}</td><td class="r">${fm(r.py,2)}</td><td class="r">${fm(r.pz,2)}</td><td class="r">${fm(r.pd,1)}</td>`+
+   `<td ${g}>${fm(r.fx,3)}</td><td class="r">${fm(r.fy,3)}</td><td class="r">${fm(r.fz,3)}</td><td${fdt}>${fm(r.fd,2)}</td>`+
+   `<td ${g}>${pj&&hx?sg3(r.fx-r.px):''}</td><td class="r">${pj&&hx?sg3(r.fy-r.py):''}</td><td class="r">${pj&&hx&&Number.isFinite(r.pz)?sg3(r.fz-r.pz):''}</td><td class="r ${Number.isFinite(dd)?c:''}">${Number.isFinite(dd)?sg(dd):''}</td>`+
+   `<td ${g}>${r.w===''?'':fv(r.w)}</td><td class="nt">${esc(r.nt)}${r.nz!==''?` · недозаряд ${esc(fv(r.nz)||r.nz)}`:''}</td></tr>`}
+ return o+'</tbody>'}
+const BPF=['pb','ug','dm','ra','rs','w','pod'];
+function bpRender(b){const P=bpar(b);for(const k of BPF){const e=$('bp_'+k);if(e&&document.activeElement!==e){const v=num(P[k]);e.value=Number.isFinite(v)?fv(v):''}}
+ const A=actP();A.a.forEach((p,i)=>{if($('ap_r'+i)&&document.activeElement!==$('ap_r'+i))$('ap_r'+i).value=p.r||'';if($('ap_n'+i)&&document.activeElement!==$('ap_n'+i))$('ap_n'+i).value=p.n||''});if(document.activeElement!==$('ap_m'))$('ap_m').value=A.m||'';
+ const F=b.holes.filter(h=>Number.isFinite(b.f[h.n]?.fx)),ad=b.holes.filter(h=>h.ad).length,pj=b.holes.length-ad,mf=b.holes.filter(h=>!h.ad&&Number.isFinite(b.f[h.n]?.fx)).length;
+ $('bv_fsi').innerHTML=b.fs?`Съёмка от ${esc(dmy(b.fs))}: совпало <b>${mf}</b> из ${pj}${ad?` · доп. скважин <b>${ad}</b>`:''}${pj-mf?` · без съёмки <b>${pj-mf}</b>`:''}${ad&&!Number.isFinite(num(bpar(b).pod))&&b.holes.some(h=>h.ad&&!Number.isFinite(b.f[h.n]?.fd))?'<br><span style="color:var(--red)">Укажите отметку подошвы ниже — посчитаю глубину доп. скважин</span>':''}`:'Загрузите CSV/TXT с ровера (имя, X, Y, Z) — заполню факт. координаты и отклонения';}
+$('bv_par').addEventListener('change',e=>{const b=cb();if(!b)return;const k=e.target.id.slice(3);
+ if(e.target.id.startsWith('bp_')){const raw=e.target.value.trim(),v=num(raw);if(raw&&!Number.isFinite(v)){msg('Введите число, напр. 0,3');bpRender(b);return}
+  b.par=b.par||{};b.par[k]=raw?v:'';if(k!=='pod'){let L={};try{L=JSON.parse(localStorage.getItem(BPK)||'{}')}catch(_){}L[k]=raw?v:'';localStorage.setItem(BPK,JSON.stringify(L))}
+  b.upd=new Date().toISOString();saveB();renderBlk();return}
+ if(e.target.id.startsWith('ap_')){const P=prof(),A=actP();A.a.forEach((p,i)=>{p.r=$('ap_r'+i).value.trim();p.n=$('ap_n'+i).value.trim()});P.act=A.a;P.mst=$('ap_m').value.trim();localStorage.setItem(PROF,JSON.stringify(P));dirty()}});
+$('bv_fin').addEventListener('change',async()=>{const fl=$('bv_fin').files[0];$('bv_fin').value='';if(fl)try{await factImport(fl)}catch(e){msg('Не удалось прочитать файл съёмки')}});
+$('bv_act').addEventListener('click',async()=>{const b=cb();if(!b)return;if(!b.holes.some(h=>Number.isFinite(fdep(b,h).v))){msg('Нет фактических глубин: введите глубины или загрузите съёмку');return}
+ await give(new Blob([actBook(b)],{type:XLT}),`Акт_сдачи_блока_${fnm(b.name)}.xlsx`,'Акт сдачи блока')});
+/* hole extras: water, недозаряд, note */
+function qMore(){const b=cb(),n=$('q_n').value.trim(),h=b?.holes.find(x=>x.n===n);$('q_more').hidden=!h||bmode!=='d';if(!h)return;const f=b.f[n]||{},P=bpar(b);
+ for(const[id,k]of[['q_w','w'],['q_nz','nz'],['q_nt','nt']])if(document.activeElement!==$(id))$(id).value=k==='nt'?(f.nt||''):fv(f[k])||(k==='nz'?(f.nz||''):'');
+ $('q_w').placeholder=P.w===''?'—':fv(num(P.w));$('q_nt').placeholder=hnote(b,h)||'—'}
+$('q_more').addEventListener('change',e=>{const b=cb(),n=$('q_n').value.trim();if(!b||!b.holes.some(h=>h.n===n))return;const f=b.f[n]||(b.f[n]={}),raw=e.target.value.trim();
+ const k={q_w:'w',q_nz:'nz',q_nt:'nt'}[e.target.id];if(!k)return;
+ if(k==='nt'){if(raw)f.nt=raw;else delete f.nt}else{const v=num(raw);if(raw&&!Number.isFinite(v)&&k==='w'){msg('Уровень воды — число, м');e.target.value='';return}if(raw)f[k]=Number.isFinite(v)?v:raw;else delete f[k]}
+ if(!Object.keys(f).length)delete b.f[n];b.upd=new Date().toISOString();saveB();renderBlk();msg('Сохранено')});
+
 
 /* ---------- бланк указания ---------- */
 const PROF='mk.prof',SIG='mk.sig';
