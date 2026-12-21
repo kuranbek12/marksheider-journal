@@ -54,6 +54,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),li
 input::placeholder,textarea::placeholder{color:#b0b0b5}
 input:focus,textarea:focus,select:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--accs)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a.btn{text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 20px;border-radius:14px;border:0;background:var(--dk);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
 .btn.line{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn.red{background:var(--acc);color:var(--onacc)}
@@ -533,6 +534,18 @@ body.bv #pithd{display:none}
 .stg .go{border-color:#ffc400}.stg .dn{border-color:#16a34a;background:light-dark(#effaf3,#0f2a19)}
 #bv_sec [data-s=par]{flex:0 0 52px;font-size:18px}
 #rtab td.rdt{font-weight:700;vertical-align:middle;white-space:nowrap}
+
+.tmt{font-size:13px;font-weight:800;text-transform:uppercase;color:var(--mut);margin:18px 4px 8px;letter-spacing:.3px}.tmt .tmc{background:#ffc400;color:#000;border-radius:10px;padding:1px 8px;margin-left:4px}
+.tmh{color:var(--mut);font-size:14px}.tmerr{border-color:#d92d20!important;color:inherit}.tminv{border-color:#ffc400!important}
+.tmrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.tmrow:first-child{border-top:0}.tmm{padding-top:6px;padding-bottom:6px}
+.tmb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}.tmb .btn{width:auto;flex:1 1 auto}
+.tmmr{display:flex;gap:10px;align-items:center}.tmmr select{min-height:38px;padding:4px 8px;width:auto}
+.tmns button[aria-current=true]{background:var(--accs)}.tmns button[aria-current=true] b::after{content:' ✓'}
+.tmchk{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600}.tmchk input{width:22px;height:22px;min-height:0;flex:none}
+.tmcode{font:600 18px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.5px;border:2px dashed var(--bd);border-radius:10px;padding:12px;word-break:break-all;text-align:center}
+.tmk{grid-template-columns:repeat(3,1fr)!important}
+body.ro #tform,body.ro #carry,body.ro #plan .x,body.ro #plan button:not(.chk),body.ro #fab,body.ro .qa,body.ro #dc_new,body.ro #qpan,body.ro #rzq,body.ro #bv_bulk,body.ro .oplus{display:none!important}body.ro #plan{pointer-events:none}
+body.ro #zm_list input,body.ro #bv_fin+*{pointer-events:none}body.ro label[for=bv_fin]{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -548,6 +561,10 @@ body.bv #pithd{display:none}
   <div class="chips sx" id="dc_f" style="margin-top:14px"></div>
   <div id="dc_list"></div>
  </section>
+ <section data-tab="team" hidden>
+  <h2 class="pt">Команда</h2>
+  <div id="tm"></div>
+ </section>
  <section data-tab="more" hidden>
   <h2 class="pt">Ещё</h2>
   <div class="mlist" id="mlist">
@@ -558,6 +575,7 @@ body.bv #pithd{display:none}
    <a href="#plan"><i>🗺️</i><span><b>План карьера</b><small>НСП, съёмка, GPS</small></span></a>
   </div>
   <div class="mlist" style="margin-top:14px">
+   <a href="#team"><i>👥</i><span><b>Команда</b><small>Общий журнал объекта, заявки, доступ</small></span></a>
    <a href="#set-prof"><i>👤</i><span><b>Профиль и подпись</b><small>Ф.И.О., должность, предприятие</small></span></a>
    <a href="#set-cloud"><i>☁️</i><span><b>Google Диск</b><small>Синхронизация между устройствами</small></span></a>
    <a href="#set"><i>⚙️</i><span><b>Настройки</b><small>Тема, данные, о журнале</small></span></a>
@@ -830,7 +848,7 @@ body.bv #pithd{display:none}
   </div>
 
   <div class="sv" data-sv="about" hidden><a href="#set" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Настройки</a>
-   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 30</p></div>
+   <div class="about"><img src="icon-512.png?v=2" alt=""><h2>PitLog</h2><p>Журнал маркшейдера · версия 31</p></div>
    <div class="grp"><div class="row"><span class="ico" style="--c1:#22c55e;--c2:#059669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="rt">Работает без интернета<small class="wr">Всё хранится в телефоне, интернет нужен только для облака.</small></span></div>
     <div class="row"><span class="ico" style="--c1:#0ea5e9;--c2:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></span><span class="rt">Установка на iPhone<small class="wr">Safari → «Поделиться» → «На экран „Домой“».</small></span></div>
     <div class="row"><span class="ico" style="--c1:#f59e0b;--c2:#ef6a12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span class="rt">Обновляется само<small class="wr">Новая версия загрузится при следующем открытии.</small></span></div></div>
@@ -1065,7 +1083,7 @@ function fillHp(){const o=$('s_obj').value.trim().toLowerCase();if(!o||($('s_hp'
 function delta(){const f=num($('s_hf').value),p=num($('s_hp').value),el=$('s_dlt');if(Number.isFinite(f)&&Number.isFinite(p)){const d=f-p;el.innerHTML=`Отклонение от проекта: ${sg(d)} м`+(Math.abs(d)>TOL&&sA!==IND?' <button type="button" class="toind" id="s_toind">📝 Выдать указание</button>':'');el.style.color=Math.abs(d)>TOL?'var(--red)':'var(--mut)'}else el.textContent=hpAuto&&$('s_hp').value?'Проектная отметка взята из прошлой записи':''}
 $('s_obj').addEventListener('change',fillHp);$('s_obj').addEventListener('blur',fillHp);$('s_obj').addEventListener('input',()=>{syncK();if(sA==='Разбивка')fillRz()});
 $('s_hf').addEventListener('input',delta);$('s_hp').addEventListener('input',()=>{hpAuto=false;delta()});
-function openSheet(ed){lastFocus=document.activeElement;$('s_knew').hidden=true;$('s_anew').hidden=true;sA='';sKx=ed&&ed.kind||'';autoCtx={hf:ed&&ed.hf};autoLast='';mediaReset([]);sEdit=null;sDate=tab==='day'?cur:ds(new Date());hpAuto=false;
+function openSheet(ed){if(typeof roMode==='function'&&roMode()){msg('Только просмотр — у вас роль «только чтение»');return}lastFocus=document.activeElement;$('s_knew').hidden=true;$('s_anew').hidden=true;sA='';sKx=ed&&ed.kind||'';autoCtx={hf:ed&&ed.hf};autoLast='';mediaReset([]);sEdit=null;sDate=tab==='day'?cur:ds(new Date());hpAuto=false;
  for(const i of['s_obj','s_hf','s_hp','s_note','s_tm','s_vol','s_to','s_due','s_tot','s_cnt','s_left'])$(i).value='';sSt='';leftMan=false;totAuto=false;
  if(ed&&ed.id){const r=(days[ed.date]?.recs||[]).find(x=>x.id===ed.id);if(r){sEdit=r.id;sDate=ed.date;sK=normK(r.kind);sA=normA(r.act);$('s_obj').value=r.obj||'';$('s_hf').value=fm(r.hf);$('s_hp').value=fm(r.hp);$('s_note').value=r.note||'';$('s_tm').value=r.time||'';$('s_vol').value=Number.isFinite(r.vol)?r.vol:'';$('s_to').value=r.to||'';$('s_due').value=r.due||'';sSt=r.st||'';for(const k of['tot','cnt','left'])$('s_'+k).value=Number.isFinite(r[k])?r[k]:'';leftMan=Number.isFinite(r.left);mediaReset(r.media)}}
  else if(ed&&ed.act){sA=ed.act;sK=ed.kind||'Другое';if(ed.obj)$('s_obj').value=ed.obj;if(Number.isFinite(ed.hp))$('s_hp').value=fm(ed.hp)}
@@ -1787,6 +1805,7 @@ $('d_zip').addEventListener('click',async()=>{if(!diary.length){msg('Дневн�
 
 /* ---------- облако: Google Drive ---------- */
 const GCID='995512899136-id28eclohb52l1ghrsndp6rrs2h1jl18.apps.googleusercontent.com';
+var NS=localStorage.getItem('mk.ns')||'';
 const GK='mk.g',TB='mk.tomb',FOLD='Журнал маркшейдера',DAPI='https://www.googleapis.com/drive/v3/files',UAPI='https://www.googleapis.com/upload/drive/v3/files';
 var G;try{G=JSON.parse(localStorage.getItem(GK)||'{}')}catch(e){G={}}
 let tomb={};try{tomb=JSON.parse(localStorage.getItem(TB)||'{}')}catch(e){tomb={}}
@@ -1794,17 +1813,17 @@ let gBusy=false,gTimer=0,gVer=0,gJust=false;
 const gsave=()=>localStorage.setItem(GK,JSON.stringify(G));
 const gTok=()=>!!(G.tok&&G.exp>Date.now()+60e3);
 function kill(key){tomb[key]=new Date().toISOString();localStorage.setItem(TB,JSON.stringify(tomb))}
-function dirty(){if(!G||!G.on)return;gVer++;G.dirty=1;gsave();gPill();clearTimeout(gTimer);if(gTok())gTimer=setTimeout(()=>gSync(),15000)}
-function gLogin(silent){if(!GCID){msg('Вход через Google ещё не настроен');return}if(!navigator.onLine){msg('Нет интернета');return}
- const st=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mk.gst',st+'|'+(location.hash.slice(1)||'day'));
- const p=new URLSearchParams({client_id:GCID,redirect_uri:location.origin+location.pathname,response_type:'token',scope:'https://www.googleapis.com/auth/drive.file',include_granted_scopes:'true',state:st});
+function dirty(){if(NS)setTimeout(()=>fsSoon(),0);if(!G||!G.on)return;gVer++;G.dirty=1;gsave();gPill();clearTimeout(gTimer);if(gTok())gTimer=setTimeout(()=>gSync(),15000)}
+function gLogin(silent,pu){if(!GCID){msg('Вход через Google ещё не настроен');return}if(!navigator.onLine){msg('Нет интернета');return}
+ const st=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('mk.gst',st+'|'+(pu==='team'?'team':(location.hash.slice(1)||'day'))+'|'+(pu||''));
+ const p=new URLSearchParams({client_id:GCID,redirect_uri:location.origin+location.pathname,response_type:fbOn()?'token id_token':'token',scope:(fbOn()?'openid email profile ':'')+'https://www.googleapis.com/auth/drive.file',include_granted_scopes:'true',state:st});if(fbOn())p.set('nonce',st);
  if(silent)p.set('prompt','none');if(G.email)p.set('login_hint',G.email);
  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+p}
 /* answer from Google comes back in the address: #access_token=… */
-(function(){const h=location.hash.slice(1);if(!/(^|&)(access_token|error)=/.test(h))return;const p=new URLSearchParams(h),[st,tb]=(localStorage.getItem('mk.gst')||'').split('|');localStorage.removeItem('mk.gst');
+(function(){const h=location.hash.slice(1);if(!/(^|&)(access_token|error)=/.test(h))return;const p=new URLSearchParams(h),[st,tb,pu]=(localStorage.getItem('mk.gst')||'').split('|');localStorage.removeItem('mk.gst');
  history.replaceState(null,'',location.pathname+location.search+'#'+(tb||'rep'));if(!st||p.get('state')!==st)return;
  if(p.get('access_token')){if(!/drive\.file/.test(p.get('scope')||'drive.file')){G.err='scope';gsave();setTimeout(()=>msg('Нужно разрешить доступ к Google Диску — войдите ещё раз и поставьте галочку'),500);return}
-  const first=!G.on;G.tok=p.get('access_token');G.exp=Date.now()+(+p.get('expires_in')||3600)*1000;G.on=true;G.err='';if(first)G.dirty=1;gsave();gJust=first?'first':'again'}
+  if(p.get('id_token'))localStorage.setItem('mk.idt',p.get('id_token'));const first=!G.on;G.tok=p.get('access_token');G.exp=Date.now()+(+p.get('expires_in')||3600)*1000;G.err='';if(pu==='team'&&first){gsave();return}G.on=true;if(first)G.dirty=1;gsave();gJust=first?'first':'again'}
  else{G.err=p.get('error')==='access_denied'?'denied':'auth';gsave()}})();
 async function gf(url,o={}){if(!gTok())throw new Error('auth');o.headers=Object.assign({Authorization:'Bearer '+G.tok},o.headers||{});const r=await fetch(url,o);
  if(r.status===401){G.tok='';gsave();throw new Error('auth')}if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error('http '+r.status+' '+t.slice(0,300));e.status=r.status;try{const j=JSON.parse(t).error||{};e.gmsg=j.message||'';e.reason=((j.errors||[])[0]||{}).reason||((j.details||[]).find(d=>d.reason)||{}).reason||j.status||''}catch(_){}if(r.status===403&&/storageQuota|quotaExceeded/i.test(t))e.quota=1;throw e}return r}
@@ -1843,12 +1862,12 @@ async function gSync(manual){if(!G.on)return;if(gBusy){if(manual)msg('Синхр
  if(!gTok()){if(manual)gLogin(false);else gPill();return}
  gBusy=true;clearTimeout(gTimer);G.err='';gPill('Синхронизация…');let got=0,sent=0;
  try{const fid=await gFolder(),files=await gList(fid),jf=files.find(f=>f.name==='journal.json');
-  if(jf){const R=await (await gf(`${DAPI}/${jf.id}?alt=media`)).json().catch(()=>null);if(R&&R.app==='mk-journal'){mergeAll(R);render()}}
+  if(jf&&!NS){const R=await (await gf(`${DAPI}/${jf.id}?alt=media`)).json().catch(()=>null);if(R&&R.app==='mk-journal'){mergeAll(R);render()}}
   const used=usedMedia(),rm=new Map();for(const f of files){const m=f.name.match(/^([a-z0-9]+)\.(jpg|jpeg|mp4|mov|m4v|webm)$/i);if(m)rm.set(m[1],f)}
   const loc=new Set(await mkeys().catch(()=>[])),up=[...used].filter(id=>loc.has(id)&&!rm.has(id)),down=[...used].filter(id=>!loc.has(id)&&rm.has(id)),info=mediaInfo();
   for(const id of up){gPill(`Выгрузка ${sent+1}/${up.length}`);const o=await mget(id).catch(()=>null);if(!o)continue;const f=await gUp(fid,`${id}.${extOf(o)}`,o.blob,o.type||'application/octet-stream');rm.set(id,{id:f.id,name:`${id}.${extOf(o)}`});sent++}
   for(const id of down){gPill(`Загрузка ${got+1}/${down.length}`);const f=rm.get(id),blob=await (await gf(`${DAPI}/${f.id}?alt=media`)).blob();await storeMedia(id,info.get(id)||{t:/\.(mp4|mov|m4v|webm)$/i.test(f.name)?'v':'i'},blob,f.name);got++}
-  const v=gVer;await gUp(fid,'journal.json',new Blob([JSON.stringify(cloudDoc())],{type:'application/json'}),'application/json',jf&&jf.id);
+  const v=gVer;if(!NS)await gUp(fid,'journal.json',new Blob([JSON.stringify(cloudDoc())],{type:'application/json'}),'application/json',jf&&jf.id);
   const old=Date.now()-864e5;for(const[id,f]of rm)if(!used.has(id)&&f.createdTime&&new Date(f.createdTime).getTime()<old)await gf(`${DAPI}/${f.id}`,{method:'DELETE'}).catch(()=>{});
   if(!G.email){try{G.email=(await (await gf('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).json()).user.emailAddress||''}catch(e){}}
   if(gVer===v)G.dirty=0;else gTimer=setTimeout(()=>gSync(),15000);G.last=new Date().toISOString();G.err='';
@@ -2245,7 +2264,7 @@ $('s_dlt').addEventListener('click',async e=>{if(!e.target.closest('#s_toind'))r
 $('bv_ind').addEventListener('click',()=>{const b=cb();if(b)openSheet({act:IND,kind:'Блок',obj:b.name,auto:true})});
 
 /* ---------- routing ---------- */
-function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else if(tab==='scan')renderScan();else if(tab==='plan')renderPlan();else if(tab==='docs')renderDocs();else if(tab==='more'){}else renderRep();if(!$('sheet').hidden)recent()}
+function render(){if(tab==='day')renderDay();else if(tab==='obj')renderObj();else if(tab==='blk')renderBlk();else if(tab==='diary')renderDiary();else if(tab==='set')renderSet();else if(tab==='scan')renderScan();else if(tab==='plan')renderPlan();else if(tab==='docs')renderDocs();else if(tab==='more'){}else if(tab==='team'){if(TM.ld&&Date.now()-TM.ld>20000)teamLoad();if(tsub==='adm')TM.ausers=null;renderTeam()}else renderRep();if(!$('sheet').hidden)recent()}
 /* ===== План карьера: НСП / съёмка DXF, точки CSV ===== */
 const PLK='mk.plans';let plans=[];try{plans=JSON.parse(localStorage.getItem(PLK)||'[]')}catch(e){plans=[]}
 let plv={blk:true};try{plv=Object.assign(plv,JSON.parse(localStorage.getItem('mk.plv')||'{}'))}catch(e){}
@@ -2506,7 +2525,206 @@ function gpDist(x,y){if(!GP.xy)return'';const dE=x-GP.xy[0],dN=y-GP.xy[1],s=Math
  addEventListener('resize',()=>{if(PV)pvDraw()})}
 
 
-let sub='',ogrp='zab';function route(){let h=location.hash.slice(1);sub='';if(h==='zab'||h==='skl'||h==='obj'){ogrp=h==='skl'?'skl':'zab';h='obj'}if(/^set(-|$)/.test(h)){sub=h.slice(4);h='set'}tab=['day','obj','blk','rep','diary','set','scan','plan','docs','more'].includes(h)?h:'day';$('setlink').toggleAttribute('aria-current',tab==='set');$('dlink').toggleAttribute('aria-current',tab==='diary');$('scanlink').toggleAttribute('aria-current',tab==='scan');document.body.classList.toggle('diary',tab==='diary');const tk={blk:'pit',obj:'pit',plan:'pit'}[tab]||tab,mk_={rep:1,diary:1,set:1,scan:1,more:1}[tab];document.querySelectorAll('.tabs a').forEach(a=>(a.dataset.t===tk||(a.dataset.t==='more'&&mk_&&!WIDE.matches))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('pithd').hidden=tk!=='pit';document.body.classList.toggle('bv',tab==='blk'&&bview==='view');document.querySelectorAll('#pseg a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===(tab==='obj'?ogrp:tab)));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
+let sub='',ogrp='zab';function route(){let h=location.hash.slice(1);sub='';if(/^join-/.test(h)){localStorage.setItem('mk.inv',h.slice(5));try{TM.ld=0}catch(e){}history.replaceState(null,'','#team');h='team'}if(/^team(-|$)/.test(h)){tsub=h.slice(5);h='team'}if(h==='zab'||h==='skl'||h==='obj'){ogrp=h==='skl'?'skl':'zab';h='obj'}if(/^set(-|$)/.test(h)){sub=h.slice(4);h='set'}tab=['day','obj','blk','rep','diary','set','scan','plan','docs','more','team'].includes(h)?h:'day';$('setlink').toggleAttribute('aria-current',tab==='set');$('dlink').toggleAttribute('aria-current',tab==='diary');$('scanlink').toggleAttribute('aria-current',tab==='scan');document.body.classList.toggle('diary',tab==='diary');const tk={blk:'pit',obj:'pit',plan:'pit'}[tab]||tab,mk_={rep:1,diary:1,set:1,scan:1,more:1,team:1}[tab];document.querySelectorAll('.tabs a').forEach(a=>(a.dataset.t===tk||(a.dataset.t==='more'&&mk_&&!WIDE.matches))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('pithd').hidden=tk!=='pit';document.body.classList.toggle('bv',tab==='blk'&&bview==='view');document.querySelectorAll('#pseg a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===(tab==='obj'?ogrp:tab)));document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==tab);scrollTo(0,0);render()}
+
+/* ===== v31: команда — объекты, заявки, админ, шифрование (Firebase REST) ===== */
+const FB=(()=>{const d={apiKey:'',projectId:''};try{return Object.assign(d,JSON.parse(localStorage.getItem('mk.fbcfg')||'{}'))}catch(e){return d}})();
+const icode=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const fbOn=()=>!!(FB.apiKey&&FB.projectId);
+const FK='mk.fb';let F;try{F=JSON.parse(localStorage.getItem(FK)||'{}')}catch(e){F={}}
+const fsave=()=>localStorage.setItem(FK,JSON.stringify(F));
+const nsK=(ns,k)=>`mk.ns.${ns||'_'}.${k}`;
+const FSP=()=>`projects/${FB.projectId}/databases/(default)/documents`;
+const FSB=()=>'https://firestore.googleapis.com/v1/'+FSP();
+/* --- auth --- */
+async function fbIdp(idt){const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({postBody:`id_token=${encodeURIComponent(idt)}&providerId=google.com`,requestUri:location.origin+location.pathname,returnSecureToken:true})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'idp '+r.status);
+ F={uid:j.localId,it:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000,email:j.email||'',name:j.displayName||j.fullName||''};fsave()}
+async function fbTok(){if(!F.rt)throw new Error('fbauth');if(F.it&&F.exp>Date.now()+60e3)return F.it;
+ const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(F.rt)});
+ const j=await r.json().catch(()=>({}));if(!r.ok){if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(JSON.stringify(j))){F.rt='';fsave()}throw new Error('fbauth')}
+ F.it=j.id_token;F.rt=j.refresh_token||F.rt;F.exp=Date.now()+(+j.expires_in||3600)*1000;fsave();return F.it}
+/* --- firestore REST --- */
+const fv_=v=>v===null||v===undefined?{nullValue:null}:typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):typeof v==='string'?{stringValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(fv_)}}:v.__ts?{timestampValue:v.__ts}:{mapValue:{fields:fF(v)}};
+const fF=o=>{const r={};for(const[k,v]of Object.entries(o))if(v!==undefined)r[k]=fv_(v);return r};
+const vf=x=>'stringValue' in x?x.stringValue:'integerValue' in x?+x.integerValue:'doubleValue' in x?x.doubleValue:'booleanValue' in x?x.booleanValue:'timestampValue' in x?x.timestampValue:'nullValue' in x?null:'arrayValue' in x?(x.arrayValue.values||[]).map(vf):'mapValue' in x?Fo(x.mapValue.fields):null;
+const Fo=f=>{const r={};for(const[k,v]of Object.entries(f||{}))r[k]=vf(v);return r};
+const dId=d=>d.name.split('/').pop();
+const fpe=k=>/^[A-Za-z_][A-Za-z_0-9]*$/.test(k)?k:'`'+k.replace(/[`\\]/g,'\\$&')+'`';
+async function fs_(path,o={}){const t=await fbTok();const r=await fetch(FSB()+path,Object.assign({},o,{headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'}}));
+ if(r.status===404&&(!o.method||o.method==='GET'))return null;const j=await r.json().catch(()=>({}));
+ if(!r.ok){const e=new Error((j.error&&j.error.message)||'fs '+r.status);e.status=r.status;e.code=j.error&&j.error.status;throw e}return j}
+const fget=async p=>{const d=await fs_(p);return d?Object.assign(Fo(d.fields),{_id:dId(d)}):null};
+const fset=(p,o,mask)=>fs_(p+(mask?'?'+mask.map(m=>'updateMask.fieldPaths='+encodeURIComponent(m)).join('&'):''),{method:'PATCH',body:JSON.stringify({fields:fF(o)})});
+const fdel=p=>fs_(p,{method:'DELETE'});
+async function fq(parent,coll,where,order){const sq={from:[{collectionId:coll}]};
+ if(where&&where.length){const fl=where.map(([f,op,v])=>({fieldFilter:{field:{fieldPath:f},op,value:fv_(v)}}));sq.where=fl.length>1?{compositeFilter:{op:'AND',filters:fl}}:fl[0]}
+ if(order)sq.orderBy=[{field:{fieldPath:order},direction:'ASCENDING'}];
+ const r=await fs_((parent||'')+':runQuery',{method:'POST',body:JSON.stringify({structuredQuery:sq})});
+ return(r||[]).filter(x=>x.document).map(x=>Object.assign(Fo(x.document.fields),{_id:dId(x.document)}))}
+/* --- crypto --- */
+const CS=crypto.subtle,EC={name:'ECDH',namedCurve:'P-256'};
+const b64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const te=s=>new TextEncoder().encode(s);
+function kdb(){return new Promise((res,rej)=>{const q=indexedDB.open('mk-keys',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function kget(k){const db=await kdb();return new Promise((res,rej)=>{const t=db.transaction('k').objectStore('k').get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error)})}
+async function kput(k,v){const db=await kdb();return new Promise((res,rej)=>{const t=db.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function myKeys(){let k=await kget('me:'+F.uid);if(!k){const kp=await CS.generateKey(EC,false,['deriveKey']);k={priv:kp.privateKey,pub:JSON.stringify(await CS.exportKey('jwk',kp.publicKey))};await kput('me:'+F.uid,k)}return k}
+async function sha(s){return [...new Uint8Array(await CS.digest('SHA-256',typeof s==='string'?te(s):s))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function wrapFor(pubS,raw){const pub=await CS.importKey('jwk',JSON.parse(pubS),EC,false,[]),e=await CS.generateKey(EC,true,['deriveKey']);
+ const ak=await CS.deriveKey({name:'ECDH',public:pub},e.privateKey,{name:'AES-GCM',length:256},false,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+ return{epk:JSON.stringify(await CS.exportKey('jwk',e.publicKey)),iv:b64(iv),ct:b64(await CS.encrypt({name:'AES-GCM',iv},ak,raw))}}
+async function unwrapK(w){const me=await myKeys(),epk=await CS.importKey('jwk',JSON.parse(w.epk),EC,false,[]);
+ const ak=await CS.deriveKey({name:'ECDH',public:epk},me.priv,{name:'AES-GCM',length:256},false,['decrypt']);return new Uint8Array(await CS.decrypt({name:'AES-GCM',iv:ub(w.iv)},ak,ub(w.ct)))}
+const OK={};
+async function setOkey(oid,raw){await kput('ok:'+oid,raw);OK[oid]={raw,k:await CS.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])}}
+async function okey(oid,net){if(OK[oid])return OK[oid];let raw=await kget('ok:'+oid).catch(()=>null);
+ if(!raw&&net!==false){const w=await fget(`/objects/${oid}/keys/${F.uid}`).catch(()=>null);if(w){try{raw=await unwrapK(w)}catch(e){raw=null}}}
+ if(!raw)return null;await setOkey(oid,raw);if(net!==false)kBackup().catch(()=>{});return OK[oid]}
+async function gz(u8,c){const s=new Blob([u8]).stream().pipeThrough(c?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function enc2(oid,id,o){const K=await okey(oid);let d=te(JSON.stringify(o)),z=0;if(window.CompressionStream){d=await gz(d,1);z=1}
+ const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await CS.encrypt({name:'AES-GCM',iv,additionalData:te(oid+'/'+id)},K.k,d)),z}}
+async function dec2(oid,id,d){const K=await okey(oid);let u=new Uint8Array(await CS.decrypt({name:'AES-GCM',iv:ub(d.iv),additionalData:te(oid+'/'+id)},K.k,ub(d.ct)));if(d.z)u=await gz(u,0);return JSON.parse(new TextDecoder().decode(u))}
+/* recovery code: 32-byte key + 2-byte check, base32 */
+const B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function rcode(raw){const h=ub(b64(new Uint8Array(await CS.digest('SHA-256',raw))));const a=[...raw,h[0],h[1]];let bits='',s='';for(const x of a)bits+=x.toString(2).padStart(8,'0');for(let i=0;i<bits.length;i+=5)s+=B32[parseInt(bits.slice(i,i+5).padEnd(5,'0'),2)];return s.match(/.{1,5}/g).join('-')}
+async function rparse(code){const c=code.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').replace(/I/g,'1');let bits='';for(const ch of c){const i=B32.indexOf(ch);if(i<0)return null;bits+=i.toString(2).padStart(5,'0')}
+ const a=[];for(let i=0;i+8<=bits.length&&a.length<34;i+=8)a.push(parseInt(bits.slice(i,i+8),2));if(a.length<34)return null;const raw=new Uint8Array(a.slice(0,32)),h=new Uint8Array(await CS.digest('SHA-256',raw));return h[0]===a[32]&&h[1]===a[33]?raw:null}
+/* key backup in own Google Drive (file in the journal folder) */
+async function kBackup(){if(localStorage.getItem('mk.kb')==='0'||!gTok())return;const ids=Object.keys(OK);if(!ids.length)return;const fid=await gFolder();
+ const files=await gList(fid),f=files.find(x=>x.name==='pitlog-keys.json');let cur={};if(f){try{cur=await (await gf(`${DAPI}/${f.id}?alt=media`)).json()}catch(e){cur={}}}
+ let ch=0;for(const id of ids){const v=b64(OK[id].raw);if(cur[id]!==v){cur[id]=v;ch=1}}if(ch)await gUp(fid,'pitlog-keys.json',new Blob([JSON.stringify(cur)],{type:'application/json'}),'application/json',f&&f.id)}
+async function kRestoreDrive(oid){if(!gTok()){gLogin(false,'team');return false}const fid=await gFolder(),f=(await gList(fid)).find(x=>x.name==='pitlog-keys.json');if(!f)return false;const cur=await (await gf(`${DAPI}/${f.id}?alt=media`)).json();if(!cur[oid])return false;await setOkey(oid,ub(cur[oid]));return true}
+/* --- team state --- */
+let TM={ld:0,busy:0,err:'',me:null,adm:false,objs:[],req:{},inv:null,ausers:null,aobjs:null,key:{},last:''},tsub='';
+const myRole=o=>o&&(o.roles||{})[F.uid]||'';
+const curObj=()=>TM.objs.find(o=>o._id===NS);
+const rnm={o:'участковый маркшейдер',w:'пишет',r:'только чтение'};
+function roMode(){const o=curObj()||JSON.parse(localStorage.getItem('mk.nsr')||'null');return !!(NS&&o&&myRole(o)==='r')}
+async function teamLoad(force){if(!fbOn()||!F.rt||TM.busy)return;if(!force&&TM.ld&&Date.now()-TM.ld<20000)return;TM.busy=1;TM.err='';
+ try{const me=await myKeys(),P=prof(),want={name:P.fio||F.name||'',pos:P.pos||'',org:P.org||'',email:F.email||'',pub:me.pub};
+  let u=await fget(`/users/${F.uid}`);
+  if(!u||['name','pos','org','email','pub'].some(k=>(u[k]||'')!==want[k])){await fset(`/users/${F.uid}`,Object.assign({},want,{at:new Date().toISOString()}),['name','pos','org','email','pub','at']);u=Object.assign(u||{},want)}
+  TM.me=u;TM.adm=!!(await fget(`/admins/${F.uid}`).catch(()=>null));
+  TM.objs=(await fq('','objects',[['mem','ARRAY_CONTAINS',F.uid]])).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  for(const o of TM.objs){
+   if((o.pubs||{})[F.uid]!==me.pub){await fset(`/objects/${o._id}`,{pubs:{[F.uid]:me.pub}},['pubs.'+fpe(F.uid)]);o.pubs=Object.assign({},o.pubs,{[F.uid]:me.pub})}
+   const K=await okey(o._id);TM.key[o._id]=!!K;
+   if(K&&['o','w'].includes(myRole(o)))for(const m of o.mem||[]){if(m===F.uid)continue;const ps=(o.pubs||{})[m];if(!ps)continue;const h=(await sha(ps)).slice(0,16);
+    if((o.kp||{})[m]!==h){await fset(`/objects/${o._id}/keys/${m}`,await wrapFor(ps,K.raw));await fset(`/objects/${o._id}`,{kp:{[m]:h}},['kp.'+fpe(m)]);o.kp=Object.assign({},o.kp,{[m]:h})}}
+   if(myRole(o)==='o')TM.req[o._id]=await fq(`/objects/${o._id}`,'req').catch(()=>[]);}
+  const o=curObj();if(NS){if(o){localStorage.setItem('mk.nsn',o.name||'');localStorage.setItem('mk.nsr',JSON.stringify({roles:o.roles}))}else if(TM.objs){TM.lost=1}}
+  const ic=localStorage.getItem('mk.inv');if(ic){const iv=await fget(`/invites/${ic}`).catch(()=>null);if(iv){const mem=TM.objs.some(x=>x._id===iv.oid);if(mem){localStorage.removeItem('mk.inv');TM.inv=null}else{TM.inv=Object.assign(iv,{code:ic,sent:!!(await fget(`/objects/${iv.oid}/req/${F.uid}`).catch(()=>null))})}}else{TM.inv={bad:1,code:ic}}}else TM.inv=null;
+  if(TM.adm&&tsub==='adm')await admLoad();
+  TM.ld=Date.now()}
+ catch(e){console.warn('team',e);TM.err=e.message==='fbauth'?'auth':String(e.message||e)}
+ finally{TM.busy=0;applyNs();if(tab==='team')renderTeam()}}
+async function admLoad(){const us=await fq('','users');TM.ausers=us.sort((a,b)=>(a.name||'').localeCompare(b.name||''));TM.aobjs=(await fq('','objects')).sort((a,b)=>(a.name||'').localeCompare(b.name||''))}
+/* --- namespaces: personal journal and one journal per object --- */
+function nsSwitch(to,copy){if(to===NS)return;
+ for(const[k,key]of[['days',LS],['blocks',BK],['tomb',TB]]){const v=localStorage.getItem(key);if(v!=null)localStorage.setItem(nsK(NS,k),v);else localStorage.removeItem(nsK(NS,k));
+  const n=copy?v:localStorage.getItem(nsK(to,k));if(n!=null)localStorage.setItem(key,n);else localStorage.removeItem(key)}
+ if(to){const o=TM.objs.find(x=>x._id===to);localStorage.setItem('mk.nsn',o?o.name:'');localStorage.setItem('mk.nsr',JSON.stringify(o?{roles:o.roles}:null))}else{localStorage.removeItem('mk.nsn');localStorage.removeItem('mk.nsr')}
+ localStorage.setItem('mk.ns',to);location.hash='#day';location.reload()}
+function applyNs(){const n=NS?localStorage.getItem('mk.nsn')||'Объект':'';const s=document.querySelector('.top h1 span');if(s)s.textContent=NS?'👥 '+n:'журнал маркшейдера';document.body.classList.toggle('ro',roMode());document.body.classList.toggle('nsobj',!!NS)}
+/* --- sync of the shared journal --- */
+let fsBusy=false,fsT=0;
+function fsSoon(){if(!NS)return;clearTimeout(fsT);fsT=setTimeout(()=>fsync(),4000)}
+const hsh=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)+':'+s.length};
+async function fsync(manual){if(!NS||!fbOn()||!F.rt||fsBusy)return;if(!navigator.onLine){if(manual)msg('Нет интернета');return}
+ fsBusy=true;const oid=NS;let got=0,sent=0;
+ try{if(!await okey(oid)){TM.key[oid]=false;if(manual)msg('Нет ключа объекта на этом устройстве');return}TM.key[oid]=true;
+  const since=localStorage.getItem(nsK(oid,'ts'))||'';
+  const rows=await fq(`/objects/${oid}`,'data',since?[['ts','GREATER_THAN',{__ts:since}]]:[],'ts');
+  const R={days:{},blocks:[],tomb:{}};let mx=since;
+  for(const d of rows){try{const o=await dec2(oid,d._id,d);if(d._id.startsWith('d_'))R.days[d._id.slice(2)]=o;else if(d._id.startsWith('b_'))R.blocks.push(o);else if(d._id==='tomb')R.tomb=o;got++}catch(e){console.warn('dec',d._id,e)}if(d.ts&&d.ts>mx)mx=d.ts}
+  if(got){mergeAll(R);render()}
+  if(mx)localStorage.setItem(nsK(oid,'ts'),mx);
+  if(!roMode()){const H=JSON.parse(localStorage.getItem(nsK(oid,'h'))||'{}'),W=[];
+   const ent=[...Object.entries(days).map(([k,v])=>['d_'+k,v]),...blocks.map(b=>['b_'+b.id,b]),['tomb',tomb]];
+   for(const[id,o]of ent){const h=hsh(JSON.stringify(o));if(H[id]!==h)W.push([id,o,h])}
+   for(let i=0;i<W.length;i+=20){const part=W.slice(i,i+20),writes=[];
+    for(const[id,o]of part){const e=await enc2(oid,id,o);if(e.ct.length>1000000){msg(`«${id.startsWith('b_')?o.name:id}» слишком большой для общего журнала`);continue}
+     writes.push({update:{name:`${FSP()}/objects/${oid}/data/${id}`,fields:fF(Object.assign(e,{by:F.uid}))},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]})}
+    if(writes.length)await fs_(':commit',{method:'POST',body:JSON.stringify({writes})});for(const[id,,h]of part)H[id]=h;sent+=part.length;localStorage.setItem(nsK(oid,'h'),JSON.stringify(H))}}
+  TM.last=new Date().toISOString();localStorage.setItem(nsK(oid,'last'),TM.last);TM.serr='';if(manual)msg('Общий журнал синхронизирован')}
+ catch(e){console.warn('fsync',e);TM.serr=e.status===403?'Нет доступа к объекту':e.message==='fbauth'?'Нужно войти ещё раз':'Ошибка связи';if(manual)msg(TM.serr)}
+ finally{fsBusy=false;if(tab==='team')renderTeam()}}
+/* --- actions --- */
+async function teamDo(act,el){const o=curObj();try{
+ if(act==='login'){gLogin(false,'team');return}
+ if(act==='uchreq'){await fset(`/users/${F.uid}`,{uch:'pending',uchAt:new Date().toISOString()},['uch','uchAt']);msg('Заявка отправлена администратору');TM.ld=0;return teamLoad(1)}
+ if(act==='mkobj'){const nm=$('tm_on').value.trim(),cp=$('tm_cp').checked;if(!nm){msg('Введите название объекта');$('tm_on').focus();return}
+  const oid=uid()+uid(),code=icode(),raw=crypto.getRandomValues(new Uint8Array(32)),me=await myKeys(),P=prof(),myName=P.fio||F.name||F.email;
+  await fset(`/objects/${oid}`,{name:nm,owner:F.uid,mem:[F.uid],roles:{[F.uid]:'o'},names:{[F.uid]:myName},pubs:{[F.uid]:me.pub},kp:{[F.uid]:(await sha(me.pub)).slice(0,16)},code,at:new Date().toISOString()});
+  await fset(`/objects/${oid}/keys/${F.uid}`,await wrapFor(me.pub,raw));await fset(`/invites/${code}`,{oid,name:nm,oname:myName,owner:F.uid});
+  await setOkey(oid,raw);kBackup().catch(()=>{});TM.ld=0;await teamLoad(1);msg(`Объект «${nm}» создан`);nsSwitch(oid,cp);return}
+ if(act==='sw'){const to=el.dataset.ns;if(to===NS)return;if(to&&!TM.key[to]&&!(await okey(to))){msg('Ключ объекта ещё не получен');}nsSwitch(to);return}
+ if(act==='join'){const iv=TM.inv,me=await myKeys(),P=prof();await fset(`/objects/${iv.oid}/req/${F.uid}`,{name:P.fio||F.name||F.email,pos:P.pos||'',org:P.org||'',email:F.email||'',pub:me.pub,at:new Date().toISOString()});msg('Заявка отправлена участковому');TM.ld=0;return teamLoad(1)}
+ if(act==='nojoin'){localStorage.removeItem('mk.inv');TM.inv=null;return renderTeam()}
+ if(act==='acc'||act==='rej'){const ob=TM.objs.find(x=>x._id===el.dataset.o),rq=(TM.req[ob._id]||[]).find(x=>x._id===el.dataset.u);if(!ob||!rq)return;
+  if(act==='acc'){const K=await okey(ob._id);if(!K){msg('Сначала восстановите ключ объекта');return}const r=el.dataset.r,u=rq._id;
+   await fset(`/objects/${ob._id}`,{mem:[...new Set([...(ob.mem||[]),u])],roles:{[u]:r},names:{[u]:rq.name||rq.email||'Участник'},pubs:{[u]:rq.pub},kp:{[u]:(await sha(rq.pub)).slice(0,16)}},['mem','roles.'+fpe(u),'names.'+fpe(u),'pubs.'+fpe(u),'kp.'+fpe(u)]);
+   await fset(`/objects/${ob._id}/keys/${u}`,await wrapFor(rq.pub,K.raw));msg(`${rq.name||'Участник'} добавлен`)}
+  await fdel(`/objects/${ob._id}/req/${rq._id}`);if(act==='rej')msg('Заявка отклонена');TM.ld=0;return teamLoad(1)}
+ if(act==='role'){const u=el.dataset.u,r=el.value;await fset(`/objects/${o._id}`,{roles:{[u]:r}},['roles.'+fpe(u)]);msg('Роль изменена');TM.ld=0;return teamLoad(1)}
+ if(act==='rm'){const u=el.dataset.u;if(!confirm(`Убрать ${(o.names||{})[u]||'участника'} из объекта?`))return;const R_=Object.assign({},o.roles),N_=Object.assign({},o.names);delete R_[u];delete N_[u];
+  await fset(`/objects/${o._id}`,{mem:(o.mem||[]).filter(x=>x!==u),roles:R_,names:N_},['mem','roles','names','pubs.'+fpe(u),'kp.'+fpe(u)]);await fdel(`/objects/${o._id}/keys/${u}`).catch(()=>{});msg('Участник удалён');TM.ld=0;return teamLoad(1)}
+ if(act==='inv'){const u=location.origin+location.pathname+'#join-'+o.code,t=`Приглашение в PitLog — объект «${o.name}». Откройте ссылку, войдите через Google и отправьте заявку:\n${u}`;
+  if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x&&x.name==='AbortError')return}}try{await navigator.clipboard.writeText(u);msg('Ссылка скопирована')}catch(x){prompt('Ссылка-приглашение',u)}return}
+ if(act==='rc'){const K=await okey(o._id);if(!K)return;$('tm_rc').textContent=await rcode(K.raw);$('tm_rcw').hidden=false;return}
+ if(act==='rcp'){const w=open('','_blank');if(!w)return;w.document.write(`<title>Код восстановления</title><body style="font:16px sans-serif;padding:30px"><h2>PitLog — код восстановления ключа</h2><p>Объект: <b>${esc(o.name)}</b></p><p style="font:22px monospace;letter-spacing:1px;border:2px solid #000;padding:14px;word-break:break-all">${esc($('tm_rc').textContent)}</p><p>Храните в надёжном месте. С этим кодом можно открыть данные объекта на новом телефоне.</p><p>Дата: ${dmy()}</p><script>print()<\/script>`);w.document.close();return}
+ if(act==='rin'){const raw=await rparse($('tm_rin').value);if(!raw){msg('Код неверный — проверьте буквы');return}await setOkey(NS,raw);
+  msg('Ключ восстановлен');TM.key[NS]=true;kBackup().catch(()=>{});fsync(true);return renderTeam()}
+ if(act==='rdr'){if(await kRestoreDrive(NS)){msg('Ключ восстановлен из Google Диска');TM.key[NS]=true;fsync(true);renderTeam()}else msg('В Google Диске ключа этого объекта нет');return}
+ if(act==='kb'){localStorage.setItem('mk.kb',el.checked?'1':'0');if(el.checked){if(!gTok()){msg('Войдите в Google Диск, чтобы сохранить резерв');gLogin(false,'team');return}kBackup().then(()=>msg('Резерв ключей сохранён в Google Диске')).catch(()=>msg('Не удалось сохранить резерв'))}return}
+ if(act==='sync'){TM.ld=0;await teamLoad(1);return fsync(true)}
+ if(act==='out'){if(!confirm('Выйти из командного аккаунта на этом устройстве? Ключи объектов останутся на телефоне.'))return;if(NS){F={};fsave();nsSwitch('');return}F={};fsave();TM={ld:0,busy:0,objs:[],req:{},key:{}};return renderTeam()}
+ if(act==='uid'){try{await navigator.clipboard.writeText(F.uid);msg('ID скопирован')}catch(e){prompt('Ваш ID',F.uid)}return}
+ if(act==='aok'||act==='ano'||act==='ablk'){const u=el.dataset.u,v={aok:'ok',ano:'no',ablk:'blocked'}[act];await fset(`/users/${u}`,{uch:v,uchBy:F.uid,uchAt:new Date().toISOString()},['uch','uchBy','uchAt']);msg(v==='ok'?'Участковый подтверждён':v==='blocked'?'Доступ заблокирован':'Заявка отклонена');if(u===F.uid&&TM.me)TM.me.uch=v;await admLoad();return renderTeam()}
+ }catch(e){console.warn(act,e);msg(e.status===403?'Нет прав на это действие':e.message==='fbauth'?'Нужно войти ещё раз':'Ошибка: '+(e.message||e))}}
+/* --- UI --- */
+function renderTeam(){const T=$('tm');if(!T)return;
+ if(!fbOn()){T.innerHTML=`<div class="panel"><b>Командный режим ещё не подключён.</b><p class="tmh">Нужно создать бесплатный проект Firebase и вписать его настройки в программу.</p></div>`;return}
+ if(!F.rt){T.innerHTML=`<div class="panel"><p style="margin-top:0">Войдите через Google, чтобы работать вместе: участковый маркшейдер ведёт общий журнал объекта, а его люди вступают по ссылке-приглашению.</p><p class="tmh">Записи и блоки шифруются на телефоне до отправки — сервер хранит только зашифрованные данные.</p><button class="btn red" data-ta="login" style="width:100%">Войти через Google</button>${localStorage.getItem('mk.inv')?'<p class="tmh" style="margin-bottom:0">У вас есть приглашение — после входа отправьте заявку.</p>':''}</div>`;return}
+ if(!TM.ld&&!TM.err){T.innerHTML='<div class="empty">Загрузка…</div>';teamLoad();return}
+ if(tsub==='adm'&&TM.adm)return renderAdm(T);
+ const me=TM.me||{},o=curObj(),h=[];
+ if(TM.err)h.push(`<div class="panel tmerr">${TM.err==='auth'?'Сессия истекла. <button class="lnk" data-ta="login">Войти ещё раз</button>':'Не удалось загрузить: '+esc(TM.err)+' <button class="lnk" data-ta="sync">Повторить</button>'}</div>`);
+ if(TM.inv){const v=TM.inv;h.push(v.bad?`<div class="panel tmerr">Приглашение не найдено или устарело. <button class="lnk" data-ta="nojoin">Скрыть</button></div>`:`<div class="panel tminv"><div class="tmt">Приглашение</div><b style="font-size:18px">${esc(v.name)}</b><div class="tmh">участковый маркшейдер: ${esc(v.oname||'')}</div>${v.sent?'<p style="margin-bottom:0">✓ Заявка отправлена. Ждите, когда участковый её примет.</p>':'<button class="btn red" data-ta="join" style="width:100%;margin-top:10px">Отправить заявку</button><button class="lnk" data-ta="nojoin" style="margin-top:8px">Не сейчас</button>'}</div>`)}
+ h.push(`<div class="tmt">Журнал на этом телефоне</div><div class="mlist tmns"><button data-ta="sw" data-ns="" aria-current="${!NS}"><i>👤</i><span><b>Личный журнал</b><small>только на этом телефоне и в вашем Google Диске</small></span></button>${TM.objs.map(x=>`<button data-ta="sw" data-ns="${esc(x._id)}" aria-current="${NS===x._id}"><i>👥</i><span><b>${esc(x.name)}</b><small>${esc(rnm[myRole(x)]||'')} · ${(x.mem||[]).length} ${plural((x.mem||[]).length,'участник','участника','участников')}${TM.key[x._id]===false?' · нет ключа':''}</small></span></button>`).join('')}</div>`);
+ if(NS&&!o&&TM.ld)h.push(`<div class="panel tmerr">Вы больше не участник этого объекта. <button class="lnk" data-ta="sw" data-ns="">Перейти в личный журнал</button></div>`);
+ if(o){const r=myRole(o),last=TM.last||localStorage.getItem(nsK(o._id,'last'))||'';
+  h.push(`<div class="tmt">Объект «${esc(o.name)}»</div><div class="panel">`);
+  if(TM.key[o._id]===false)h.push(`<div class="tmerr" style="margin:0 0 10px"><b>Ключ этого объекта не найден на телефоне.</b> Без ключа данные не расшифровать.<div class="tmh">Ключ передастся сам, когда любой участник с правом записи откроет PitLog. Или восстановите:</div><input id="tm_rin" placeholder="Код восстановления" autocomplete="off" style="margin-top:6px"><div class="tmb"><button class="btn red" data-ta="rin">Восстановить по коду</button><button class="btn line" data-ta="rdr">Из Google Диска</button></div></div>`);
+  h.push(`<div class="tmrow"><span>Ваша роль</span><b>${esc(rnm[r]||'')}</b></div><div class="tmrow"><span>Синхронизация</span><b>${TM.serr?'<span style="color:#d92d20">'+esc(TM.serr)+'</span>':last?'✓ '+esc(new Date(last).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})):'—'}</b></div><button class="btn line" data-ta="sync" style="width:100%;margin-top:8px">Синхронизировать сейчас</button></div>`);
+  if(r==='o'){const rq=TM.req[o._id]||[];
+   h.push(`<div class="tmt">Заявки${rq.length?' <span class="tmc">'+rq.length+'</span>':''}</div>`+(rq.length?rq.map(q=>`<div class="panel tmq"><b>${esc(q.name||q.email||'—')}</b><div class="tmh">${esc([q.pos,q.org,q.email].filter(Boolean).join(' · '))}</div><div class="tmb"><button class="btn red" data-ta="acc" data-r="w" data-o="${esc(o._id)}" data-u="${esc(q._id)}">Принять: пишет</button><button class="btn line" data-ta="acc" data-r="r" data-o="${esc(o._id)}" data-u="${esc(q._id)}">Принять: только чтение</button><button class="lnk" data-ta="rej" data-o="${esc(o._id)}" data-u="${esc(q._id)}" style="color:#d92d20">Отклонить</button></div></div>`).join(''):'<div class="tmh" style="margin:0 4px 6px">Новых заявок нет. Отправьте людям ссылку-приглашение.</div>')+`<button class="btn red" data-ta="inv" style="width:100%">Пригласить по ссылке</button>`);}
+  h.push(`<div class="tmt">Участники</div><div class="panel tmm">`+(o.mem||[]).map(u=>{const rr=(o.roles||{})[u];return `<div class="tmrow"><span><b>${esc((o.names||{})[u]||'—')}</b>${u===F.uid?' (вы)':''}</span>${r==='o'&&u!==F.uid?`<span class="tmmr"><select data-ta="role" data-u="${esc(u)}" aria-label="Роль"><option value="w"${rr==='w'?' selected':''}>пишет</option><option value="r"${rr==='r'?' selected':''}>только чтение</option></select><button class="lnk" data-ta="rm" data-u="${esc(u)}" aria-label="Убрать" style="color:#d92d20">✕</button></span>`:`<span class="tmh">${esc(rnm[rr]||'')}</span>`}</div>`}).join('')+'</div>');
+  if(TM.key[o._id])h.push(`<div class="tmt">Ключ шифрования</div><div class="panel"><p class="tmh" style="margin-top:0">Данные объекта шифруются этим ключом. Он есть у всех участников. Если потеряются все телефоны — понадобится код восстановления.</p><button class="btn line" data-ta="rc" style="width:100%">Показать код восстановления</button><div id="tm_rcw" hidden><p id="tm_rc" class="tmcode"></p><button class="btn line" data-ta="rcp" style="width:100%">Распечатать</button></div><label class="tmchk"><input type="checkbox" data-ta="kb" ${localStorage.getItem('mk.kb')!=='0'?'checked':''}> Резерв ключа в моём Google Диске</label></div>`)}
+ if(me.uch==='ok')h.push(`<div class="tmt">Новый объект</div><div class="panel"><input id="tm_on" placeholder="Название, напр. Карьер Северный" autocomplete="off" maxlength="60"><label class="tmchk"><input type="checkbox" id="tm_cp" checked> Перенести в него текущий журнал</label><button class="btn red" data-ta="mkobj" style="width:100%;margin-top:8px">Создать объект</button></div>`);
+ else if(me.uch==='pending')h.push(`<div class="panel tminv">⏳ Заявка «участковый маркшейдер» отправлена. Ждите подтверждения администратора.</div>`);
+ else if(me.uch==='blocked')h.push(`<div class="panel tmerr">Доступ участкового заблокирован администратором.</div>`);
+ else h.push(`<div class="panel"><b>Вы участковый маркшейдер?</b><p class="tmh">Участковый создаёт свой объект и принимает в него своих людей. Остальные вступают по ссылке-приглашению от участкового.</p><button class="btn line" data-ta="uchreq" style="width:100%">Подать заявку</button>${me.uch==='no'?'<p class="tmh" style="margin-bottom:0">Прошлая заявка была отклонена.</p>':''}</div>`);
+ h.push(`<div class="tmt">Аккаунт</div><div class="panel"><div class="tmrow"><span>${esc(me.name||F.name||'')}</span><span class="tmh">${esc(F.email||'')}</span></div>${TM.adm?'<a class="btn red" href="#team-adm" style="width:100%;margin-top:8px">Администрирование</a>':''}<div class="tmb" style="margin-top:8px"><button class="lnk" data-ta="uid">Скопировать мой ID</button><button class="lnk" data-ta="out" style="color:#d92d20">Выйти</button></div></div>`);
+ T.innerHTML=h.join('')}
+function renderAdm(T){if(!TM.ausers){T.innerHTML='<div class="empty">Загрузка…</div>';admLoad().then(()=>renderTeam()).catch(e=>{TM.err=e.message;renderTeam()});return}
+ const U=TM.ausers,pend=U.filter(u=>u.uch==='pending'),uch=U.filter(u=>u.uch==='ok'||u.uch==='blocked'),nm=Object.fromEntries(U.map(u=>[u._id,u.name||u.email]));
+ const row=u=>`<div class="panel tmq"><b>${esc(u.name||'—')}</b><div class="tmh">${esc([u.pos,u.org,u.email].filter(Boolean).join(' · '))}</div>`;
+ T.innerHTML=`<a href="#team" class="lnk">‹ Команда</a><h2 style="margin-top:6px">Администрирование</h2>
+ <div class="kp tmk"><div><b>${U.length}</b><span>пользователей</span></div><div><b>${uch.filter(u=>u.uch==='ok').length}</b><span>участковых</span></div><div><b>${TM.aobjs.length}</b><span>объектов</span></div></div>
+ <div class="tmt">Заявки участковых${pend.length?' <span class="tmc">'+pend.length+'</span>':''}</div>${pend.length?pend.map(u=>row(u)+`<div class="tmb"><button class="btn red" data-ta="aok" data-u="${esc(u._id)}">Принять</button><button class="lnk" data-ta="ano" data-u="${esc(u._id)}" style="color:#d92d20">Отклонить</button></div></div>`).join(''):'<div class="tmh" style="margin:0 4px">Новых заявок нет.</div>'}
+ <div class="tmt">Участковые маркшейдеры</div>${uch.length?uch.map(u=>row(u)+`<div class="tmb">${u.uch==='blocked'?`<span style="color:#d92d20;font-weight:700">Заблокирован</span><button class="lnk" data-ta="aok" data-u="${esc(u._id)}">Разблокировать</button>`:`<span class="tmh">✓ подтверждён</span>${u._id!==F.uid?`<button class="lnk" data-ta="ablk" data-u="${esc(u._id)}" style="color:#d92d20">Заблокировать</button>`:''}`}</div></div>`).join(''):'<div class="tmh" style="margin:0 4px">Пока нет.</div>'}
+ <div class="tmt">Объекты</div>${TM.aobjs.length?`<div class="panel tmm">`+TM.aobjs.map(o=>`<div class="tmrow"><span><b>${esc(o.name||'—')}</b><br><span class="tmh">${esc(nm[o.owner]||(o.names||{})[o.owner]||'')}</span></span><span class="tmh">${(o.mem||[]).length} ${plural((o.mem||[]).length,'участник','участника','участников')}${o.at?'<br>с '+esc(hum(o.at.slice(0,10))):''}</span></div>`).join('')+'</div>':'<div class="tmh" style="margin:0 4px">Пока нет.</div>'}
+ <p class="tmh" style="margin-top:14px">Содержимое журналов объектов зашифровано — администратор видит только список.</p><button class="btn line" data-ta="admre" style="width:100%">Обновить</button>`}
+$('tm').addEventListener('click',e=>{const b=e.target.closest('[data-ta]');if(!b||b.tagName==='SELECT'||(b.tagName==='INPUT'&&b.type!=='checkbox'))return;if(b.dataset.ta==='admre'){TM.ausers=null;renderTeam();return}if(b.type==='checkbox'&&b.dataset.ta!=='kb')return;if(b.tagName!=='INPUT')b.disabled=true;teamDo(b.dataset.ta,b).finally(()=>{if(b.isConnected)b.disabled=false})});
+$('tm').addEventListener('change',e=>{const s=e.target.closest('select[data-ta]');if(s)teamDo(s.dataset.ta,s)});
+/* --- startup --- */
+(async()=>{applyNs();if(!fbOn())return;const idt=localStorage.getItem('mk.idt');if(idt){localStorage.removeItem('mk.idt');try{await fbIdp(idt);TM.ld=0;msg('Вход выполнен')}catch(e){console.warn('idp',e);msg('Не удалось войти в командный режим: '+e.message)}}
+ if(F.rt){await teamLoad(1);if(NS)fsync()}})();
+setInterval(()=>{if(document.visibilityState==='visible'&&NS)fsync()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&NS){fsync();if(tab==='team')teamLoad()}});
 
 /* ===== v28: замер list ===== */
 let zmf='all';

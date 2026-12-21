@@ -1,0 +1,69 @@
+rules_version = '2';
+// PitLog — правила доступа к командным данным.
+// Журналы объектов зашифрованы на телефонах: сервер хранит только шифр.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isAdmin() { return signed() && exists(/databases/$(database)/documents/admins/$(me())); }
+    function user(u) { return get(/databases/$(database)/documents/users/$(u)).data; }
+    function uchOk() { return signed() && user(me()).get('uch', '') == 'ok'; }
+    function obj(o) { return get(/databases/$(database)/documents/objects/$(o)).data; }
+    function member(o) { return signed() && me() in obj(o).mem; }
+    function role(o) { return obj(o).roles.get(me(), ''); }
+    function writer(o) { return member(o) && role(o) in ['o', 'w']; }
+    function owner(o) { return signed() && obj(o).owner == me(); }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // Администратор: документ admins/{uid} создаётся вручную в консоли.
+    match /admins/{u} {
+      allow get: if signed() && u == me();
+    }
+
+    match /users/{u} {
+      allow get: if signed() && (u == me() || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signed() && u == me() && request.resource.data.get('uch', '') in ['', 'pending'];
+      allow update: if signed() && (
+        (u == me() && (!changed().hasAny(['uch', 'uchBy'])
+           || (request.resource.data.uch == 'pending' && resource.data.get('uch', '') in ['', 'no'] && !changed().hasAny(['uchBy']))))
+        || (isAdmin() && changed().hasOnly(['uch', 'uchBy', 'uchAt']) && request.resource.data.uch in ['ok', 'no', 'blocked', 'pending']));
+    }
+
+    match /invites/{code} {
+      allow get: if signed();
+      allow create: if uchOk() && request.resource.data.owner == me() && obj(request.resource.data.oid).owner == me();
+      allow delete: if signed() && resource.data.owner == me();
+    }
+
+    match /objects/{o} {
+      allow get, list: if signed() && (me() in resource.data.mem || isAdmin());
+      allow create: if uchOk() && request.resource.data.owner == me()
+        && request.resource.data.mem == [me()] && request.resource.data.roles.keys().hasOnly([me()]) && request.resource.data.roles[me()] == 'o';
+      allow update: if signed() && request.resource.data.owner == resource.data.owner && (
+        resource.data.owner == me()
+        || (me() in resource.data.mem && changed().hasOnly(['pubs'])
+            && request.resource.data.pubs.diff(resource.data.pubs).affectedKeys().hasOnly([me()]))
+        || (me() in resource.data.mem && resource.data.roles.get(me(), '') == 'w' && changed().hasOnly(['kp'])));
+      allow delete: if signed() && resource.data.owner == me();
+
+      // Заявки на вступление
+      match /req/{u} {
+        allow create: if signed() && u == me();
+        allow get, list: if owner(o) || (signed() && u == me());
+        allow delete: if owner(o) || (signed() && u == me());
+      }
+      // Ключ объекта, зашифрованный для каждого участника
+      match /keys/{u} {
+        allow get: if signed() && u == me() && member(o);
+        allow create, update: if writer(o);
+        allow delete: if owner(o);
+      }
+      // Зашифрованные записи и блоки
+      match /data/{id} {
+        allow read: if member(o);
+        allow write: if writer(o);
+      }
+    }
+  }
+}
