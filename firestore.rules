@@ -1,6 +1,4 @@
 rules_version = '2';
-// PitLog — правила доступа к командным данным.
-// Журналы объектов зашифрованы на телефонах: сервер хранит только шифр.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null; }
@@ -15,7 +13,6 @@ service cloud.firestore {
     function owner(o) { return signed() && obj(o).owner == me(); }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
-    // Администратор: документ admins/{uid} создаётся вручную в консоли.
     match /admins/{u} {
       allow get: if signed() && u == me();
     }
@@ -47,19 +44,16 @@ service cloud.firestore {
         || (me() in resource.data.mem && resource.data.roles.get(me(), '') == 'w' && changed().hasOnly(['kp'])));
       allow delete: if signed() && resource.data.owner == me();
 
-      // Заявки на вступление
       match /req/{u} {
         allow create: if signed() && u == me();
         allow get, list: if owner(o) || (signed() && u == me());
         allow delete: if owner(o) || (signed() && u == me());
       }
-      // Ключ объекта, зашифрованный для каждого участника
       match /keys/{u} {
         allow get: if signed() && u == me() && member(o);
         allow create, update: if writer(o);
         allow delete: if owner(o);
       }
-      // Зашифрованные записи и блоки
       match /data/{id} {
         allow read: if member(o);
         allow write: if writer(o);
